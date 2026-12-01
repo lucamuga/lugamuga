@@ -90,8 +90,8 @@
     <div class="eyebrow">Buy &amp; Hold · Kapitalanlage</div>
     <h1>Eigentumswohnung Bohmte, 1. OG</h1>
     <div class="facts"><span>Baujahr 1964</span><span>80 m², 4 Zimmer</span><span>Angebot 102.000 € + 3,57 % Makler</span><span>vermietet</span><span>Gas 2019, Klasse E</span><span>2 Stellplätze</span></div>
-    <div class="row2"><p class="muted small" style="margin:0;max-width:80ch">Kaufen, vermieten, halten. Hellblaue Felder sind änderbar – Miete und Hausgeld stehen nicht in der Anzeige und sind vorsichtig geschätzt. Änderungen bleiben in diesem Browser gespeichert.</p>
-      <div class="seg" id="preset" role="group" aria-label="Annahmen"><button type="button" data-p="vorsichtig">vorsichtig</button><button type="button" data-p="guenstig">günstig</button></div></div>
+    <div class="row2"><p class="muted small" style="margin:0;max-width:80ch">Kaufen, vermieten, halten. Hellblaue Felder sind änderbar – Miete und Hausgeld stehen nicht in der Anzeige – dafür sind übliche Werte eingesetzt (Quellen unten). Änderungen bleiben in diesem Browser gespeichert.</p>
+      <button class="btn" type="button" id="reset">Auf übliche Werte zurücksetzen</button></div>
   </header>
 
   <div class="kpis" id="kpis"></div>
@@ -136,29 +136,26 @@
     <div class="tbl"><table id="jahre"></table></div>
   </div>
 
-  <footer>Stand 01.12.2026. Mieten Bohmte: Median ca. 7,33 €/m² (mietpreise.info), Durchschnitt 8,32 €/m² (immoportal). Vereinfachte Steuerrechnung (Werbungskosten inkl. Hausgeld, AfA 2 % linear), keine Steuer- oder Rechtsberatung. Weitere Seiten zum Objekt: <a href="https://claude.ai/artifact/SpzPYbxpGB5D7sCZii38Wp" target="_blank" rel="noopener">Fix-&amp;-Flip-Planung</a> · <a href="https://claude.ai/artifact/SiFNvfLN9NbDKDHRskRirQ" target="_blank" rel="noopener">Renovierungsbudget</a>.</footer>
+  <footer>Stand 01.12.2026. Übliche Werte: Miete 7,30 €/m² (Median Bohmte, mietpreise.info), neue Miete 8,30 €/m² (Durchschnitt, immoportal), Zins 4,4 % (Interhyp 12.11.2026: 4,3 %), Verwaltung 20–50 € je Wohnung und Rücklage ca. 1 €/m² (immowelt), Steuersatz 30 % als Platzhalter. Steuer vereinfacht: Verwaltung, Instandhaltung, Zinsen und AfA 2 % absetzbar, Rücklage nicht, keine Steuer- oder Rechtsberatung. Weitere Seiten zum Objekt: <a href="https://claude.ai/artifact/SpzPYbxpGB5D7sCZii38Wp" target="_blank" rel="noopener">Fix-&amp;-Flip-Planung</a> · <a href="https://claude.ai/artifact/SiFNvfLN9NbDKDHRskRirQ" target="_blank" rel="noopener">Renovierungsbudget</a>.</footer>
 </div>
 
 <script>
 (function () {
   "use strict";
-  const KEY = "bohmte-bh-v1";
+  const KEY = "bohmte-bh-v2";
   const WFL = 80;
-  const PRESETS = {
-    vorsichtig: { kp: 102000, nk: 10.57, sofort: 1000, ek: 25000, zins: 4.5, tilg: 2, bindung: 10, anschluss: 5.0, miete: 6.5, stell: 0, ausfall: 3, mietpl: 1.5,
-      hausgeld: 130, instand: 8, kostpl: 2, wertpl: 1.0, geb: 80, steuer: 25, mod: 13000, modJahr: 3, modLeer: 2, modMiete: 8.0, vkKosten: 3.57 },
-    guenstig: { kp: 92000, nk: 10.07, sofort: 0, ek: 25000, zins: 3.9, tilg: 2, bindung: 10, anschluss: 4.0, miete: 7.5, stell: 30, ausfall: 2, mietpl: 2.0,
-      hausgeld: 80, instand: 5, kostpl: 2, wertpl: 2.0, geb: 85, steuer: 35, mod: 10000, modJahr: 3, modLeer: 1, modMiete: 8.5, vkKosten: 3.57 },
-  };
+  // Ein Wert je Annahme – übliche Werte, recherchiert (siehe Fußzeile)
+  const DEF = { kp: 102000, nk: 10.57, sofort: 1000, ek: 25000, zins: 4.4, tilg: 2, bindung: 10, anschluss: 4.4, miete: 7.3, stell: 0, ausfall: 2, mietpl: 1.5,
+    verw: 30, ruecklage: 80, instand: 6, kostpl: 2, wertpl: 1.0, geb: 80, steuer: 30, mod: 13000, modJahr: 3, modLeer: 2, modMiete: 8.3, vkKosten: 3.57 };
   const FIELDS = [
     ["Kauf", [["kp", "Kaufpreis €", 500], ["nk", "Kaufnebenkosten %", 0.01], ["sofort", "Sofortmaßnahmen €", 100]]],
     ["Finanzierung", [["ek", "Eigenkapital €", 1000], ["zins", "Sollzins %", 0.1], ["tilg", "Tilgung %", 0.1], ["bindung", "Zinsbindung Jahre", 1], ["anschluss", "Anschlusszins %", 0.1]]],
     ["Miete", [["miete", "Kaltmiete €/m²", 0.1], ["stell", "Stellplatz €/Monat", 5], ["ausfall", "Mietausfall %", 0.5], ["mietpl", "Mietsteigerung %/Jahr", 0.1]]],
-    ["Kosten", [["hausgeld", "Hausgeld nicht umlagefähig €/Monat", 5], ["instand", "Instandhaltung Wohnung €/m²·Jahr", 1], ["kostpl", "Kostensteigerung %/Jahr", 0.1]]],
+    ["Kosten", [["verw", "WEG-Verwaltung €/Monat (absetzbar)", 5], ["ruecklage", "Erhaltungsrücklage €/Monat (nicht absetzbar)", 5], ["instand", "Instandhaltung Wohnung €/m²·Jahr", 1], ["kostpl", "Kostensteigerung %/Jahr", 0.1]]],
     ["Wert und Steuer", [["wertpl", "Wertsteigerung %/Jahr", 0.1], ["geb", "Gebäudeanteil %", 1], ["steuer", "Dein Steuersatz %", 1], ["vkKosten", "Verkaufskosten %", 0.1]]],
     ["Modernisierung beim Mieterwechsel", [["mod", "Kosten (Böden, Wände, Elektro, Türen) €", 500], ["modJahr", "im Jahr", 1], ["modLeer", "Leerstand Monate", 1], ["modMiete", "neue Miete €/m²", 0.1]]],
   ];
-  let S = { ...PRESETS.vorsichtig, preset: "vorsichtig", weg: "bestand" };
+  let S = { ...DEF, weg: "bestand" };
   try { const raw = localStorage.getItem(KEY); if (raw) Object.assign(S, JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -196,18 +193,18 @@
         zinsJ += z; tilgJ += t; schuld -= t;
       }
       const ausfall = kaltJ * p.ausfall / 100;
-      const hg = p.hausgeld * 12 * kostF, inst = p.instand * WFL * kostF;
+      const verwJ = p.verw * 12 * kostF, hg = (p.verw + p.ruecklage) * 12 * kostF, inst = p.instand * WFL * kostF;
       const kapitaldienst = zinsJ + tilgJ;
       const cfVor = mieteJ - ausfall - hg - inst - kapitaldienst - modKosten;
       if (modern && j === p.modJahr && modAnschaffungsnah) afaBasis += p.mod;
       const afa = afaBasis * 0.02;
       const absetzbarMod = modern && j === p.modJahr && !modAnschaffungsnah ? p.mod : 0;
-      const ergebnis = mieteJ - ausfall - hg - inst - zinsJ - afa - absetzbarMod;
+      const ergebnis = mieteJ - ausfall - verwJ - inst - zinsJ - afa - absetzbarMod; // Rücklage erst absetzbar, wenn die WEG sie ausgibt
       const steuer = ergebnis * p.steuer / 100;
       const cfNach = cfVor - steuer;
       kumCF += cfNach;
       wert = kp * Math.pow(1 + p.wertpl / 100, j);
-      rows.push({ j, mieteJ, ausfall, hg, inst, zinsJ, tilgJ, kapitaldienst, modKosten, cfVor, afa, ergebnis, steuer, cfNach, kumCF, schuld, wert, ekImObjekt: wert - schuld });
+      rows.push({ j, mieteJ, ausfall, hg, verwJ, inst, zinsJ, tilgJ, kapitaldienst, modKosten, cfVor, afa, ergebnis, steuer, cfNach, kumCF, schuld, wert, ekImObjekt: wert - schuld });
     }
     const einsatz = Math.min(p.ek, gesamt);
     // Rendite auf das Eigenkapital bei Verkauf nach 10 Jahren (steuerfrei), interner Zinsfuß
@@ -227,7 +224,6 @@
   function buildControls() {
     $("ctl").innerHTML = FIELDS.map(([leg, fs]) => `<fieldset><legend>${leg}</legend>${fs.map(([k, l, st]) =>
       `<div class="f"><label for="i-${k}">${l}</label><input type="number" id="i-${k}" data-k="${k}" step="${st}" value="${S[k]}"></div>`).join("")}</fieldset>`).join("");
-    document.querySelectorAll("#preset button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === S.preset)));
   }
   function render() {
     const B = sim(S, false), M = sim(S, true);
@@ -255,7 +251,7 @@
     $("monat").innerHTML = [
       ["h", "Einnahmen"], ["Kaltmiete " + num(S.miete, 2) + " €/m² × 80 m²", m(S.miete * WFL * 12)], ...(S.stell ? [["Stellplatz", m(S.stell * 12)]] : []),
       ["Mietausfall " + num(S.ausfall, 1) + " %", m(-r1.ausfall)],
-      ["h", "Kosten"], ["Hausgeld (nicht umlagefähig)", m(-r1.hg)], ["Instandhaltung Wohnung", m(-r1.inst)],
+      ["h", "Kosten"], ["WEG-Verwaltung", m(-r1.verwJ)], ["Erhaltungsrücklage", m(-(r1.hg - r1.verwJ))], ["Instandhaltung Wohnung", m(-r1.inst)],
       ["Kreditrate (" + eur.format(B.darlehen) + " Darlehen)", eur.format(-B.rate)],
       ["t", "Cashflow vor Steuern", sg(r1.cfVor / 12)],
       ["h", "Steuer"], ["Zinsen Jahr 1", m(-r1.zinsJ)], ["Abschreibung", m(-r1.afa)],
@@ -311,12 +307,12 @@
 
   document.addEventListener("input", e => {
     const k = e.target.dataset.k; if (!k || e.target.value === "") return;
-    S[k] = Number(e.target.value); S.preset = ""; document.querySelectorAll("#preset button").forEach(b => b.setAttribute("aria-pressed", "false"));
+    S[k] = Number(e.target.value);
     save(); render();
   });
   document.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.p) { Object.assign(S, PRESETS[b.dataset.p]); S.preset = b.dataset.p; save(); buildControls(); render(); }
+    if (b.id === "reset") { S = { ...DEF, weg: S.weg }; save(); buildControls(); render(); }
     if (b.dataset.w) { S.weg = b.dataset.w; save(); render(); }
   });
   buildControls(); render();
