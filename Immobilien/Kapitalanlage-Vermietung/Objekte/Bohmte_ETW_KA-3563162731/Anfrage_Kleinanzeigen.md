@@ -2,22 +2,24 @@
 
 Hallo Frau Lampert,
 
-die Wohnung in Bohmte gefällt mir richtig gut – ich suche gerade eine Wohnung zum Vermieten und die hier passt echt gut in mein Vorhaben.
+ich bin auf Ihre Anzeige für die Eigentumswohnung in Bohmte gestoßen und finde sie wirklich spannend. Ich baue mir gerade Schritt für Schritt ein kleines Standbein mit vermieteten Wohnungen auf und komme selbst aus der Gegend (Damme) – die Wohnung würde also gut zu mir passen. Die zwei Stellplätze und die Kellerräume finde ich übrigens ein echtes Plus.
 
-Bevor ich zur Besichtigung komme, wollte ich kurz nachfragen, ob Sie mir ein paar Infos schicken könnten:
+Damit ich mir ein gutes Bild machen und Ihnen dann auch zügig eine Rückmeldung geben kann, hätte ich vorab ein paar Fragen:
 
-- Wie hoch ist die aktuelle Kaltmiete und seit wann wohnt der Mieter dort? Sind die Stellplätze mitvermietet?
-- Wie hoch ist das Hausgeld und wie viel davon zahlt der Mieter über die Nebenkosten?
-- Gibt es in der Eigentümergemeinschaft Pläne für größere Arbeiten (Dach, Fenster o. ä.) und wie sieht die Rücklage aus?
+- Wie hoch ist die aktuelle Kaltmiete, und seit wann wohnt der Mieter schon dort? Läuft das Mietverhältnis problemlos? Und sind die beiden Stellplätze mitvermietet?
+- Wie hoch ist das monatliche Hausgeld, und wie viel davon wird über die Nebenkosten an den Mieter weitergegeben?
+- Wie viele Wohnungen gibt es im Haus, und wie sieht es mit der Rücklage der Eigentümergemeinschaft aus? Stehen in nächster Zeit größere Arbeiten an, zum Beispiel am Dach, an den Fenstern oder an der Fassade?
+- In der Anzeige steht, dass die Wohnung teilweise modernisiert wurde – wissen Sie, was genau und ungefähr wann gemacht wurde?
+- Und ganz grob: Ab wann wäre ein Kauf möglich?
 
-Falls Sie die Unterlagen zur Hand haben, würde ich mich auch über Grundriss, Energieausweis und die letzten Protokolle der Eigentümerversammlung freuen – das geht aber natürlich auch nach der Besichtigung.
+Wenn Sie die Unterlagen schon griffbereit haben, würde ich mich außerdem über den Grundriss, den Energieausweis, den letzten Wirtschaftsplan und die Protokolle der letzten Eigentümerversammlungen freuen. Das muss aber nicht sofort sein – vieles können wir sicher auch bei einer Besichtigung besprechen.
 
-Wann würde es Ihnen denn für eine Besichtigung passen? Ich bin da recht flexibel.
+Wann würde es Ihnen denn für einen Besichtigungstermin passen? Ich bin zeitlich recht flexibel und kann mich gut nach Ihnen und dem Mieter richten. Gern können Sie mich auch einfach kurz anrufen, falls das unkomplizierter ist.
 
-Viele Grüße
+Vielen Dank schon mal und viele Grüße
 [Dein Name]
 [Telefonnummer]
 
 ---
 Für später (nach der Besichtigung oder vor dem Angebot), nicht in die erste Nachricht:
-Mietvertrag, Wirtschaftsplan und Hausgeldabrechnung, Teilungserklärung (Stellplätze), Grundbuchauszug, Modernisierungen in der Wohnung, Verkaufsgrund (Hinweis auf mögliche Zwangsversteigerung).
+Mietvertrag, Hausgeldabrechnung, Teilungserklärung (gehören die Stellplätze zur Wohnung?), Grundbuchauszug, Verkaufsgrund (Hinweis auf mögliche Zwangsversteigerung – lieber mündlich fragen).
