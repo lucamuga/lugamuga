@@ -16,11 +16,9 @@ Wenn Sie die Unterlagen schon griffbereit haben, würde ich mich außerdem über
 
 Wann würde es Ihnen denn für einen Besichtigungstermin passen? Ich bin zeitlich recht flexibel und kann mich gut nach Ihnen und dem Mieter richten. Gern können Sie mich auch einfach kurz anrufen, falls das unkomplizierter ist.
 
-Ich freue mich auf Ihre Rückmeldung und darauf, die Wohnung bald persönlich anzuschauen. Wenn alles passt, bin ich auch bereit, zügig zu entscheiden – die Finanzierung kläre ich parallel schon mit meiner Bank.
+Vielen Dank, dass Sie sich die Zeit für meine Fragen nehmen – ich weiß, dass das einiges ist. Ich freue mich auf Ihre Antwort und wünsche Ihnen bis dahin eine schöne Woche!
 
-Ich wünsche Ihnen noch einen schönen Tag!
-
-Viele Grüße
+Herzliche Grüße
 [Dein Name]
 [Telefonnummer]
 
