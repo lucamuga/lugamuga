@@ -75,3 +75,8 @@ Ergebnis: Cashflow Jahr 1 −60 €/Monat, Vermögenszuwachs pro Monat +91 €, 
 Cashflow 0 bei Kaufpreis ca. 88.000 € oder Miete 8,38 €/m².
 
 In Leverage angelegt (01.12.2026) als Buy & Hold, Objekt-ID 5d857c11-db86-4e19-b192-a060f1b5f80e. Leverage-Score 68/100 („gut“), Marktmiete laut Leverage ca. 831 € (erreichbar ca. 701 €), Marktwert ca. 157.850 €.
+
+### Bewertung deiner Leverage-Rechnung „BOHXXX“ (01.12.2026)
+Deine Annahmen: Miete 750 € (9,38 €/m²), Renovierung 24.000 €, Darlehen 102.000 € zu 4,2 % **ohne Tilgung**. Leverage: Score 77, Cashflow +252 € vor / +200 € nach Steuern, EK-Rendite 22 %.
+Korrekturen: Renovierung ist nicht in der Gesamtinvestition (EK eher 34.800 € statt 10.800 €), 0 % Tilgung baut kein Vermögen auf, 24.000 € Renovierung im 1. Jahr sind „anschaffungsnah“ (über 15 % des Gebäudewerts) → nur 2 % AfA, nicht sofort absetzbar; 750 € gehen nur mit Neuvermietung nach Auszug.
+Realistisch (2 % Tilgung, 4,4 %, 3 Monate leer, Steuersatz 30 %): Cashflow Jahr 1 ca. −119 €/Monat, ab Jahr 2 ca. +13 €/Monat. Vermögenszuwachs nach 10 Jahren hängt am Wert nach Renovierung: bei 102.000 € ca. −1.500 €, bei 140.000 € ca. +39.000 €, bei 150.000 € ca. +49.600 €.
