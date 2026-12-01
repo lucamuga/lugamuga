@@ -1,28 +1,23 @@
 # Anfrage an die Maklerin (Kleinanzeigen 3563162731, OLB, Obj.-Nr. 500/3436)
 
-Guten Tag Frau Lampert,
+Hallo Frau Lampert,
 
-ich interessiere mich ernsthaft für die vermietete Eigentumswohnung in Bohmte (Obj.-Nr. 500/3436) und würde sie gerne als Kapitalanlage kaufen. Damit ich ein konkretes Angebot machen kann, bräuchte ich noch folgende Unterlagen und Infos:
+die Wohnung in Bohmte gefällt mir richtig gut – ich suche gerade eine Wohnung zum Vermieten und die hier passt echt gut in mein Vorhaben.
 
-**Mietverhältnis**
-1. Mietvertrag (Kaltmiete, Nebenkostenvorauszahlung, Mietbeginn, letzte Mieterhöhung, Kaution) – sind die beiden Stellplätze mitvermietet? Gibt es Mietrückstände oder eine Kündigung?
+Bevor ich zur Besichtigung komme, wollte ich kurz nachfragen, ob Sie mir ein paar Infos schicken könnten:
 
-**Eigentümergemeinschaft**
-2. Hausgeld gesamt und davon umlagefähig, aktueller Wirtschaftsplan und letzte Hausgeldabrechnung
-3. Höhe der Erhaltungsrücklage der Gemeinschaft und Anzahl der Wohnungen im Haus
-4. Protokolle der letzten 3 Eigentümerversammlungen – sind Sanierungen oder Sonderumlagen (Dach, Fenster, Fassade, Leitungen, Heizung) beschlossen oder geplant?
-5. Teilungserklärung: Gehören die Stellplätze zur Wohnung (Sondereigentum/Sondernutzungsrecht)?
+- Wie hoch ist die aktuelle Kaltmiete und seit wann wohnt der Mieter dort? Sind die Stellplätze mitvermietet?
+- Wie hoch ist das Hausgeld und wie viel davon zahlt der Mieter über die Nebenkosten?
+- Gibt es in der Eigentümergemeinschaft Pläne für größere Arbeiten (Dach, Fenster o. ä.) und wie sieht die Rücklage aus?
 
-**Objekt**
-6. Grundriss und Wohnflächenberechnung, vollständiger Energieausweis
-7. Was wurde in der Wohnung wann modernisiert (Bad, Fenster, Elektrik, Böden)? Ist die Heizung eine Zentralheizung fürs ganze Haus?
+Falls Sie die Unterlagen zur Hand haben, würde ich mich auch über Grundriss, Energieausweis und die letzten Protokolle der Eigentümerversammlung freuen – das geht aber natürlich auch nach der Besichtigung.
 
-**Rechtliches**
-8. Aktueller Grundbuchauszug (Belastungen, Wohn- oder Vorkaufsrechte)
-9. Warum wird verkauft – handelt es sich um einen Verkauf aus einer Verwertung oder Zwangsversteigerung? Wann wäre eine Übergabe möglich?
-
-Gerne würde ich die Wohnung auch besichtigen. Vielen Dank vorab!
+Wann würde es Ihnen denn für eine Besichtigung passen? Ich bin da recht flexibel.
 
 Viele Grüße
 [Dein Name]
 [Telefonnummer]
+
+---
+Für später (nach der Besichtigung oder vor dem Angebot), nicht in die erste Nachricht:
+Mietvertrag, Wirtschaftsplan und Hausgeldabrechnung, Teilungserklärung (Stellplätze), Grundbuchauszug, Modernisierungen in der Wohnung, Verkaufsgrund (Hinweis auf mögliche Zwangsversteigerung).
