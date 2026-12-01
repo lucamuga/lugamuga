@@ -67,6 +67,15 @@ EIN = [
     ("modleer", "  Leerstand dabei", "Monate", 2, "0", ""),
     ("modmiete", "  Miete danach", "€/m²", 8.30, EUR2, "Bohmte Durchschnitt 8,32 €/m² (immoportal)"),
 ]
+# Optional: Werte überschreiben (JSON: {"key": [wert, "Quelle"]}, "_titel": "...")
+if len(sys.argv) > 2:
+    import json
+    OV = json.load(open(sys.argv[2], encoding="utf-8"))
+    EIN = [(k, t, e, OV[k][0] if k in OV else v, f, OV[k][1] if k in OV else q) for (k, t, e, v, f, q) in EIN]
+    if "_titel" in OV:
+        ws["A1"] = OV["_titel"]
+    if "_hinweis" in OV:
+        ws["A2"] = OV["_hinweis"]
 A = {}
 for i, (k, t, e, v, f, q) in enumerate(EIN):
     r = 6 + i
