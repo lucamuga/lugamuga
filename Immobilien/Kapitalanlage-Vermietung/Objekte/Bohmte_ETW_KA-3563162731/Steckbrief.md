@@ -68,3 +68,8 @@ Jahr 1 identisch mit dem Excel-Rechner. Zusätzlich: Mietsteigerung, Kostensteig
 - **Günstig:** +89 €/Monat Jahr 1, nach 10 Jahren ca. +38.600 €, ca. 11,1 % pro Jahr.
 - Cashflow null ab Kaufpreis ca. 75.500 € oder Miete ab 8,56 €/m² (684 € kalt).
 - Modernisierung beim Mieterwechsel (13.000 €, neue Miete 8,00 €/m²) bringt vorsichtig gerechnet kaum etwas – lohnt erst ab höherer Neuvermietungsmiete.
+
+### Excel vereinfacht (01.12.2026): ein Wert je Annahme, übliche Werte recherchiert
+Miete 7,30 €/m² (Median Bohmte), Zins 4,4 %, Verwaltung 30 € + Rücklage 80 € (Rücklage steuerlich nicht absetzbar), Instandhaltung 6 €/m², Steuersatz 30 %.
+Ergebnis: Cashflow Jahr 1 −60 €/Monat, Vermögenszuwachs pro Monat +91 €, nach 10 Jahren +10.650 €, Rendite 3,3 % pro Jahr auf 25.000 €.
+Cashflow 0 bei Kaufpreis ca. 88.000 € oder Miete 8,38 €/m².
