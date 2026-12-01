@@ -61,3 +61,10 @@ Annahme: Wohnung ist leer, 500 €/m² Renovierung + 15 % Puffer, 8 Monate, voll
 - Gesamtkosten 167.761 € · Verkauf 144.000–168.000 € · **Gewinn −28.900 € / −4.900 €**, Goldene Mitte −16.900 € (−9,8 %).
 - 20 % Marge erst bei ca. 37 % Nachlass (Kaufpreis ca. 64.000 €).
 - Zusätzlich: Die Wohnung ist vermietet – ein Flip geht erst, wenn der Mieter auszieht. **Als Flip ungeeignet, als Vermietungsobjekt deutlich besser.**
+
+## Buy & Hold über 20 Jahre (Webseite `bohmte_buy_and_hold.html`, online: https://claude.ai/artifact/WLjb3oSWkRLVU6QKesMHim)
+Jahr 1 identisch mit dem Excel-Rechner. Zusätzlich: Mietsteigerung, Kostensteigerung, Wertsteigerung, Anschlusszins nach 10 Jahren, Steuer, Verkauf nach 10 Jahren (steuerfrei).
+- **Vorsichtig:** −120 €/Monat Jahr 1, Vermögenszuwachs nach 10 Jahren ca. +3.400 €, Rendite auf 25.000 € Eigenkapital ca. 1,1 % pro Jahr.
+- **Günstig:** +89 €/Monat Jahr 1, nach 10 Jahren ca. +38.600 €, ca. 11,1 % pro Jahr.
+- Cashflow null ab Kaufpreis ca. 75.500 € oder Miete ab 8,56 €/m² (684 € kalt).
+- Modernisierung beim Mieterwechsel (13.000 €, neue Miete 8,00 €/m²) bringt vorsichtig gerechnet kaum etwas – lohnt erst ab höherer Neuvermietungsmiete.

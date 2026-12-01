@@ -1,0 +1,325 @@
+<title>Buy &amp; Hold Bohmte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  /* Layout: Kopf mit Kennzahlen Jahr 1, Urteil; links Stellschrauben, rechts Monatsrechnung; darunter Vermögensverlauf (Diagramm), Szenario-Vergleich, Jahrestabelle. */
+  :root {
+    --bg: #f2f3f1; --paper: #ffffff; --fg: #1e2522; --muted: #5f6964; --line: #d9ddd8; --soft: #eef1ee;
+    --accent: #2f6f8f; --input: #e3edf8; --input-line: #9fbad8;
+    --ok: #2f7d43; --ok-bg: #e3f1e6; --knapp: #a86b12; --knapp-bg: #fbefd9; --nein: #b8392f; --nein-bg: #f8e1de;
+    --wert: #2f6f8f; --schuld: #b8392f; --ek: #9cc7a5; --cf: #4f9a45; --cfneg: #d0675d;
+    --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+    --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131715; --paper: #1b201d; --fg: #e6ebe7; --muted: #9ba59f; --line: #2f3632; --soft: #222824;
+      --accent: #6fb0d0; --input: #1f2b38; --input-line: #3e5c7c;
+      --ok: #63c27a; --ok-bg: #1d3324; --knapp: #e2b04c; --knapp-bg: #3a2e16; --nein: #ef7a6f; --nein-bg: #3d1f1c;
+      --wert: #6fb0d0; --schuld: #ef7a6f; --ek: #2f5a3a; --cf: #6cbd61; --cfneg: #e0857b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131715; --paper: #1b201d; --fg: #e6ebe7; --muted: #9ba59f; --line: #2f3632; --soft: #222824;
+    --accent: #6fb0d0; --input: #1f2b38; --input-line: #3e5c7c;
+    --ok: #63c27a; --ok-bg: #1d3324; --knapp: #e2b04c; --knapp-bg: #3a2e16; --nein: #ef7a6f; --nein-bg: #3d1f1c;
+    --wert: #6fb0d0; --schuld: #ef7a6f; --ek: #2f5a3a; --cf: #6cbd61; --cfneg: #e0857b; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+  .wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 20px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.05; }
+  h2 { font-size: 21px; } h3 { font-size: 15px; }
+  .eyebrow { font: 700 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  header { display: grid; gap: 6px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 960px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; display: grid; gap: 2px; }
+  .kpi b { font: 800 22px var(--display); font-variant-numeric: tabular-nums; }
+  .kpi > span { font-size: 12.5px; color: var(--muted); }
+  .verdict { padding: 11px 13px; border-radius: 8px; font-size: 14.5px; }
+  .v-ok { background: var(--ok-bg); } .v-knapp { background: var(--knapp-bg); } .v-nein { background: var(--nein-bg); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+  .ctl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+  @media (max-width: 560px) { .ctl { grid-template-columns: 1fr; } }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 5px; align-content: start; }
+  legend { font: 700 12.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .f { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 14px; }
+  input[type=number], select { font: inherit; font-size: 14px; color: var(--fg); background: var(--input); border: 1px solid var(--input-line); border-radius: 5px; padding: 3px 6px; width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+  select { width: auto; text-align: left; }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .calc { display: grid; gap: 3px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .calc div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .calc .t { border-top: 1px solid var(--line); padding-top: 4px; font-weight: 700; }
+  .calc .h { font-weight: 700; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; margin-top: 6px; }
+  .pos { color: var(--ok); } .neg { color: var(--nein); }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart text { fill: var(--muted); font: 12px var(--body); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); align-items: center; }
+  .legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 640px) { .cmp { grid-template-columns: 1fr; } }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+  .box.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { background: var(--soft); font-size: 12.5px; }
+  tr.mark td { background: var(--soft); font-weight: 700; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { font: 600 13px var(--body); border: 0; background: var(--paper); color: var(--fg); padding: 5px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--paper); }
+  .btn { font: 600 14px var(--body); background: var(--paper); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  ul.r { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+  footer { font-size: 12.5px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Buy &amp; Hold · Kapitalanlage</div>
+    <h1>Eigentumswohnung Bohmte, 1. OG</h1>
+    <div class="facts"><span>Baujahr 1964</span><span>80 m², 4 Zimmer</span><span>Angebot 102.000 € + 3,57 % Makler</span><span>vermietet</span><span>Gas 2019, Klasse E</span><span>2 Stellplätze</span></div>
+    <div class="row2"><p class="muted small" style="margin:0;max-width:80ch">Kaufen, vermieten, halten. Hellblaue Felder sind änderbar – Miete und Hausgeld stehen nicht in der Anzeige und sind vorsichtig geschätzt. Änderungen bleiben in diesem Browser gespeichert.</p>
+      <div class="seg" id="preset" role="group" aria-label="Annahmen"><button type="button" data-p="vorsichtig">vorsichtig</button><button type="button" data-p="guenstig">günstig</button></div></div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="verdict" id="verdict"></div>
+
+  <div class="top">
+    <div class="panel">
+      <h2>Annahmen</h2>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="panel">
+      <div class="row2"><h2>Monatsrechnung Jahr 1</h2><span class="muted small" id="szenhint"></span></div>
+      <div class="calc" id="monat"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row2"><h2>Vermögensaufbau über 20 Jahre</h2>
+      <div class="legend"><span><i style="background:var(--wert)"></i>Wert der Wohnung</span><span><i style="background:var(--schuld)"></i>Restschuld</span><span><i style="background:var(--ek)"></i>dein Eigenkapital in der Wohnung</span><span><i style="background:var(--cf)"></i>Cashflow nach Steuern pro Jahr</span></div></div>
+    <p class="muted small" style="margin:0">Die grüne Fläche zwischen Wert und Restschuld ist dein Eigenkapital in der Wohnung. Die Balken unten zeigen, was du jedes Jahr zuschießt (rot) oder übrig hast (grün).</p>
+    <svg class="chart" id="chart" viewBox="0 0 1000 360" role="img" aria-label="Wert, Restschuld und Cashflow über 20 Jahre"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>Zwei Wege mit dieser Wohnung</h2>
+    <div class="cmp" id="cmp"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Worauf es ankommt</h2>
+    <ul class="r">
+      <li><b>Miete und Hausgeld erfragen.</b> Beides fehlt in der Anzeige. Jede 50 € mehr Miete bringen rund 35 € mehr Cashflow im Monat.</li>
+      <li><b>Rücklage der Eigentümergemeinschaft prüfen.</b> Haus von 1964: Dach, Fenster, Fassade und Leitungen kommen in den nächsten Jahren. Ist die Rücklage klein, drohen Sonderumlagen – die stehen nicht in dieser Rechnung.</li>
+      <li><b>Steuer bei Modernisierung.</b> Gibst du in den ersten 3 Jahren mehr als 15 % des Gebäudewerts (netto) für Renovierung aus, darfst du das nicht sofort absetzen, sondern nur über 50 Jahre abschreiben. Die Seite rechnet das automatisch.</li>
+      <li><b>Bestandsmieter.</b> Der Mietvertrag geht auf dich über. Die Miete darfst du höchstens bis zur ortsüblichen Miete erhöhen, in 3 Jahren um maximal 20 %.</li>
+      <li><b>Nach 10 Jahren steuerfrei verkaufen.</b> Ein Verkauf nach mehr als 10 Jahren ist für Privatleute steuerfrei – deshalb zeigt die Seite das Ergebnis nach 10 Jahren.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Jahr für Jahr</h2>
+    <div class="tbl"><table id="jahre"></table></div>
+  </div>
+
+  <footer>Stand 01.12.2026. Mieten Bohmte: Median ca. 7,33 €/m² (mietpreise.info), Durchschnitt 8,32 €/m² (immoportal). Vereinfachte Steuerrechnung (Werbungskosten inkl. Hausgeld, AfA 2 % linear), keine Steuer- oder Rechtsberatung. Weitere Seiten zum Objekt: <a href="https://claude.ai/artifact/SpzPYbxpGB5D7sCZii38Wp" target="_blank" rel="noopener">Fix-&amp;-Flip-Planung</a> · <a href="https://claude.ai/artifact/SiFNvfLN9NbDKDHRskRirQ" target="_blank" rel="noopener">Renovierungsbudget</a>.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const KEY = "bohmte-bh-v1";
+  const WFL = 80;
+  const PRESETS = {
+    vorsichtig: { kp: 102000, nk: 10.57, sofort: 1000, ek: 25000, zins: 4.5, tilg: 2, bindung: 10, anschluss: 5.0, miete: 6.5, stell: 0, ausfall: 3, mietpl: 1.5,
+      hausgeld: 130, instand: 8, kostpl: 2, wertpl: 1.0, geb: 80, steuer: 25, mod: 13000, modJahr: 3, modLeer: 2, modMiete: 8.0, vkKosten: 3.57 },
+    guenstig: { kp: 92000, nk: 10.07, sofort: 0, ek: 25000, zins: 3.9, tilg: 2, bindung: 10, anschluss: 4.0, miete: 7.5, stell: 30, ausfall: 2, mietpl: 2.0,
+      hausgeld: 80, instand: 5, kostpl: 2, wertpl: 2.0, geb: 85, steuer: 35, mod: 10000, modJahr: 3, modLeer: 1, modMiete: 8.5, vkKosten: 3.57 },
+  };
+  const FIELDS = [
+    ["Kauf", [["kp", "Kaufpreis €", 500], ["nk", "Kaufnebenkosten %", 0.01], ["sofort", "Sofortmaßnahmen €", 100]]],
+    ["Finanzierung", [["ek", "Eigenkapital €", 1000], ["zins", "Sollzins %", 0.1], ["tilg", "Tilgung %", 0.1], ["bindung", "Zinsbindung Jahre", 1], ["anschluss", "Anschlusszins %", 0.1]]],
+    ["Miete", [["miete", "Kaltmiete €/m²", 0.1], ["stell", "Stellplatz €/Monat", 5], ["ausfall", "Mietausfall %", 0.5], ["mietpl", "Mietsteigerung %/Jahr", 0.1]]],
+    ["Kosten", [["hausgeld", "Hausgeld nicht umlagefähig €/Monat", 5], ["instand", "Instandhaltung Wohnung €/m²·Jahr", 1], ["kostpl", "Kostensteigerung %/Jahr", 0.1]]],
+    ["Wert und Steuer", [["wertpl", "Wertsteigerung %/Jahr", 0.1], ["geb", "Gebäudeanteil %", 1], ["steuer", "Dein Steuersatz %", 1], ["vkKosten", "Verkaufskosten %", 0.1]]],
+    ["Modernisierung beim Mieterwechsel", [["mod", "Kosten (Böden, Wände, Elektro, Türen) €", 500], ["modJahr", "im Jahr", 1], ["modLeer", "Leerstand Monate", 1], ["modMiete", "neue Miete €/m²", 0.1]]],
+  ];
+  let S = { ...PRESETS.vorsichtig, preset: "vorsichtig", weg: "bestand" };
+  try { const raw = localStorage.getItem(KEY); if (raw) Object.assign(S, JSON.parse(raw)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  const eur = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const num = (v, d = 0) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+  const pct = (v, d = 1) => num(v * 100, d) + " %";
+  const $ = id => document.getElementById(id);
+  const sg = v => `<span class="${v >= 0 ? "pos" : "neg"}">${eur.format(v)}</span>`;
+
+  // ---------- Modell (monatsgenaue Annuität, Jahreswerte) ----------
+  function sim(p, modern, kpOverride) {
+    const kp = kpOverride ?? p.kp;
+    const nk = kp * p.nk / 100, gesamt = kp + nk + p.sofort;
+    let schuld = Math.max(0, gesamt - p.ek);
+    const darlehen = schuld;
+    const rate = darlehen * (p.zins + p.tilg) / 100 / 12;
+    let afaBasis = (kp + nk) * p.geb / 100 + p.sofort;
+    const gebNetto = (kp + nk) * p.geb / 100;
+    const modAnschaffungsnah = modern && p.modJahr <= 3 && p.mod / 1.19 > 0.15 * gebNetto;
+    const rows = [];
+    let wert = kp, kumCF = 0;
+    for (let j = 1; j <= 20; j++) {
+      const zinsSatz = j <= p.bindung ? p.zins : p.anschluss;
+      let mieteQm = p.miete * Math.pow(1 + p.mietpl / 100, j - 1);
+      let leer = 0, modKosten = 0;
+      if (modern && j === p.modJahr) { leer = p.modLeer; modKosten = p.mod; }
+      if (modern && j >= p.modJahr) mieteQm = p.modMiete * Math.pow(1 + p.mietpl / 100, j - p.modJahr);
+      const kostF = Math.pow(1 + p.kostpl / 100, j - 1);
+      let mieteJ = 0, kaltJ = 0, zinsJ = 0, tilgJ = 0;
+      for (let m = 1; m <= 12; m++) {
+        const imLeer = modern && j === p.modJahr && m <= leer;
+        if (!imLeer) { kaltJ += mieteQm * WFL; mieteJ += mieteQm * WFL + p.stell; }
+        const z = schuld * zinsSatz / 100 / 12;
+        const t = Math.min(schuld, Math.max(0, rate - z));
+        zinsJ += z; tilgJ += t; schuld -= t;
+      }
+      const ausfall = kaltJ * p.ausfall / 100;
+      const hg = p.hausgeld * 12 * kostF, inst = p.instand * WFL * kostF;
+      const kapitaldienst = zinsJ + tilgJ;
+      const cfVor = mieteJ - ausfall - hg - inst - kapitaldienst - modKosten;
+      if (modern && j === p.modJahr && modAnschaffungsnah) afaBasis += p.mod;
+      const afa = afaBasis * 0.02;
+      const absetzbarMod = modern && j === p.modJahr && !modAnschaffungsnah ? p.mod : 0;
+      const ergebnis = mieteJ - ausfall - hg - inst - zinsJ - afa - absetzbarMod;
+      const steuer = ergebnis * p.steuer / 100;
+      const cfNach = cfVor - steuer;
+      kumCF += cfNach;
+      wert = kp * Math.pow(1 + p.wertpl / 100, j);
+      rows.push({ j, mieteJ, ausfall, hg, inst, zinsJ, tilgJ, kapitaldienst, modKosten, cfVor, afa, ergebnis, steuer, cfNach, kumCF, schuld, wert, ekImObjekt: wert - schuld });
+    }
+    const einsatz = Math.min(p.ek, gesamt);
+    // Rendite auf das Eigenkapital bei Verkauf nach 10 Jahren (steuerfrei), interner Zinsfuß
+    const flows = [-einsatz, ...rows.slice(0, 10).map(r => r.cfNach)];
+    flows[10] += rows[9].wert * (1 - p.vkKosten / 100) - rows[9].schuld;
+    const irr = (() => { let lo = -0.99, hi = 1.5; const npv = r => flows.reduce((a, c, i) => a + c / Math.pow(1 + r, i), 0); if (npv(lo) * npv(hi) > 0) return null; for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (npv(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; })();
+    const r1 = rows[0];
+    return { kp, nk, gesamt, darlehen, rate, rows, einsatz, irr, modAnschaffungsnah, gebNetto,
+      verm10: rows[9].wert * (1 - p.vkKosten / 100) - rows[9].schuld + rows[9].kumCF - einsatz,
+      brutto: (p.miete * WFL * 12 + p.stell * 12) / kp, faktor: kp / (p.miete * WFL * 12 + p.stell * 12),
+      cf1m: r1.cfNach / 12, cfVor1m: r1.cfVor / 12 };
+  }
+  function maxKp(p) { let a = 0, b = p.kp * 2; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (sim(p, false, c).cf1m >= 0) a = c; else b = c; } return a; }
+  function breakEvenMiete(p) { let a = 0, b = 30; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (sim({ ...p, miete: c }, false).cf1m >= 0) b = c; else a = c; } return b; }
+
+  // ---------- Darstellung ----------
+  function buildControls() {
+    $("ctl").innerHTML = FIELDS.map(([leg, fs]) => `<fieldset><legend>${leg}</legend>${fs.map(([k, l, st]) =>
+      `<div class="f"><label for="i-${k}">${l}</label><input type="number" id="i-${k}" data-k="${k}" step="${st}" value="${S[k]}"></div>`).join("")}</fieldset>`).join("");
+    document.querySelectorAll("#preset button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === S.preset)));
+  }
+  function render() {
+    const B = sim(S, false), M = sim(S, true);
+    const X = S.weg === "modern" ? M : B;
+    const r1 = B.rows[0];
+    const mk = maxKp(S), bem = breakEvenMiete(S);
+    $("kpis").innerHTML = [
+      [sg(B.cf1m), "Cashflow nach Steuern / Monat, Jahr 1"],
+      [pct(B.brutto), "Bruttomietrendite"],
+      [num(B.faktor, 1), "Kaufpreisfaktor"],
+      [sg(X.verm10), "Vermögenszuwachs nach 10 Jahren"],
+      [X.irr === null ? "–" : pct(X.irr), "Rendite auf dein Eigenkapital (10 J.)"],
+    ].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+
+    const cls = B.cf1m >= 0 ? "ok" : B.cf1m > -150 ? "knapp" : "nein";
+    $("verdict").className = "verdict v-" + cls;
+    $("verdict").innerHTML = (B.cf1m >= 0 ? `<b>Trägt sich selbst.</b> ` : B.cf1m > -150 ? `<b>Kleiner Zuschuss nötig.</b> ` : `<b>Deutlicher Zuschuss nötig.</b> `) +
+      `Im ersten Jahr ${B.cf1m >= 0 ? "bleiben" : "zahlst du"} ${eur.format(Math.abs(B.cf1m))} im Monat ${B.cf1m >= 0 ? "übrig" : "zu"}. ` +
+      `Über die Tilgung baust du trotzdem Vermögen auf: nach 10 Jahren rund <b>${eur.format(X.verm10)}</b> mehr als eingesetzt` +
+      (X.irr !== null ? ` (${pct(X.irr)} pro Jahr auf ${eur.format(X.einsatz)} Eigenkapital)` : "") + `. ` +
+      `Cashflow null erreichst du bei einem Kaufpreis von etwa <b>${eur.format(Math.floor(mk / 500) * 500)}</b> oder einer Miete ab <b>${num(bem, 2)} €/m²</b> (${eur.format(bem * WFL)} kalt).`;
+
+    $("szenhint").textContent = "Bestand, ohne Modernisierung";
+    const m = v => eur.format(v / 12);
+    $("monat").innerHTML = [
+      ["h", "Einnahmen"], ["Kaltmiete " + num(S.miete, 2) + " €/m² × 80 m²", m(S.miete * WFL * 12)], ...(S.stell ? [["Stellplatz", m(S.stell * 12)]] : []),
+      ["Mietausfall " + num(S.ausfall, 1) + " %", m(-r1.ausfall)],
+      ["h", "Kosten"], ["Hausgeld (nicht umlagefähig)", m(-r1.hg)], ["Instandhaltung Wohnung", m(-r1.inst)],
+      ["Kreditrate (" + eur.format(B.darlehen) + " Darlehen)", eur.format(-B.rate)],
+      ["t", "Cashflow vor Steuern", sg(r1.cfVor / 12)],
+      ["h", "Steuer"], ["Zinsen Jahr 1", m(-r1.zinsJ)], ["Abschreibung", m(-r1.afa)],
+      ["Steuerliches Ergebnis", m(r1.ergebnis)], ["Steuer (− = Erstattung)", m(-r1.steuer)],
+      ["t", "Cashflow nach Steuern", sg(B.cf1m)],
+      ["Tilgung (dein Vermögensaufbau)", m(r1.tilgJ)],
+      ["t", "Vermögenszuwachs pro Monat", sg(B.cf1m + r1.tilgJ / 12)],
+      ["h", "Kauf"], ["Kaufpreis + Nebenkosten + Sofortmaßnahmen", eur.format(B.gesamt)], ["davon Eigenkapital", eur.format(B.einsatz)],
+    ].map(x => x[0] === "h" ? `<div class="h"><span>${x[1]}</span><span></span></div>` : x[0] === "t" ? `<div class="t"><span>${x[1]}</span><span>${x[2]}</span></div>` : `<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join("");
+
+    // Diagramm
+    const R = X.rows, W = 1000, H = 360, L = 70, Rm = 20, T = 14, Bm = 120, HB = 70;
+    const ymax = Math.max(...R.map(r => r.wert)) * 1.08;
+    const x = j => L + (j - 0.5) / 20 * (W - L - Rm);
+    const y = v => T + (1 - v / ymax) * (H - T - Bm);
+    const pts = (key, start) => [[0.5, start], ...R.map(r => [r.j, r[key]])];
+    const w0 = X.kp, s0 = X.darlehen;
+    const line = arr => arr.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ");
+    const wl = pts("wert", w0), sl = pts("schuld", s0);
+    const area = line(wl) + " " + sl.slice().reverse().map(p => "L" + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ") + " Z";
+    let g = "";
+    for (let i = 0; i <= 4; i++) { const v = ymax / 4 * i; g += `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${num(v / 1000)} T€</text>`; }
+    // Cashflow-Balken unten
+    const cfMax = Math.max(1, ...R.map(r => Math.abs(r.cfNach)));
+    const yb0 = H - Bm + 20 + HB / 2, bh = v => v / cfMax * HB / 2;
+    let bars = `<line x1="${L}" x2="${W - Rm}" y1="${yb0}" y2="${yb0}" stroke="var(--line)"/><text x="${L - 8}" y="${yb0 + 4}" text-anchor="end">0 €</text>` +
+      `<text x="${L - 8}" y="${yb0 - HB / 2 + 4}" text-anchor="end">+${num(cfMax)}</text><text x="${L - 8}" y="${yb0 + HB / 2 + 4}" text-anchor="end">−${num(cfMax)}</text>`;
+    R.forEach(r => { const hh = bh(r.cfNach); bars += `<rect x="${x(r.j) - 13}" y="${hh >= 0 ? yb0 - hh : yb0}" width="26" height="${Math.max(1, Math.abs(hh))}" fill="${r.cfNach >= 0 ? "var(--cf)" : "var(--cfneg)"}"><title>Jahr ${r.j}: ${eur.format(r.cfNach)}</title></rect>`; });
+    let xl = ""; [1, 5, 10, 15, 20].forEach(j => xl += `<text x="${x(j)}" y="${H - 4}" text-anchor="middle">Jahr ${j}</text>`);
+    const r10 = R[9];
+    const mark = `<line x1="${x(10)}" x2="${x(10)}" y1="${T}" y2="${H - Bm}" stroke="var(--muted)" stroke-dasharray="4 4"/>` +
+      `<text x="${x(10) + 6}" y="${T + 12}">nach 10 Jahren: ${eur.format(r10.ekImObjekt)} Eigenkapital in der Wohnung</text>`;
+    $("chart").innerHTML = g + `<path d="${area}" fill="var(--ek)" opacity=".7"/>` +
+      `<path d="${line(wl)}" fill="none" stroke="var(--wert)" stroke-width="3"/><path d="${line(sl)}" fill="none" stroke="var(--schuld)" stroke-width="3"/>` +
+      `<circle cx="${x(10)}" cy="${y(r10.wert)}" r="5" fill="var(--wert)"/><circle cx="${x(10)}" cy="${y(r10.schuld)}" r="5" fill="var(--schuld)"/>` + mark + bars + xl;
+
+    // Vergleich
+    const box = (key, t, Z, txt) => `<div class="box ${S.weg === key ? "sel" : ""}"><div class="row2"><h3>${t}</h3><button class="btn" type="button" data-w="${key}" aria-pressed="${S.weg === key}">${S.weg === key ? "im Diagramm" : "anzeigen"}</button></div>
+      <div class="calc"><div><span>Cashflow nach Steuern, Jahr 1 / Jahr 5 (pro Monat)</span><span>${sg(Z.rows[0].cfNach / 12)} / ${sg(Z.rows[4].cfNach / 12)}</span></div>
+      <div><span>Summe Cashflow nach 10 Jahren</span><span>${sg(Z.rows[9].kumCF)}</span></div>
+      <div><span>Restschuld nach 10 Jahren</span><span>${eur.format(Z.rows[9].schuld)}</span></div>
+      <div class="t"><span>Vermögenszuwachs nach 10 Jahren</span><span>${sg(Z.verm10)}</span></div>
+      <div><span>Rendite auf das Eigenkapital</span><span>${Z.irr === null ? "–" : pct(Z.irr)}</span></div></div><p class="muted small" style="margin:0">${txt}</p></div>`;
+    $("cmp").innerHTML =
+      box("bestand", "1 · So lassen, wie sie ist", B, "Mieter bleibt, Miete steigt jedes Jahr um " + num(S.mietpl, 1) + " %. Keine Renovierungskosten.") +
+      box("modern", "2 · Modernisieren beim Mieterwechsel", M, `Im Jahr ${S.modJahr}: ${eur.format(S.mod)} für Böden, Wände, Elektro, Türen (ohne Bad, mit Eigenleistung), ${S.modLeer} Monate leer, danach ${num(S.modMiete, 2)} €/m². ` +
+        (M.modAnschaffungsnah ? `<b>Achtung:</b> Mehr als 15 % des Gebäudewerts (${eur.format(0.15 * M.gebNetto * 1.19)} brutto) in den ersten 3 Jahren – die Kosten werden nur abgeschrieben, nicht sofort abgesetzt. Ab Jahr 4 ist es sofort absetzbar.` : `Die Kosten sind sofort als Werbungskosten absetzbar.`));
+
+    // Tabelle
+    $("jahre").innerHTML = `<thead><tr><th>Jahr</th><th>Miete netto</th><th>Hausgeld + Instandh.</th><th>Zinsen</th><th>Tilgung</th><th>Modernisierung</th><th>Cashflow vor St.</th><th>Steuer</th><th>Cashflow nach St.</th><th>Summe Cashflow</th><th>Restschuld</th><th>Wert</th><th>Eigenkapital im Objekt</th></tr></thead><tbody>` +
+      X.rows.map(r => `<tr class="${r.j === 10 ? "mark" : ""}"><td>${r.j}</td><td>${eur.format(r.mieteJ - r.ausfall)}</td><td>${eur.format(-(r.hg + r.inst))}</td><td>${eur.format(-r.zinsJ)}</td><td>${eur.format(r.tilgJ)}</td><td>${r.modKosten ? eur.format(-r.modKosten) : ""}</td><td>${sg(r.cfVor)}</td><td>${eur.format(-r.steuer)}</td><td>${sg(r.cfNach)}</td><td>${sg(r.kumCF)}</td><td>${eur.format(r.schuld)}</td><td>${eur.format(r.wert)}</td><td>${eur.format(r.ekImObjekt)}</td></tr>`).join("") + `</tbody>`;
+  }
+
+  document.addEventListener("input", e => {
+    const k = e.target.dataset.k; if (!k || e.target.value === "") return;
+    S[k] = Number(e.target.value); S.preset = ""; document.querySelectorAll("#preset button").forEach(b => b.setAttribute("aria-pressed", "false"));
+    save(); render();
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.p) { Object.assign(S, PRESETS[b.dataset.p]); S.preset = b.dataset.p; save(); buildControls(); render(); }
+    if (b.dataset.w) { S.weg = b.dataset.w; save(); render(); }
+  });
+  buildControls(); render();
+  window.__bh = { sim, S };
+})();
+</script>
