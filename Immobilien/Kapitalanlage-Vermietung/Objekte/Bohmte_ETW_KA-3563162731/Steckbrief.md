@@ -73,3 +73,5 @@ Jahr 1 identisch mit dem Excel-Rechner. Zusätzlich: Mietsteigerung, Kostensteig
 Miete 7,30 €/m² (Median Bohmte), Zins 4,4 %, Verwaltung 30 € + Rücklage 80 € (Rücklage steuerlich nicht absetzbar), Instandhaltung 6 €/m², Steuersatz 30 %.
 Ergebnis: Cashflow Jahr 1 −60 €/Monat, Vermögenszuwachs pro Monat +91 €, nach 10 Jahren +10.650 €, Rendite 3,3 % pro Jahr auf 25.000 €.
 Cashflow 0 bei Kaufpreis ca. 88.000 € oder Miete 8,38 €/m².
+
+In Leverage angelegt (01.12.2026) als Buy & Hold, Objekt-ID 5d857c11-db86-4e19-b192-a060f1b5f80e. Leverage-Score 68/100 („gut“), Marktmiete laut Leverage ca. 831 € (erreichbar ca. 701 €), Marktwert ca. 157.850 €.
