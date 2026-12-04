@@ -144,7 +144,7 @@ for j in range(1, 31):
         9: f"=Kalkulation!{K['dar']}" if j == 1 else f"=J{r-1}",
         10: f"=MAX(0,I{r}*{q}^12-Kalkulation!{K['rate']}*({q}^12-1)/(B{r}/12))",
         11: f"=I{r}-J{r}",
-        12: f"=12*Kalkulation!{K['rate']}-K{r}",
+        12: f"=IF(J{r}=0,I{r}*B{r}/2,12*Kalkulation!{K['rate']}-K{r})",  # im Jahr der Volltilgung nur Restzins
         13: f"=IF(AND(Kalkulation!{A['modja']}=\"Ja\",A{r}=Kalkulation!{A['modjahr']}),-Kalkulation!{A['mod']},0)",
         14: f"=SUM(C{r}:H{r})-K{r}-L{r}+M{r}",
         15: f"=(Kalkulation!{K['afab']}+IF(AND(Kalkulation!{K['ans']}=1,A{r}>=Kalkulation!{A['modjahr']}),Kalkulation!{A['mod']},0))*Kalkulation!{A['afa']}",

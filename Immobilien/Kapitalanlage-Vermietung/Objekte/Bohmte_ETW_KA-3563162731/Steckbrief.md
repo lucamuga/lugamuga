@@ -85,3 +85,7 @@ Realistisch (2 % Tilgung, 4,4 %, 3 Monate leer, Steuersatz 30 %): Cashflow Jahr 
 Miete 750 €, Darlehen 102.000 € zu 4,2 % ohne Tilgung, Steuersatz 42 %: Cashflow +246 € vor / +175 € nach Steuern pro Monat, Faktor 11,3, Bruttorendite 8,8 %, Vermögenszuwachs nach 10 Jahren ca. +18.700 €, Rendite 19 % p. a. auf 10.781 €.
 Mit 2 % Tilgung: Cashflow nach Steuern ca. +4 €/Monat, Tilgung +173 €/Monat, nach 10 Jahren ca. +21.600 € (Restschuld 76.700 €), Rendite 11,7 % p. a.
 Entscheidend: Sind 750 € die tatsächliche Miete des jetzigen Mieters?
+
+## Exposé der OLB (04.12.2026)
+Adresse: **Beethovenstr. 6, 49163 Bohmte**. Grundriss: Wohnzimmer 20,9 m², Eltern 15,8 m², Kinder 12,4 m², Kind 8,9 m², Küche 6,5 m², Bad 4,7 m² (Wanne), separates WC 1,6 m², Flur 10,1 m², Loggia 2,0 m². Zeilenbau mit Klinker, Kunststofffenster mit Rollläden, gepflegtes Treppenhaus. Bad im Originalzustand (80er-Fliesen) – bei Mieterwechsel ca. 8.000–10.000 € einplanen, jetzt nicht nötig. Miete und Hausgeld weiter offen.
+Excel `Bohmte_Beethovenstr6_Buy_and_Hold.xlsx` (übliche Werte, Haltedauer 15 Jahre): Cashflow −60 €/Monat, Vermögenszuwachs +91 €/Monat, nach 15 Jahren Gewinn ca. 28.700 € (4,7 % p. a.). Mit 750 € Miete: +54 €/Monat, Gewinn nach 15 Jahren ca. 51.500 €.
