@@ -48,6 +48,9 @@ EIN = [
     ("tilg", "Anfängliche Tilgung", "%", 0.02, PCT2, "üblich 2 %"),
     ("anschluss", "Zins nach 10 Jahren (Anschluss)", "%", 0.044, PCT2, "Annahme: wie heute"),
     ("miete", "Kaltmiete", "€/m²", 7.30, EUR2, "Bohmte Median 7,33 €/m² (mietpreise.info) – echte Miete erfragen"),
+    ("mieterh", "Miete schrittweise auf die ortsübliche Miete anheben?", "Ja/Nein", "Nein", None, "Ja = alle 3 Jahre um die Kappungsgrenze, höchstens bis zur ortsüblichen Miete"),
+    ("zielmiete", "  Ortsübliche Vergleichsmiete", "€/m²", 7.30, EUR2, "für vergleichbare Wohnungen (Baujahr, Lage, Zustand)"),
+    ("kapp", "  Kappungsgrenze (höchstens in 3 Jahren)", "%", 0.20, PCT, "gesetzlich 20 %, in angespannten Gemeinden 15 %"),
     ("stell", "Stellplatz-Miete extra", "€/Monat", 0, EUR, "2 Stellplätze – vermutlich in der Miete enthalten"),
     ("ausfall", "Mietausfall", "% der Kaltmiete", 0.02, PCT, "üblich 2 % bei vermieteter Wohnung"),
     ("mietpl", "Mietsteigerung", "% pro Jahr", 0.015, PCT, "üblich bei Bestandsmieten auf dem Land"),
@@ -87,11 +90,11 @@ for i, (k, t, e, v, f, q) in enumerate(EIN):
         z.number_format = f
     ws.cell(row=r, column=4, value=q).font = KLEIN
     A[k] = f"$C${r}"
-dv = DataValidation(type="list", formula1='"Ja,Nein"'); ws.add_data_validation(dv); dv.add(A["modja"].replace("$", ""))
+dv = DataValidation(type="list", formula1='"Ja,Nein"'); ws.add_data_validation(dv); dv.add(A["modja"].replace("$", "")); dv.add(A["mieterh"].replace("$", ""))
 MODON = f'({A["modja"]}="Ja")'
 
 # ---------------------------------------------------------------- 2 Kauf und Finanzierung
-r0 = 36
+r0 = 40
 ws.cell(row=r0, column=1, value="2  Kauf und Finanzierung").font = H2
 kopf(r0 + 1, ["Position", "", "Betrag", "So gerechnet"])
 KF = [
@@ -129,7 +132,9 @@ for j in range(1, 31):
     mon = f"(12-IF(AND(Kalkulation!{A['modja']}=\"Ja\",A{r}=Kalkulation!{A['modjahr']}),Kalkulation!{A['modleer']},0))"
     qm = (f"IF(AND(Kalkulation!{A['modja']}=\"Ja\",A{r}>=Kalkulation!{A['modjahr']}),"
           f"Kalkulation!{A['modmiete']}*(1+Kalkulation!{A['mietpl']})^(A{r}-Kalkulation!{A['modjahr']}),"
-          f"Kalkulation!{A['miete']}*(1+Kalkulation!{A['mietpl']})^(A{r}-1))")
+          f"IF(Kalkulation!{A['mieterh']}=\"Ja\",MAX(Kalkulation!{A['miete']},MIN(Kalkulation!{A['zielmiete']}*(1+Kalkulation!{A['mietpl']})^(A{r}-1),"
+          f"Kalkulation!{A['miete']}*(1+Kalkulation!{A['kapp']})^INT((A{r}+1)/3))),"
+          f"Kalkulation!{A['miete']}*(1+Kalkulation!{A['mietpl']})^(A{r}-1)))")
     kf = f"(1+Kalkulation!{A['kostpl']})^(A{r}-1)"
     q = f"(1+B{r}/12)"
     F = {
@@ -187,7 +192,7 @@ T = lambda col, row: f"'Jahr für Jahr'!{col}{row}"
 IX = lambda col: f"INDEX({RNG(col)},{A['halte']})"
 
 # ---------------------------------------------------------------- 3 Monatsrechnung Jahr 1
-m0 = 45
+m0 = 49
 ws.cell(row=m0, column=1, value="3  Monatsrechnung im ersten Jahr").font = H2
 kopf(m0 + 1, ["Position", "", "pro Monat", "So gerechnet"])
 MR = [
@@ -214,7 +219,7 @@ for i, (t, f, erk) in enumerate(MR):
 CF1 = f"$C${m0+11}"
 
 # ---------------------------------------------------------------- 4 Ergebnis
-e0 = 60
+e0 = 64
 HALTE = A["halte"]
 ws.cell(row=e0, column=1, value=f'="4  Ergebnis bei Verkauf nach "&{HALTE}&" Jahren"').font = H2
 kopf(e0 + 1, ["Kennzahl", "", "Wert", "Bedeutung"])
@@ -281,7 +286,7 @@ VK = [
     ("− dein eingesetztes Eigenkapital", f"=-{EK}", "was du am Anfang eingezahlt hast"),
     ("t", "→ DEIN GEWINN", "=SUM(C12:C14)", "Vermögenszuwachs vor deiner Einkommensteuer auf laufende Mieten (bereits im Cashflow)"),
     ("Gewinn pro Jahr", f"=C15/{KA('halte')}", ""),
-    ("Rendite auf dein Eigenkapital pro Jahr", "=Kalkulation!C70", "interner Zinsfuß"),
+    ("Rendite auf dein Eigenkapital pro Jahr", f"=Kalkulation!C{e0+10}", "interner Zinsfuß"),
     ("Aus 1 € Eigenkapital werden", f"=(C10+C13)/{EK}", "€ (Vervielfachung)"),
 ]
 r = 4

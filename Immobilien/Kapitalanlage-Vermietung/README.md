@@ -14,6 +14,7 @@ Häuser und Wohnungen kaufen, vermieten und langfristig halten (Buy & Hold).
 | `Damme-CAD_Mehrfamilienhaus_KA-3558261375` | −1.056 € / −150 € | Preis fehlt; erst Mietliste und Preis erfragen |
 | `Damme-Neubau-DHH_allkauf_KA-3578260976` | −1.465 € / −94 € | Neubau-Ausbauhaus; Gesamtkosten weit über Anzeigepreis |
 | `Bohmte_ETW_KA-3563162731` | −120 € / +89 € | günstige ETW, Faktor 13–16; Miete und Hausgeld erfragen |
+| `Diepholz_ETW_IS24-173555891` | −164 € (Jahr 1) | 83.000 €, Miete 374 € sehr niedrig, Hausgeld 370 € – lohnt nur mit Mieterhöhung |
 
 ## Regel: Nur einrechnen, was nötig ist
 Sanierung und Umbau kommen nur in den Rechner, wenn sie **Pflicht** sind (Gesetz, Sicherheit) oder du **ohne sie nicht vermieten kannst**. Beispiele:
