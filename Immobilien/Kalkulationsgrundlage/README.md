@@ -7,7 +7,7 @@ Erzeugt mit `_Werkzeuge/kalkulations_cockpit.py` (Werte je Objekt per JSON).
 
 | Blatt | Inhalt |
 |---|---|
-| Cockpit | Eingaben (Objekt, Kauf, Investitionen, Miete, Hausgeld, Finanzierung mit 2 Darlehen, Steuern, Prognose) · Kennzahlen heute mit Ampel · Ergebnis im Betrachtungsjahr · Hinweise |
+| Cockpit | Eingaben (Objekt, Kauf, Investitionen, Miete, Hausgeld, Finanzierung mit Eigenkapital-Eingabe und 2 Darlehen, Steuern, Prognose) · Kennzahlen heute mit Ampel · Ergebnis im Betrachtungsjahr · Hinweise |
 | Jahr für Jahr | 30 Jahre: Miete, Hausgeld, Zinsen/Tilgung beider Darlehen, Steuer, Cashflow, Wert, Restschuld, Vermögenszuwachs bei Verkauf |
 | Verkauf | Vom Verkaufswert bis zum Gewinn, Vergleich 5–30 Jahre |
 | Bankgespräch | Übersicht für die Bank (Objekt, Finanzierung, Rentabilität, Kapitaldienstdeckung) |

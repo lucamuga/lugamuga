@@ -82,7 +82,7 @@ E = [  # key, Text, Einheit, Default, Format, Hinweis
     ("instand", "Eigene Instandhaltungsrücklage", "€/m² p. a.", 8, EUR2, "für deine Wohnung (Bad, Böden …)"),
     ("ausfall", "Kalkulatorischer Mietausfall", "% der Kaltmiete", 0.02, PCT, ""),
     ("h", "Finanzierung"),
-    ("d1q", "Darlehen I in % vom Kaufpreis", "%", 0.9, PCT, "Rest = Eigenkapital"),
+    ("ekin", "EIGENKAPITAL (dein Einsatz)", "€", 20000, EUR, "Darlehen I = Gesamtinvestition − Eigenkapital − Darlehen II"),
     ("z1", "  Sollzins", "%", 0.044, PCT2, ""),
     ("t1", "  Anfängliche Tilgung", "%", 0.02, PCT2, ""),
     ("bind", "  Zinsbindung", "Jahre", 10, "0", ""),
@@ -153,9 +153,9 @@ NKQ = f"({A['makler']}+{A['notar']}+{A['grundbuch']}+{A['grest']}+{A['nksonst']}
 calc(R0 + 1, "nk", "Kaufnebenkosten", f"={A['kp']}*{NKQ}", hint="Makler + Notar + Grundbuch + Grunderwerbsteuer")
 calc(R0 + 2, "inv", "Anfängliche Investitionen", f"={A['inv1']}+{A['inv2']}")
 calc(R0 + 3, "ges", "Gesamtinvestition", f"={A['kp']}+G{R0+1}+G{R0+2}", bold=True)
-calc(R0 + 4, "d1", "Darlehen I", f"={A['d1q']}*{A['kp']}")
+calc(R0 + 4, "d1", "Darlehen I", f"=MAX(0,G{R0+3}-{A['ekin']}-{A['d2']})", hint="Gesamtinvestition − Eigenkapital − Darlehen II")
 calc(R0 + 5, "dar", "Darlehen gesamt", f"=G{R0+4}+{A['d2']}")
-calc(R0 + 6, "ek", "Eigenkapital", f"=MAX(0,G{R0+3}-G{R0+5})", bold=True, hint="Gesamtinvestition − Darlehen")
+calc(R0 + 6, "ek", "Eigenkapital", f"=G{R0+3}-G{R0+5}", bold=True, hint="deine Eingabe (höchstens die Gesamtinvestition)")
 calc(R0 + 7, "r1", "Rate Darlehen I pro Monat", f"=G{R0+4}*({A['z1']}+{A['t1']})/12", EUR2)
 calc(R0 + 8, "r2", "Rate Darlehen II pro Monat", f"={A['d2']}*({A['z2']}+{A['t2']})/12", EUR2)
 calc(R0 + 9, "grenze15", "15-%-Grenze (brutto) für Renovierung in den ersten 3 Jahren", f"=0.15*{A['geb']}*({A['kp']}+G{R0+1})*1.19",
