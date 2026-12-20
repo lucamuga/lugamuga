@@ -1,7 +1,7 @@
-"""Kalkulations-Cockpit (eigene Umsetzung, Aufbau angelehnt an ein Cockpit-Kalkulationstool):
-Objekt & Investition · Miete, Rücklagen, Steuern · Bewirtschaftungskosten · Finanzierung (2 Darlehen) ·
-Kennzahlen heute · Kennzahlen im Betrachtungsjahr · Jahr für Jahr (30 J.) · Verkauf · Bankgespräch · Einstellungen.
-Alles mit Formeln, ein Wert je Annahme.
+"""Kalkulations-Cockpit im Spalten-Layout (6 Blöcke nebeneinander, Aufbau angelehnt an ein Cockpit-Kalkulationstool):
+Objekt und Investition · Miete, Steuern, Rücklagen · Bewirtschaftungskosten · Finanzierung · Kennzahlen heute · Kennzahlen in der Zukunft.
+Dazu: Jahr für Jahr (30 J.), Verkauf, Bankgespräch, Einstellungen. Alles mit Formeln, kein Blattschutz, ein Wert je Annahme.
+Erläuterungen zu den Eingaben stehen als Kommentar an der Beschriftung.
 
 Aufruf: python3 kalkulations_cockpit.py AUSGABE_roh.xlsx [werte.json]
 Danach: python3 excel_werte_speichern.py AUSGABE_roh.xlsx ZIEL.xlsx
@@ -44,131 +44,207 @@ def band(row, col, text, width=4):
     z = ck.cell(row=row, column=col, value=text); z.font = HF
 
 
-# ---------------------------------------------------------------- Eingaben (linke Spalte A–D)
-E = [  # key, Text, Einheit, Default, Format, Hinweis
-    ("h", "Objekt"),
-    ("adresse", "Adresse", "", "Musterstraße 1, 49401 Damme", None, ""),
-    ("kuerzel", "Kürzel", "", "OBJ01", None, ""),
-    ("kaufjahr", "Kaufjahr", "", 2027, "0", "für die Jahreszahlen im Verlauf"),
-    ("wfl", "Wohnfläche", "m²", 80, "0.0", ""),
-    ("baujahr", "Baujahr", "", 1964, "0", ""),
-    ("h", "Kaufpreis und Kaufnebenkosten"),
-    ("kp", "Kaufpreis", "€", 100000, EUR, ""),
-    ("makler", "Makler (Käufer)", "%", 0.0357, PCT2, "üblich 3,57 % inkl. MwSt."),
-    ("notar", "Notar", "%", 0.015, PCT2, "üblich 1,5 %"),
-    ("grundbuch", "Grundbuchamt", "%", 0.005, PCT2, "üblich 0,5 %"),
-    ("grest", "Grunderwerbsteuer", "%", 0.05, PCT2, "Niedersachsen 5 %"),
-    ("nksonst", "Sonstige Kaufnebenkosten", "%", 0.0, PCT2, ""),
-    ("h", "Anfängliche Investitionen (bei Kauf)"),
-    ("inv1", "Investition 1 – Kosten", "€", 0, EUR, "z. B. Küche, Bad, Böden"),
-    ("inv1s", "  steuerlich", "", "Aktivieren", None, "Aktivieren = über AfA, Sofort absetzen = Werbungskosten Jahr 1"),
-    ("inv1w", "  erhöht den Wert um", "€", 0, EUR, ""),
-    ("inv2", "Investition 2 – Kosten", "€", 0, EUR, ""),
-    ("inv2s", "  steuerlich", "", "Aktivieren", None, ""),
-    ("inv2w", "  erhöht den Wert um", "€", 0, EUR, ""),
-    ("h", "Miete"),
-    ("miete", "Kaltmiete Wohnfläche", "€/m²", 7.3, EUR2, ""),
-    ("stellanz", "Stellplätze (Anzahl, extra vermietet)", "", 0, "0", ""),
-    ("stellmiete", "Miete je Stellplatz", "€/Monat", 30, EUR, ""),
-    ("msonst", "Sonstige Miete", "€/Monat", 0, EUR, "z. B. Garten, Keller"),
-    ("mieterh", "Miete schrittweise auf ortsübliche anheben?", "Ja/Nein", "Nein", None, "nur bei Bestandsmiete unter Markt"),
-    ("zielmiete", "  Ortsübliche Vergleichsmiete", "€/m²", 7.3, EUR2, ""),
-    ("kapp", "  Kappungsgrenze in 3 Jahren", "%", 0.2, PCT, "20 %, angespannte Gemeinden 15 %"),
-    ("h", "Hausgeld und Bewirtschaftung"),
-    ("hg_uml", "Hausgeld umlagefähig (zahlt der Mieter)", "€/Monat", 170, EUR, "Heizung, Wasser, Müll, Versicherung …"),
-    ("grundsteuer", "Grundsteuer (umlagefähig)", "€/Monat", 15, EUR, ""),
-    ("hg_nu", "Hausgeld nicht umlagefähig", "€/Monat", 110, EUR, "Verwaltung + Instandhaltungsrücklage der WEG"),
-    ("weg_rl", "  davon WEG-Rücklage", "€/Monat", 80, EUR, "steuerlich erst absetzbar, wenn die WEG sie ausgibt"),
-    ("instand", "Eigene Instandhaltungsrücklage", "€/m² p. a.", 8, EUR2, "für deine Wohnung (Bad, Böden …)"),
-    ("ausfall", "Kalkulatorischer Mietausfall", "% der Kaltmiete", 0.02, PCT, ""),
-    ("h", "Finanzierung"),
-    ("ekin", "EIGENKAPITAL (dein Einsatz)", "€", 20000, EUR, "Darlehen I = Gesamtinvestition − Eigenkapital − Darlehen II"),
-    ("z1", "  Sollzins", "%", 0.044, PCT2, ""),
-    ("t1", "  Anfängliche Tilgung", "%", 0.02, PCT2, ""),
-    ("bind", "  Zinsbindung", "Jahre", 10, "0", ""),
-    ("anschl", "  Anschlusszins danach", "%", 0.044, PCT2, ""),
-    ("d2", "Darlehen II (z. B. KfW, Bausparer)", "€", 0, EUR, ""),
-    ("z2", "  Sollzins", "%", 0.03, PCT2, ""),
-    ("t2", "  Anfängliche Tilgung", "%", 0.04, PCT2, ""),
-    ("h", "Steuern"),
-    ("geb", "Gebäudeanteil am Kaufpreis", "%", 0.8, PCT, "Rest = Grundstück, nicht abschreibbar"),
-    ("afa", "AfA-Satz", "% p. a.", 0.02, PCT, "Baujahr 1925–2022: 2 %, ab 2023: 3 %"),
-    ("steuer", "Persönlicher Grenzsteuersatz", "%", 0.30, PCT, ""),
-    ("h", "Prognose"),
-    ("mietpl", "Mietsteigerung", "% p. a.", 0.015, PCT, ""),
-    ("kostpl", "Kostensteigerung", "% p. a.", 0.02, PCT, ""),
-    ("wertpl", "Wertsteigerung", "% p. a.", 0.01, PCT, ""),
-    ("halte", "BETRACHTUNGSZEITPUNKT – Jahre nach Kauf", "Jahre", 10, "0", "1–30; Verkauf nach mehr als 10 Jahren steuerfrei"),
-    ("vk", "Verkaufskosten (Makler)", "%", 0.0357, PCT2, ""),
-]
-A = {}
-r = 4
-ck.column_dimensions["A"].width = 44; ck.column_dimensions["B"].width = 11
-ck.column_dimensions["C"].width = 16; ck.column_dimensions["D"].width = 44
-for item in E:
-    if item[0] == "h":
-        r += 1 if r > 4 else 0
-        band(r, 1, item[1]); r += 1
-        continue
-    k, t, e, v, f, q = item
+
+# ---------------------------------------------------------------- Cockpit im Spalten-Layout (6 Blöcke nebeneinander)
+from openpyxl.comments import Comment
+
+H = 4  # Kopfzeile im Blatt „Jahr für Jahr“
+RNG = lambda col: f"'Jahr für Jahr'!${col}${H+1}:${col}${H+30}"
+J1 = lambda col: f"'Jahr für Jahr'!{col}{H+1}"
+BLOCKS = ["Objekt und Investition", "Miete, Steuern, Rücklagen", "Bewirtschaftungskosten", "Finanzierung",
+          "Kennzahlen heute", "Kennzahlen in der Zukunft"]
+COL = lambda b: 1 + b * 4                      # erste Spalte des Blocks
+for b, t in enumerate(BLOCKS):
+    c = COL(b)
+    for cc in range(c, c + 3):
+        ck.cell(row=4, column=cc).fill = KOPF
+    ck.cell(row=4, column=c, value=t).font = Font(bold=True, color="FFFFFF", size=12)
+    ck.column_dimensions[L(c)].width = 34
+    ck.column_dimensions[L(c + 1)].width = 8
+    ck.column_dimensions[L(c + 2)].width = 14
+    ck.column_dimensions[L(c + 3)].width = 2
+ck.row_dimensions[4].height = 22
+CUR = {b: 6 for b in range(6)}
+A, Z = {}, {}
+
+
+def sub(b, text):
+    r = CUR[b] + (1 if CUR[b] > 6 else 0)
+    c = COL(b)
+    for cc in range(c, c + 3):
+        ck.cell(row=r, column=cc).fill = BAND
+    ck.cell(row=r, column=c, value=text).font = H2
+    CUR[b] = r + 1
+
+
+def _hint(cell, text):
+    if text:
+        cell.comment = Comment(text, "Kalkulation")
+
+
+def inp(b, k, t, e, v, f=None, q=""):
     if k in OV:
-        v, q = OV[k][0], (OV[k][1] if len(OV[k]) > 1 else q)
-    ck.cell(row=r, column=1, value=t).border = RA
-    ck.cell(row=r, column=2, value=e).border = RA
-    z = ck.cell(row=r, column=3, value=v); z.fill, z.border = BLAU, RA
+        v = OV[k][0]
+        q = OV[k][1] if len(OV[k]) > 1 else q
+    r, c = CUR[b], COL(b)
+    lab = ck.cell(row=r, column=c, value=t); lab.border = RA
+    if t.isupper():
+        lab.font = B
+    ck.cell(row=r, column=c + 1, value=e).border = RA
+    z = ck.cell(row=r, column=c + 2, value=v); z.fill, z.border = BLAU, RA
     if f:
         z.number_format = f
-    ck.cell(row=r, column=4, value=q).font = KLEIN
-    if k in ("mieterh",):
-        JN.add(z.coordinate)
-    if k in ("inv1s", "inv2s"):
-        SA.add(z.coordinate)
-    A[k] = f"$C${r}"
-    r += 1
-LASTIN = r
+    _hint(lab, q)
+    A[k] = f"${L(c+2)}${r}"
+    CUR[b] = r + 1
+    return z
+
+
+def out(b, k, t, formula, f=EUR, e="", bold=False, q=""):
+    r, c = CUR[b], COL(b)
+    lab = ck.cell(row=r, column=c, value=t)
+    if bold or t.isupper():
+        lab.font = B
+    ck.cell(row=r, column=c + 1, value=e)
+    z = ck.cell(row=r, column=c + 2, value=formula)
+    if f:
+        z.number_format = f
+    if bold or t.isupper():
+        z.font = B; z.fill = SUMF
+    _hint(lab, q)
+    Z[k] = f"${L(c+2)}${r}"
+    CUR[b] = r + 1
+    return z
+
+
 X = lambda k: f"Cockpit!{A[k]}"
 
-# ---------------------------------------------------------------- Zwischenrechnungen (rechte Spalte F–I, unten)
-ck.column_dimensions["E"].width = 3
-for c, w in zip("FGHI", [44, 16, 16, 40]):
-    ck.column_dimensions[c].width = w
-Z = {}
-
-
-def calc(row, key, text, formula, fmt=EUR, hint="", bold=False):
-    ck.cell(row=row, column=6, value=text).font = B if bold else Font()
-    z = ck.cell(row=row, column=7, value=formula)
-    if fmt:
-        z.number_format = fmt
-    if bold:
-        z.font = B; z.fill = SUMF
-    if hint:
-        ck.cell(row=row, column=9, value=hint).font = KLEIN
-    Z[key] = f"$G${row}"
-
-
-R0 = 48
-band(R0, 6, "Investition und Finanzierung")
+# ---- Block 1: Objekt und Investition
+sub(0, "Objekt und Kaufdatum")
+inp(0, "adresse", "Adresse", "", "Musterstraße 1, 49401 Damme")
+inp(0, "kuerzel", "Kürzel", "", "OBJ01")
+inp(0, "kaufjahr", "Kaufjahr", "", 2027, "0", "für die Jahreszahlen im Verlauf")
+inp(0, "wfl", "Wohnfläche", "m²", 80, "0.0")
+inp(0, "baujahr", "Baujahr", "", 1964, "0")
+sub(0, "Kaufpreis und Kaufnebenkosten")
+inp(0, "kp", "Kaufpreis", "€", 100000, EUR)
+out(0, "kpqm", "pro m²", f"={A['kp']}/{A['wfl']}", EUR, "€/m²")
+inp(0, "makler", "Makler (Käufer)", "%", 0.0357, PCT2, "üblich 3,57 % inkl. MwSt.")
+inp(0, "notar", "Notar", "%", 0.015, PCT2, "üblich 1,5 %")
+inp(0, "grundbuch", "Grundbuchamt", "%", 0.005, PCT2, "üblich 0,5 %")
+inp(0, "grest", "Grunderwerbsteuer", "%", 0.05, PCT2, "Niedersachsen 5 %")
+inp(0, "nksonst", "Sonstige", "%", 0.0, PCT2)
 NKQ = f"({A['makler']}+{A['notar']}+{A['grundbuch']}+{A['grest']}+{A['nksonst']})"
-calc(R0 + 1, "nk", "Kaufnebenkosten", f"={A['kp']}*{NKQ}", hint="Makler + Notar + Grundbuch + Grunderwerbsteuer")
-calc(R0 + 2, "inv", "Anfängliche Investitionen", f"={A['inv1']}+{A['inv2']}")
-calc(R0 + 3, "ges", "Gesamtinvestition", f"={A['kp']}+G{R0+1}+G{R0+2}", bold=True)
-calc(R0 + 4, "d1", "Darlehen I", f"=MAX(0,G{R0+3}-{A['ekin']}-{A['d2']})", hint="Gesamtinvestition − Eigenkapital − Darlehen II")
-calc(R0 + 5, "dar", "Darlehen gesamt", f"=G{R0+4}+{A['d2']}")
-calc(R0 + 6, "ek", "Eigenkapital", f"=G{R0+3}-G{R0+5}", bold=True, hint="deine Eingabe (höchstens die Gesamtinvestition)")
-calc(R0 + 7, "r1", "Rate Darlehen I pro Monat", f"=G{R0+4}*({A['z1']}+{A['t1']})/12", EUR2)
-calc(R0 + 8, "r2", "Rate Darlehen II pro Monat", f"={A['d2']}*({A['z2']}+{A['t2']})/12", EUR2)
-calc(R0 + 9, "grenze15", "15-%-Grenze (brutto) für Renovierung in den ersten 3 Jahren", f"=0.15*{A['geb']}*({A['kp']}+G{R0+1})*1.19",
-     hint="darüber: anschaffungsnahe Kosten → nur AfA")
-calc(R0 + 10, "inv_akt", "Investitionen mit AfA (aktiviert)",
-     f"=IF(G{R0+2}>G{R0+9},G{R0+2},IF({A['inv1s']}=\"Aktivieren\",{A['inv1']},0)+IF({A['inv2s']}=\"Aktivieren\",{A['inv2']},0))",
-     hint="über der 15-%-Grenze automatisch alles aktiviert")
-calc(R0 + 11, "inv_sof", "Investitionen sofort absetzbar (Jahr 1)", f"=G{R0+2}-G{R0+10}")
-calc(R0 + 12, "afab", "AfA-Basis", f"=({A['kp']}+G{R0+1})*{A['geb']}+G{R0+10}")
-calc(R0 + 13, "wert0", "Wert nach Investitionen", f"={A['kp']}+{A['inv1w']}+{A['inv2w']}")
-calc(R0 + 14, "empf_rl", "Empfohlene eigene Instandhaltungsrücklage", f"=MAX(0,({A['geb']}*{A['kp']}*1.5/80-12*{A['weg_rl']})/{A['wfl']})", EUR2,
-     hint="€/m² p. a. – Faustformel Gebäudewert × 1,5 ÷ 80 minus WEG-Rücklage")
-calc(R0 + 15, "anz15", "Renovierung über der 15-%-Grenze?", f'=IF(G{R0+2}>G{R0+9},"Ja – nur über AfA absetzbar","Nein")', None)
+out(0, "nk", "Kaufnebenkosten gesamt", f"={A['kp']}*{NKQ}", EUR, "€")
+sub(0, "Anfängliche Investitionen")
+inp(0, "inv1", "Investition 1 – Kosten", "€", 0, EUR, "z. B. Küche, Bad, Böden")
+z = inp(0, "inv1s", "  steuerlich", "", "Aktivieren", None, "Aktivieren = über die AfA; Sofort absetzen = Werbungskosten im 1. Jahr"); SA.add(z.coordinate)
+inp(0, "inv1w", "  erhöht den Wert um", "€", 0, EUR)
+inp(0, "inv2", "Investition 2 – Kosten", "€", 0, EUR)
+z = inp(0, "inv2s", "  steuerlich", "", "Aktivieren"); SA.add(z.coordinate)
+inp(0, "inv2w", "  erhöht den Wert um", "€", 0, EUR)
+out(0, "inv", "Summe Investitionen", f"={A['inv1']}+{A['inv2']}", EUR, "€")
+out(0, "grenze15", "15-%-Grenze (brutto, erste 3 Jahre)", f"=0.15*{A['geb'] if 'geb' in A else '$G$1'}", EUR, "€")  # wird unten ersetzt
+GRENZ_ROW = CUR[0] - 1
+out(0, "anz15", "Über der 15-%-Grenze?", "", None)
+ANZ_ROW = CUR[0] - 1
+sub(0, "Gesamtinvestition")
+out(0, "ges", "GESAMTINVESTITION", f"={A['kp']}+{Z['nk']}+{Z['inv']}", EUR, "€")
+out(0, "wert0", "Wert nach Investitionen", f"={A['kp']}+{A['inv1w']}+{A['inv2w']}", EUR, "€")
+
+# ---- Block 2: Miete, Steuern, Rücklagen
+sub(1, "Soll-Miete pro Monat")
+inp(1, "miete", "Kaltmiete Wohnfläche", "€/m²", 7.3, EUR2)
+inp(1, "stellanz", "Stellplätze extra vermietet", "Anz.", 0, "0")
+inp(1, "stellmiete", "Miete je Stellplatz", "€", 30, EUR)
+inp(1, "msonst", "Sonstige Miete", "€", 0, EUR, "z. B. Garten, Keller")
+out(1, "nkm_m", "→ Nettokaltmiete (Jahr 1)", f"={J1('D')}/12", EUR2, "€")
+out(1, "warm_m", "→ Warmmiete (Jahr 1)", f"={J1('F')}/12", EUR2, "€")
+z = inp(1, "mieterh", "Miete auf ortsübliche anheben?", "", "Nein", None, "Ja = alle 3 Jahre um die Kappungsgrenze, höchstens bis zur ortsüblichen Miete"); JN.add(z.coordinate)
+inp(1, "zielmiete", "  Ortsübliche Vergleichsmiete", "€/m²", 7.3, EUR2)
+inp(1, "kapp", "  Kappungsgrenze in 3 Jahren", "%", 0.2, PCT, "20 %, angespannte Gemeinden 15 %")
+sub(1, "Steuern")
+inp(1, "geb", "Anteil Gebäude am Kaufpreis", "%", 0.8, PCT, "Rest = Grundstück, nicht abschreibbar")
+inp(1, "afa", "AfA-Satz", "% p. a.", 0.02, PCT, "Baujahr 1925–2022: 2 %, ab 2023: 3 %")
+inp(1, "steuer", "Persönlicher Grenzsteuersatz", "%", 0.30, PCT)
+sub(1, "Rücklagen")
+inp(1, "ausfall", "Kalkulatorischer Mietausfall", "%", 0.02, PCT, "von der Kaltmiete")
+inp(1, "instand", "Eigene Instandhaltungsrücklage", "€/m² p.a.", 8, EUR2, "für deine Wohnung – keine Werbungskosten, erst Reparaturen sind absetzbar")
+sub(1, "Prognose")
+inp(1, "mietpl", "Mietsteigerung", "% p. a.", 0.015, PCT)
+inp(1, "kostpl", "Kostensteigerung", "% p. a.", 0.02, PCT)
+inp(1, "wertpl", "Wertsteigerung", "% p. a.", 0.01, PCT)
+inp(1, "vk", "Verkaufskosten (Makler)", "%", 0.0357, PCT2)
+
+# ---- Block 3: Bewirtschaftungskosten
+sub(2, "Umlagefähige Kosten (zahlt der Mieter)")
+inp(2, "hg_uml", "Hausgeld umlagefähiger Teil", "€", 170, EUR, "Heizung, Wasser, Müll, Versicherung …")
+inp(2, "grundsteuer", "Grundsteuer", "€", 15, EUR)
+out(2, "uml", "Summe umlagefähig", f"={A['hg_uml']}+{A['grundsteuer']}", EUR, "€")
+sub(2, "Nicht umlagefähige Kosten")
+inp(2, "hg_nu", "Hausgeld nicht umlagefähiger Teil", "€", 110, EUR, "Verwaltung + Instandhaltungsrücklage der WEG")
+inp(2, "weg_rl", "  davon WEG-Rücklage", "€", 80, EUR, "steuerlich erst absetzbar, wenn die WEG sie ausgibt")
+out(2, "eig_m", "+ Eigene Instandhaltungsrücklage", f"={A['instand']}*{A['wfl']}/12", EUR, "€")
+out(2, "ausf_m", "+ Kalkulatorischer Mietausfall", f"=-{J1('G')}/12", EUR, "€")
+out(2, "nu", "Summe nicht umlagefähig", f"={A['hg_nu']}+{Z['eig_m']}+{Z['ausf_m']}", EUR, "€")
+out(2, "nu_pct", "entspricht % der Nettokaltmiete", f"=IFERROR({Z['nu']}/{Z['nkm_m']},0)", PCT)
+sub(2, "Insgesamt")
+out(2, "bew", "BEWIRTSCHAFTUNGSKOSTEN PRO MONAT", f"={Z['uml']}+{Z['nu']}", EUR, "€")
+out(2, "empf_rl", "Empfohlene eigene Rücklage", f"=MAX(0,({A['geb']}*{A['kp']}*1.5/80-12*{A['weg_rl']})/{A['wfl']})", EUR2, "€/m² p.a.",
+    q="Faustformel: Gebäudewert × 1,5 ÷ 80 pro Jahr, minus WEG-Rücklage")
+
+# ---- Block 4: Finanzierung
+sub(3, "Eigenkapital und Darlehen")
+inp(3, "ekin", "EIGENKAPITAL (dein Einsatz)", "€", 20000, EUR, "Darlehen I = Gesamtinvestition − Eigenkapital − Darlehen II")
+sub(3, "Darlehen I")
+out(3, "d1", "Darlehenssumme", "", EUR, "€")
+D1_ROW = CUR[3] - 1
+inp(3, "z1", "Sollzins", "%", 0.044, PCT2)
+inp(3, "t1", "Anfängliche Tilgung", "%", 0.02, PCT2)
+inp(3, "bind", "Zinsbindung", "Jahre", 10, "0")
+inp(3, "anschl", "Anschlusszins danach", "%", 0.044, PCT2)
+out(3, "r1", "Kapitaldienst pro Monat", "", EUR2, "€")
+R1_ROW = CUR[3] - 1
+out(3, "voll1", "Jahr der Volltilgung", f"=IFERROR(INDEX({RNG('B')},MATCH(0,{RNG('L')},0)),\"nach \"&({A['kaufjahr']}+29))", "0")
+sub(3, "Darlehen II (z. B. KfW, Bausparer)")
+inp(3, "d2", "Darlehenssumme", "€", 0, EUR)
+inp(3, "z2", "Sollzins", "%", 0.03, PCT2)
+inp(3, "t2", "Anfängliche Tilgung", "%", 0.04, PCT2)
+out(3, "r2", "Kapitaldienst pro Monat", f"={A['d2']}*({A['z2']}+{A['t2']})/12", EUR2, "€")
+sub(3, "Gesamt-Finanzierung")
+out(3, "dar", "Darlehen gesamt", "", EUR, "€")
+DAR_ROW = CUR[3] - 1
+out(3, "ek", "EIGENKAPITAL", "", EUR, "€")
+EK_ROW = CUR[3] - 1
+out(3, "kd", "Kapitaldienst gesamt pro Monat", f"={Z['r1']}+{Z['r2']}", EUR2, "€")
+out(3, "beleih", "Beleihung (Darlehen ÷ Kaufpreis)", f"={Z['dar']}/{A['kp']}", PCT)
+
+# Formeln, die Werte aus mehreren Blöcken brauchen
+c4 = L(COL(3) + 2)
+ck[f"{c4}{D1_ROW}"] = f"=MAX(0,{Z['ges']}-{A['ekin']}-{A['d2']})"
+ck[f"{c4}{R1_ROW}"] = f"={Z['d1']}*({A['z1']}+{A['t1']})/12"
+ck[f"{c4}{DAR_ROW}"] = f"={Z['d1']}+{A['d2']}"
+ck[f"{c4}{EK_ROW}"] = f"={Z['ges']}-{Z['dar']}"
+c1 = L(COL(0) + 2)
+ck[f"{c1}{GRENZ_ROW}"] = f"=0.15*{A['geb']}*({A['kp']}+{Z['nk']})*1.19"
+ck[f"{c1}{ANZ_ROW}"] = f'=IF({Z["inv"]}>{Z["grenze15"]},"Ja – nur AfA","Nein")'
+
+# Hilfswerte für die Steuer (unten, klein)
+hr = max(CUR.values()) + 3
+ck.cell(row=hr, column=1, value="Hilfswerte").font = KLEIN
+HV = [("inv_akt", "Investitionen mit AfA (aktiviert)",
+       f"=IF({Z['inv']}>{Z['grenze15']},{Z['inv']},IF({A['inv1s']}=\"Aktivieren\",{A['inv1']},0)+IF({A['inv2s']}=\"Aktivieren\",{A['inv2']},0))"),
+      ("inv_sof", "Investitionen sofort absetzbar (Jahr 1)", f"={Z['inv']}-$C${hr+1}"),
+      ("afab", "AfA-Basis", f"=({A['kp']}+{Z['nk']})*{A['geb']}+$C${hr+1}")]
+for i, (k, t, f) in enumerate(HV):
+    r = hr + 1 + i
+    ck.cell(row=r, column=1, value=t).font = KLEIN
+    z = ck.cell(row=r, column=3, value=f); z.number_format = EUR; z.font = KLEIN
+    Z[k] = f"$C${r}"
+HILF_END = hr + len(HV) + 1
+
+sub(5, "Betrachtungszeitpunkt")
+inp(5, "halte", "VERKAUF NACH … JAHREN", "Jahre", 10, "0", "1–30; Verkauf nach mehr als 10 Jahren ist steuerfrei")
 
 # ---------------------------------------------------------------- Jahr für Jahr (Motor)
 jt = wb.create_sheet("Jahr für Jahr")
@@ -248,78 +324,74 @@ vc.add_data(Reference(jt, min_col=28, min_row=H, max_row=H + 30), titles_from_da
 vc.set_categories(Reference(jt, min_col=2, min_row=H + 1, max_row=H + 30))
 jt.add_chart(vc, "R37")
 
-# ---------------------------------------------------------------- Kennzahlen heute / im Betrachtungsjahr (rechts oben im Cockpit)
-band(4, 6, "Kennzahlen heute (Jahr 1, pro Monat)")
-K = [
-    ("warm", "Warmmiete", f"={J1('F')}/12", EUR2),
-    ("bew", "− Bewirtschaftungskosten", f"=({J1('E')}-{J1('G')}-{J1('H')}-{J1('J')})/-12", EUR2),
-    ("zins", "− Zinsen", f"=-({J1('M')}+{J1('Q')})/12", EUR2),
-    ("tilg", "− Tilgung", f"=-({J1('N')}+{J1('R')})/12", EUR2),
-    ("cfop", "→ Cashflow operativ", f"={J1('S')}/12", EUR2),
-    ("st", "− Steuern (+ = Erstattung)", f"=-{J1('V')}/12", EUR2),
-    ("cfn", "→ CASHFLOW NACH STEUERN", f"={J1('W')}/12", EUR2),
-    ("vz", "Vermögenszuwachs (Cashflow + Tilgung)", f"=G11-G8", EUR2),
-    ("nkm", "Nettokaltmiete pro Jahr", f"={J1('D')}", EUR),
-    ("brutto", "Bruttomietrendite", f"=G13/{A['kp']}", PCT),
-    ("faktor", "Kaufpreisfaktor", f"={A['kp']}/G13", "0.0"),
-    ("netto", "Nettomietrendite", f"=({J1('D')}+{J1('G')}+{J1('H')})/Cockpit!{Z['ges']}", PCT),
-    ("ekr", "Eigenkapitalrendite p. a. (Jahr 1)", f"=IFERROR(({J1('W')}+{J1('N')}+{J1('R')})/Cockpit!{Z['ek']},0)", PCT),
-    ("zinsrisk", "Zinsänderungsrisiko: Zins Darl. I für Cashflow 0", f"=IFERROR({A['z1']}+G11*12/(Cockpit!{Z['d1']}*(1-{A['steuer']})),0)", PCT2),
-]
-for i, (k, t, f, fm) in enumerate(K):
-    rr = 5 + i
-    ck.cell(row=rr, column=6, value=t).font = B if t.isupper() or t.startswith("→") else Font()
-    z = ck.cell(row=rr, column=7, value=f); z.number_format = fm
-    if t.isupper():
-        z.font = B
-    Z[k] = f"$G${rr}"
-ck.cell(row=18, column=9, value="steigt der Zins nach der Bindung darüber, zahlst du zu").font = KLEIN
-for k, rng in (("cfn", "G11"), ("brutto", "G14"), ("netto", "G16"), ("ekr", "G17"), ("cfop", "G9")):
-    key = {"cfn": "cf", "cfop": "cf", "brutto": "brutto", "netto": "netto", "ekr": "ekr"}[k]
-    ck.conditional_formatting.add(rng, FormulaRule(formula=[f"{rng}>=Einstellungen!$C${ {'brutto':5,'netto':6,'ekr':7,'cf':8}[key] }"], fill=GRUEN))
-    ck.conditional_formatting.add(rng, FormulaRule(formula=[f"AND({rng}<Einstellungen!$C${ {'brutto':5,'netto':6,'ekr':7,'cf':8}[key] },{rng}>=Einstellungen!$D${ {'brutto':5,'netto':6,'ekr':7,'cf':8}[key] })"], fill=GELB))
-    ck.conditional_formatting.add(rng, FormulaRule(formula=[f"{rng}<Einstellungen!$D${ {'brutto':5,'netto':6,'ekr':7,'cf':8}[key] }"], fill=ROT))
 
-band(21, 6, "Im Betrachtungsjahr (Verkauf am Ende)")
-ck["F22"] = '="Betrachtungszeitpunkt: "&' + A["halte"] + '&" Jahre nach Kauf (Jahr "&(' + A["kaufjahr"] + '+' + A["halte"] + '-1)&")"'
-ck["F22"].font = B
-FU = [
-    ("Nettokaltmiete pro Monat", f"={IX('D')}/12", EUR2),
-    ("Cashflow nach Steuern pro Monat", f"={IX('W')}/12", EUR2),
-    ("Wert der Immobilie", f"={IX('Y')}", EUR),
-    ("Restschuld", f"={IX('Z')}", EUR),
-    ("Summe Cashflow bis dahin", f"={IX('X')}", EUR),
-    ("Steuer bei Verkauf", f"={IX('AA')}", EUR),
-    ("Geld beim Verkauf (nach Makler, Schulden, Steuer)", f"=G25*(1-{A['vk']})-G26-G28", EUR),
-    ("VERMÖGENSZUWACHS", f"={IX('AB')}", EUR),
-    ("RENDITE AUF DEIN EIGENKAPITAL P. A.", "=IRR(G90:AK90)", PCT),
-]
-for i, (t, f, fm) in enumerate(FU):
-    rr = 23 + i
-    ck.cell(row=rr, column=6, value=t).font = B if t.isupper() else Font()
-    z = ck.cell(row=rr, column=7, value=f); z.number_format = fm
-    if t.isupper():
-        z.font = B; z.fill = SUMF
-# Zahlungsreihe für IRR (Zeile 89/90, Spalte G..AK = Jahr 0..30)
-ck.cell(row=89, column=6, value="Zahlungsreihe für die Rendite").font = KLEIN
-for c in range(31):
-    col = 7 + c
-    ck.cell(row=89, column=col, value=f"Jahr {c}").font = KLEIN
-    v = (f"=-Cockpit!{Z['ek']}" if c == 0 else
-         f"=IF({c}<{A['halte']},'Jahr für Jahr'!W{H+c},IF({c}={A['halte']},'Jahr für Jahr'!W{H+c}+$G$29,0))")
-    z = ck.cell(row=90, column=col, value=v); z.number_format = EUR; z.font = KLEIN
-
-band(34, 6, "Hinweise")
+# ---------------------------------------------------------------- Block 5 + 6: Kennzahlen heute / in der Zukunft
+IX = lambda col: f"INDEX({RNG(col)},{A['halte']})"
+sub(4, "Cashflow pro Monat (Jahr 1)")
+out(4, "warm", "Warmmiete", f"={J1('F')}/12", EUR2, "€")
+out(4, "bewk", "− Bewirtschaftungskosten", f"=-({J1('E')}-{J1('G')}-{J1('H')}-{J1('J')})/12", EUR2, "€")
+out(4, "zins", "− Zinsen", f"=-({J1('M')}+{J1('Q')})/12", EUR2, "€")
+out(4, "tilg", "− Tilgung", f"=-({J1('N')}+{J1('R')})/12", EUR2, "€")
+out(4, "cfop", "→ Cashflow operativ", f"={J1('S')}/12", EUR2, "€", bold=True)
+out(4, "st", "− Steuern (+ = Erstattung)", f"=-{J1('V')}/12", EUR2, "€")
+out(4, "cfn", "→ CASHFLOW NACH STEUERN", f"={J1('W')}/12", EUR2, "€")
+out(4, "vz", "Vermögenszuwachs (Cashflow + Tilgung)", f"={Z['cfn']}-{Z['tilg']}", EUR2, "€")
+sub(4, "Miete und Mietrendite")
+out(4, "nkm", "Nettokaltmiete pro Jahr", f"={J1('D')}", EUR, "€")
+out(4, "brutto", "Bruttomietrendite", f"={Z['nkm']}/{A['kp']}", PCT)
+out(4, "faktor", "Kaufpreisfaktor", f"={A['kp']}/{Z['nkm']}", "0.0")
+out(4, "netto", "Nettomietrendite", f"=({J1('D')}+{J1('G')}+{J1('H')})/{Z['ges']}", PCT)
+sub(4, "Eigenkapitalrendite und Zinsrisiko")
+out(4, "ekr", "Eigenkapitalrendite p. a. (Jahr 1)", f"=IFERROR(({J1('W')}+{J1('N')}+{J1('R')})/{Z['ek']},0)", PCT)
+out(4, "zinsrisk", "Zins Darlehen I für Cashflow 0", f"=IFERROR({A['z1']}+{Z['cfn']}*12/({Z['d1']}*(1-{A['steuer']})),0)", PCT2,
+    q="steigt der Zins nach der Bindung darüber, zahlst du zu")
+sub(4, "Hinweise")
 NOTES = [
-    '=IF(G11>=0,"✔ Die Wohnung trägt sich selbst.","✘ Du zahlst im 1. Jahr "&TEXT(-G11,"0")&" € im Monat zu.")',
-    f'=IF(Cockpit!{Z["anz15"]}="Nein","✔ Renovierung unter der 15-%-Grenze.","⚠ Renovierung über der 15-%-Grenze – nur über AfA.")',
-    f'=IF({A["instand"]}>=Cockpit!{Z["empf_rl"]},"✔ Eigene Instandhaltungsrücklage reicht.","⚠ Eigene Rücklage unter der Empfehlung von "&TEXT(Cockpit!{Z["empf_rl"]},"0")&" €/m².")',
-    '=IF(G18>' + A["anschl"] + ',"✔ Zinsanstieg nach der Bindung verkraftbar.","⚠ Anschlusszins höher als dein Zins für Cashflow 0.")',
+    f'=IF({Z["cfn"]}>=0,"✔ Die Wohnung trägt sich selbst.","✘ Du zahlst im 1. Jahr "&TEXT(-{Z["cfn"]},"0")&" € im Monat zu.")',
+    f'=IF({Z["anz15"]}="Nein","✔ Investitionen unter der 15-%-Grenze.","⚠ Investitionen über der 15-%-Grenze – nur AfA.")',
+    f'=IF({A["instand"]}>={Z["empf_rl"]},"✔ Eigene Rücklage reicht.","⚠ Eigene Rücklage unter Empfehlung ("&TEXT({Z["empf_rl"]},"0")&" €/m²).")',
+    f'=IF({Z["zinsrisk"]}>{A["anschl"]},"✔ Anschlusszins verkraftbar.","⚠ Anschlusszins über deinem Zins für Cashflow 0.")',
 ]
-for i, f in enumerate(NOTES):
-    ck.cell(row=35 + i, column=6, value=f)
+for f in NOTES:
+    r = CUR[4]; ck.cell(row=r, column=COL(4), value=f); CUR[4] = r + 1
 
-ck.freeze_panes = "A4"
+out(5, "jahr", "entspricht dem Jahr", f"={A['kaufjahr']}+{A['halte']}-1", "0")
+sub(5, "Miete und Wert")
+out(5, "nkm_z", "Nettokaltmiete pro Monat", f"={IX('D')}/12", EUR2, "€")
+out(5, "nkm_qm", "pro m²", f"={Z['nkm_z']}/{A['wfl']}", EUR2, "€/m²")
+out(5, "wertv", "Wert der Immobilie", f"={IX('Y')}", EUR, "€")
+out(5, "wert_qm", "pro m²", f"={Z['wertv']}/{A['wfl']}", EUR, "€/m²")
+sub(5, "Cashflow")
+out(5, "cf_z", "Cashflow nach Steuern pro Monat", f"={IX('W')}/12", EUR2, "€")
+out(5, "sumcf", "Summe Cashflow bis dahin", f"={IX('X')}", EUR, "€")
+sub(5, "Verkauf am Ende")
+out(5, "rest", "Restschuld", f"={IX('Z')}", EUR, "€")
+out(5, "stv", "Steuer auf den Verkaufsgewinn", f"={IX('AA')}", EUR, "€")
+out(5, "geld", "Geld beim Verkauf", f"={Z['wertv']}*(1-{A['vk']})-{Z['rest']}-{Z['stv']}", EUR, "€", q="nach Makler, Restschuld und Steuer")
+out(5, "verm", "VERMÖGENSZUWACHS", f"={IX('AB')}", EUR, "€")
+out(5, "irr", "RENDITE AUF DEIN EIGENKAPITAL P. A.", "", PCT)
+IRR_ROW = CUR[5] - 1
+ck.cell(row=CUR[5] + 1, column=COL(5), value="Details: Blätter „Verkauf“ und „Jahr für Jahr“").font = KLEIN
+
+# Ampelfarben
+AMP = {"brutto": 5, "netto": 6, "ekr": 7, "cfn": 8, "cfop": 8}
+for k, er in AMP.items():
+    cell = Z[k].replace("$", "")
+    ck.conditional_formatting.add(cell, FormulaRule(formula=[f"{cell}>=Einstellungen!$C${er}"], fill=GRUEN))
+    ck.conditional_formatting.add(cell, FormulaRule(formula=[f"AND({cell}<Einstellungen!$C${er},{cell}>=Einstellungen!$D${er})"], fill=GELB))
+    ck.conditional_formatting.add(cell, FormulaRule(formula=[f"{cell}<Einstellungen!$D${er}"], fill=ROT))
+
+# Zahlungsreihe für die Rendite (unter den Hilfswerten)
+zr = HILF_END + 2
+ck.cell(row=zr, column=1, value="Zahlungsreihe für die Rendite (Jahr 0 bis 30)").font = KLEIN
+for c in range(31):
+    col = 2 + c
+    ck.cell(row=zr, column=col, value=f"Jahr {c}").font = KLEIN
+    v = (f"=-{Z['ek']}" if c == 0 else
+         f"=IF({c}<{A['halte']},'Jahr für Jahr'!W{H+c},IF({c}={A['halte']},'Jahr für Jahr'!W{H+c}+{Z['geld']},0))")
+    z = ck.cell(row=zr + 1, column=col, value=v); z.number_format = EUR; z.font = KLEIN
+ck[Z["irr"].replace("$", "")] = f"=IRR(B{zr+1}:AF{zr+1})"
+ck.freeze_panes = "A5"
 
 # ---------------------------------------------------------------- Verkauf (anschaulich)
 vs = wb.create_sheet("Verkauf")
@@ -328,18 +400,18 @@ vs["A2"] = "Betrachtungszeitpunkt im Cockpit ändern – alles hier passt sich a
 VK = [
     ("h", "1  Was du beim Verkauf bekommst"),
     ("Kaufpreis heute", f"={X('kp')}"),
-    ("Wert beim Verkauf", f"=Cockpit!$G$25"),
+    ("Wert beim Verkauf", f"=Cockpit!{Z['wertv']}"),
     ("− Makler beim Verkauf", f"=-C6*{X('vk')}"),
-    ("− Restschuld an die Bank", "=-Cockpit!$G$26"),
-    ("− Steuer auf den Verkaufsgewinn", "=-Cockpit!$G$28"),
+    ("− Restschuld an die Bank", f"=-Cockpit!{Z['rest']}"),
+    ("− Steuer auf den Verkaufsgewinn", f"=-Cockpit!{Z['stv']}"),
     ("t", "→ Geld, das beim Verkauf auf deinem Konto landet", "=SUM(C6:C9)"),
     ("h", "2  Dein Gewinn über die ganze Zeit"),
     ("Geld beim Verkauf", "=C10"),
-    ("+ Summe aller Cashflows nach Steuern", "=Cockpit!$G$27"),
+    ("+ Summe aller Cashflows nach Steuern", f"=Cockpit!{Z['sumcf']}"),
     ("− dein Eigenkapital", f"=-Cockpit!{Z['ek']}"),
     ("t", "→ DEIN GEWINN", "=SUM(C12:C14)"),
     ("Gewinn pro Jahr", f"=C15/{X('halte')}"),
-    ("Rendite auf dein Eigenkapital p. a.", "=Cockpit!$G$31"),
+    ("Rendite auf dein Eigenkapital p. a.", f"=Cockpit!{Z['irr']}"),
 ]
 rr = 4
 for it in VK:
@@ -383,10 +455,10 @@ BK = [
     ("  Zins / Tilgung", f'=TEXT({X("z1")}*100,"0.00")&" % / "&TEXT({X("t1")}*100,"0.00")&" %"', None),
     ("Darlehen II", f"={X('d2')}", EUR), ("Beleihung (Darlehen ÷ Kaufpreis)", f"=Cockpit!{Z['dar']}/{X('kp')}", PCT),
     ("Kapitaldienst pro Monat", f"=Cockpit!{Z['r1']}+Cockpit!{Z['r2']}", EUR2),
-    ("h", "Rentabilität"), ("Nettokaltmiete pro Monat", f"=Cockpit!$G$13/12", EUR2), ("Bruttomietrendite", "=Cockpit!$G$14", PCT),
-    ("Kaufpreisfaktor", "=Cockpit!$G$15", "0.0"),
-    ("Kapitaldienstdeckung (Kaltmiete ÷ Kapitaldienst)", f"=(Cockpit!$G$13/12)/(Cockpit!{Z['r1']}+Cockpit!{Z['r2']})", "0.00"),
-    ("Cashflow nach Steuern pro Monat", "=Cockpit!$G$11", EUR2),
+    ("h", "Rentabilität"), ("Nettokaltmiete pro Monat", f"=Cockpit!{Z['nkm']}/12", EUR2), ("Bruttomietrendite", f"=Cockpit!{Z['brutto']}", PCT),
+    ("Kaufpreisfaktor", f"=Cockpit!{Z['faktor']}", "0.0"),
+    ("Kapitaldienstdeckung (Kaltmiete ÷ Kapitaldienst)", f"=(Cockpit!{Z['nkm']}/12)/(Cockpit!{Z['r1']}+Cockpit!{Z['r2']})", "0.00"),
+    ("Cashflow nach Steuern pro Monat", f"=Cockpit!{Z['cfn']}", EUR2),
 ]
 rr = 4
 for it in BK:
