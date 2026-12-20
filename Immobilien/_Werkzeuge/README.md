@@ -15,3 +15,5 @@ Benötigt: Python 3 mit `openpyxl` und `lxml`, LibreOffice (`soffice`), Node.js 
 | `werkzeugliste.py` | Baut die Werkzeug- und Materialliste (Excel) | `python3 werkzeugliste.py /pfad/wz_raw.xlsx`, danach `excel_werte_speichern.py` |
 | `objekt_rechner.py` | Objekt-Rechner für Vermietung mit bis zu 2 Wohnungen (Spalten: konservativ, Spanne, günstig) aus einer `objekt.json` | `python3 objekt_rechner.py objekt.json roh.xlsx`, danach `excel_werte_speichern.py` |
 | `gebietsplan.js` | Erzeugt den Gebietsplan für Kauf mit Rückmietung (Word) | `NODE_PATH=$(npm root -g) node gebietsplan.js ../Kauf-mit-Rueckmietung/04_Gebietsplan/Gebietsplan_Rueckmietung_Damme.docx` |
+
+| `kalkulations_cockpit.py` | **Standard:** Kalkulations-Cockpit (Buy & Hold) aus einer JSON-Datei erzeugen |

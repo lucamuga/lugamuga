@@ -1,4 +1,4 @@
-"""Kalkulations-Cockpit im Spalten-Layout (6 Blöcke nebeneinander, Aufbau angelehnt an ein Cockpit-Kalkulationstool):
+"""Kalkulations-Cockpit im Spalten-Layout (6 Blöcke nebeneinander, ):
 Objekt und Investition · Miete, Steuern, Rücklagen · Bewirtschaftungskosten · Finanzierung · Kennzahlen heute · Kennzahlen in der Zukunft.
 Dazu: Jahr für Jahr (30 J.), Verkauf, Bankgespräch, Einstellungen. Alles mit Formeln, kein Blattschutz, ein Wert je Annahme.
 Erläuterungen zu den Eingaben stehen als Kommentar an der Beschriftung.
