@@ -1,18 +1,24 @@
-# Kalkulationsgrundlage – Kalkulations-Cockpit
+# Kalkulationsgrundlage – Kalkulations-Cockpit (Version 2)
 
-Unsere Standard-Kalkulation für Buy & Hold. Eigene Umsetzung, in der **alles über Formeln rechnet** – auch Steuer, Verlauf über 30 Jahre, Verkauf und Bankgespräch.
+Unsere Standard-Kalkulation für Buy & Hold. In der Datei **rechnet alles über Formeln**: Steuer, Verlauf über 30 Jahre, Verkauf, Analyse und sogar die Nachricht an den Verkäufer.
 
-**Vorlage:** `Kalkulations_Cockpit_Vorlage.xlsx` – für ein neues Objekt kopieren, nur hellblaue Felder ausfüllen.
-Erzeugt mit `_Werkzeuge/kalkulations_cockpit.py` (Werte je Objekt per JSON).
+**Vorlage:** `Kalkulations_Cockpit_Vorlage.xlsx` – für ein neues Objekt kopieren und nur die hellblauen Felder ausfüllen.
+Erzeugt wird sie mit `_Werkzeuge/kalkulations_cockpit.py` (die Werte je Objekt kommen aus einer JSON-Datei).
 
-| Blatt | Inhalt |
+| Reiter | Inhalt |
 |---|---|
-| Cockpit | 6 Blöcke nebeneinander: Objekt und Investition · Miete, Steuern, Rücklagen · Bewirtschaftungskosten · Finanzierung · Kennzahlen heute · Kennzahlen in der Zukunft. Eingaben (Objekt, Kauf, Investitionen, Miete, Hausgeld, Finanzierung mit Eigenkapital-Eingabe und 2 Darlehen, Steuern, Prognose) · Kennzahlen heute mit Ampel · Ergebnis im Betrachtungsjahr · Hinweise |
-| Jahr für Jahr | 30 Jahre: Miete, Hausgeld, Zinsen/Tilgung beider Darlehen, Steuer, Cashflow, Wert, Restschuld, Vermögenszuwachs bei Verkauf |
-| Verkauf | Vom Verkaufswert bis zum Gewinn, Vergleich 5–30 Jahre |
-| Bankgespräch | Übersicht für die Bank (Objekt, Finanzierung, Rentabilität, Kapitaldienstdeckung) |
-| Einstellungen | Ampel-Schwellen |
+| **Übersicht** | Ampel-Urteil (gut / mit Vorsicht / Finger weg) · 8 Kennzahl-Kacheln · Stellschrauben (Kaufpreis, Miete, Eigenkapital, Zins, Tilgung, Haltedauer) · Cashflow im 1. Jahr · die 4 wichtigsten Punkte aus der Analyse · 2 Diagramme. Passt auf eine A4-Seite. |
+| Eingaben | alle weiteren Annahmen in 9 Abschnitten, je ein Wert, mit sichtbarem Hinweis bzw. Quelle |
+| Berechnung | alle Zwischenergebnisse zum Nachvollziehen (Hilfswerte eingeklappt) |
+| Jahr für Jahr | 30 Jahre: Miete, Kosten, beide Darlehen, Steuer, Cashflow, Wert, Gewinn bei Verkauf; das Verkaufsjahr ist markiert |
+| Verkauf | vom Verkaufswert bis zum Gewinn, Vergleich 5–30 Jahre |
+| **Analyse** | 18 automatische Prüfpunkte mit Ampel und Erklärung · Einschätzung zum Objekt (Fazit, Chancen, Probleme) · 16 typische Fallen mit Schutz · Verhandlungstipps |
+| **Nachricht** | freundliche, fertige Nachricht an Verkäufer oder Makler; die Fragen passen sich dem Objekt an (vermietet, Baujahr, Sonderumlage, Ferienanlage) |
+| Checkliste | 15 Unterlagen mit Status-Auswahl und Fortschritt |
+| Bankgespräch | druckfertige Übersicht für die Bank |
+| Textbausteine | Texte der Nachricht – frei änderbar |
+| Einstellungen | Grenzen für Ampel und Prüfpunkte |
 
-Ergänzungen gegenüber der Vorlage: Steuer auf den Verkaufsgewinn bis 10 Jahre, schrittweise Mieterhöhung bis zur ortsüblichen Miete (Kappungsgrenze), automatische Prüfung der 15-%-Grenze, Anschlusszins nach der Zinsbindung, Zinsänderungsrisiko, Grunderwerbsteuer Niedersachsen 5 %.
+Bedienung: Hellblau = Eingabe, grau = Wert kommt von der Übersicht. Kein Blattschutz – alle Zellen und Formeln sind änderbar. Jeder Reiter ist fürs Drucken eingerichtet (eine Seite breit).
 
-Kein Blattschutz – alle Zellen und Formeln sind änderbar. Erklärungen zu den Eingaben stehen als Kommentar an der Beschriftung (Maus drüber).
+Rechenlogik: Steuer auf den Verkaufsgewinn bis 10 Jahre, schrittweise Mieterhöhung bis zur ortsüblichen Miete (Kappungsgrenze), Prüfung der 15-%-Grenze (Sonderumlagen zählen mit), Anschlusszins nach der Zinsbindung, Zinsänderungsrisiko, Grunderwerbsteuer Niedersachsen 5 %.

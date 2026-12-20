@@ -1,0 +1,96 @@
+{
+ "_titel": "Kalkulations-Cockpit – ETW Bad Essen, Ludwigsweg 10 (3. OG, 66 m²)",
+ "_hinweis": "Kleinanzeigen 3564970546 · privat, provisionsfrei, Bj. 1978, Aufzug, Pool, wird frei. Gerechnet als Dauervermietung. Nur hellblaue Felder ändern. Keine Steuer-, Rechts- oder Finanzberatung.",
+ "adresse": [
+  "Ludwigsweg 10, 49152 Bad Essen"
+ ],
+ "kuerzel": [
+  "BE-Lu"
+ ],
+ "wfl": [
+  66
+ ],
+ "baujahr": [
+  1978
+ ],
+ "kp": [
+  108000,
+  "Anzeige"
+ ],
+ "makler": [
+  0,
+  "privat, provisionsfrei"
+ ],
+ "miete": [
+  7.0,
+  "Neuvermietung: Bad Essen Angebote meist 6–7 €/m², Ø ca. 9,4–9,7 €/m² (wohnungsboerse.net) für neuere Wohnungen; Bj. 1978 in Ferienanlage → 7,00"
+ ],
+ "mieterh": [
+  "Nein"
+ ],
+ "zielmiete": [
+  7.0
+ ],
+ "hg_uml": [
+  300,
+  "Hausgeld 410 € − nicht umlagefähig 110 € (geschätzt); Pool/Aufzug/Hausmeister umlagefähig"
+ ],
+ "grundsteuer": [
+  15,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  110,
+  "Verwaltung 35 € + Rücklage 75 € (geschätzt)"
+ ],
+ "weg_rl": [
+  75,
+  "erfragen"
+ ],
+ "ausfall": [
+  0.04,
+  "Leerstand bis zur ersten Vermietung + Anlage mit Ferienwohnungen"
+ ],
+ "ekin": [
+  20000,
+  "deine Eingabe"
+ ],
+ "halte": [
+  15
+ ],
+ "objektart": [
+  "Eigentumswohnung"
+ ],
+ "ort": [
+  "Bad Essen"
+ ],
+ "quelle": [
+  "Kleinanzeigen 3564970546"
+ ],
+ "vermietet": [
+  "wird frei"
+ ],
+ "ferien": [
+  "Ja"
+ ],
+ "ansprech": [
+  "Frau/Herr S.",
+  "Anzeige: „M.S.“ – Namen vor dem Absenden ergänzen"
+ ],
+ "firma": [
+  "privat"
+ ],
+ "_stand": "20.12.2026",
+ "_fazit": "Gepflegte, seniorengerechte Wohnung in einer Ferien- bzw. Kuranlage mit Pool, provisionsfrei. Das Hausgeld von 410 € (6,21 €/m²) ist sehr hoch, und eine Miete steht nicht in der Anzeige. Als normale Dauervermietung mit 462 € kalt zahlst du dauerhaft ca. 192 €/Monat zu und hast nach 15 Jahren nur ca. 10.200 € Gewinn (1,7 % pro Jahr). Nicht empfehlenswert, solange Preis oder Hausgeld nicht deutlich niedriger sind.",
+ "_chancen": [
+  "Provisionsfrei, barrierefrei mit Aufzug: passt gut für Senioren als Mieter.",
+  "Gepflegte Anlage mit Pool, Lage im Kurort.",
+  "Ferienvermietung kann mehr bringen, bedeutet aber viel Arbeit, Möblierung, Reinigung, Leerstand im Winter und Gewerbe- oder Steuerfragen. Hier nicht gerechnet."
+ ],
+ "_probleme": [
+  "Hausgeld 410 € frisst fast die ganze Kaltmiete, die Warmmiete wird für Mieter sehr hoch.",
+  "Ferienanlage: Prüfe Teilungserklärung und Bebauungsplan. Ist Dauerwohnen dort erlaubt oder nur Ferienwohnen (Sondergebiet)? Davon hängen Vermietung, Finanzierung und Wiederverkauf ab.",
+  "Banken finanzieren Ferienwohnungen oft schlechter (mehr Eigenkapital, höherer Zins).",
+  "In den Daten ist „Denkmal“ markiert. Bitte prüfen, wahrscheinlich ein Fehler."
+ ]
+}

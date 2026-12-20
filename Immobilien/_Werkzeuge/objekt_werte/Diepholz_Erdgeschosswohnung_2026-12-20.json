@@ -1,0 +1,95 @@
+{
+ "_titel": "Kalkulations-Cockpit – EG-Wohnung Diepholz (70 m², Terrasse, Garten, Garage)",
+ "_hinweis": "Immowelt eed3de50 · Denver Immobilien, Bj. 1983, 6 WE, vermietet, neue Gastherme vor Verkauf. Status laut Anzeige RESERVIERT. Nur hellblaue Felder ändern. Keine Steuer-, Rechts- oder Finanzberatung.",
+ "adresse": [
+  "49356 Diepholz, Zentrum"
+ ],
+ "kuerzel": [
+  "DH-EG"
+ ],
+ "wfl": [
+  70
+ ],
+ "baujahr": [
+  1983
+ ],
+ "kp": [
+  95000,
+  "Anzeige"
+ ],
+ "makler": [
+  0.0357,
+  "Anzeige: Provision geteilt, 3,57 % für dich"
+ ],
+ "miete": [
+  7.429,
+  "Anzeige: 520 € kalt ab 01.01.2027 inkl. Garage"
+ ],
+ "mieterh": [
+  "Ja"
+ ],
+ "zielmiete": [
+  7.8,
+  "Diepholz Ø 7,93–8,42 €/m²; Bj. 1983 mit Garage → 7,80"
+ ],
+ "hg_uml": [
+  76,
+  "Hausgeld 166 € − nicht umlagefähig 90 € (geschätzt); Heizung über eigene Therme"
+ ],
+ "grundsteuer": [
+  15,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  90,
+  "Verwaltung 30 € + Rücklage 60 € (geschätzt)"
+ ],
+ "weg_rl": [
+  60,
+  "erfragen"
+ ],
+ "ekin": [
+  20000,
+  "deine Eingabe"
+ ],
+ "halte": [
+  15
+ ],
+ "objektart": [
+  "Eigentumswohnung (EG)"
+ ],
+ "ort": [
+  "Diepholz"
+ ],
+ "quelle": [
+  "Immowelt eed3de50"
+ ],
+ "energie": [
+  "D"
+ ],
+ "vermietet": [
+  "Ja"
+ ],
+ "ansprech": [
+  "Frau Idelmann"
+ ],
+ "firma": [
+  "Denver Immobilien GmbH"
+ ],
+ "vergl_kp": [
+  2000,
+  "Diepholz ETW Ø ca. 1.960–2.250 €/m²"
+ ],
+ "_stand": "20.12.2026",
+ "_fazit": "Die beste der vier Wohnungen. Der Preis ist günstig (1.357 €/m², Faktor 15,2), das Hausgeld mit 166 € niedrig, und der Verkäufer tauscht die Therme vorher aus. Du zahlst nur ca. 90 € im Monat zu, später ca. 65 €. Nach 15 Jahren liegt der Gewinn bei ca. 25.200 € (4,7 % pro Jahr). Achtung: Die Anzeige steht auf „RESERVIERT“. Frag sofort nach, ob sie noch zu haben ist.",
+ "_chancen": [
+  "Niedriges Hausgeld und eine neue Therme, deshalb kommen in den nächsten Jahren wenig Kosten auf dich zu.",
+  "Garten, Terrasse und Garage machen die Wohnung für Mieter attraktiv, sie wird leicht wiedervermietet.",
+  "Kleines Haus mit 6 Parteien, das ist meist eine überschaubare Eigentümergemeinschaft."
+ ],
+ "_probleme": [
+  "Die Anzeige ist reserviert, vielleicht ist die Wohnung schon weg.",
+  "Die Miete wurde gerade auf 520 € erhöht. Die nächste Erhöhung ist frühestens nach 15 Monaten möglich, der Spielraum ist klein.",
+  "Baujahr 1983: Fenster, Dach und Fassade des Hauses prüfen."
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "_titel": "Kalkulations-Cockpit – ETW Vechta (EG, 61,3 m², Terrasse, Tiefgarage)",
+ "_hinweis": "Immowelt 7f7cedfe · Haskamp Immobilien, Bj. 1982, vermietet, eigene Gastherme. Nur hellblaue Felder ändern. Keine Steuer-, Rechts- oder Finanzberatung.",
+ "adresse": [
+  "Vechta (49377)"
+ ],
+ "kuerzel": [
+  "VEC-EG"
+ ],
+ "wfl": [
+  61.32
+ ],
+ "baujahr": [
+  1982
+ ],
+ "kp": [
+  130000,
+  "Anzeige"
+ ],
+ "makler": [
+  0.0357,
+  "Anzeige: 3,57 % inkl. MwSt."
+ ],
+ "miete": [
+  6.882,
+  "Anzeige: 5.064 €/Jahr = 422 € kalt inkl. Tiefgarage"
+ ],
+ "mieterh": [
+  "Ja"
+ ],
+ "zielmiete": [
+  8.5,
+  "Vechta Angebotsmieten Ø 9,7–10,4 €/m² (mietspiegeltabelle.de, miet-check.de); Bestand Bj. 1982 darunter → 8,50"
+ ],
+ "kapp": [
+  0.2,
+  "Vechta: 20 % (nicht in der Nds. Liste mit 15 %)"
+ ],
+ "hg_uml": [
+  100,
+  "Hausgeld nicht angegeben → Schätzung 3,20 €/m² ohne Heizung = 195 €"
+ ],
+ "grundsteuer": [
+  15,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  95,
+  "Verwaltung 30 € + Rücklage 65 € (inkl. Tiefgarage, geschätzt)"
+ ],
+ "weg_rl": [
+  65,
+  "erfragen"
+ ],
+ "ekin": [
+  20000,
+  "deine Eingabe"
+ ],
+ "halte": [
+  15
+ ],
+ "objektart": [
+  "Eigentumswohnung"
+ ],
+ "ort": [
+  "Vechta"
+ ],
+ "quelle": [
+  "Immowelt 7f7cedfe"
+ ],
+ "energie": [
+  "D"
+ ],
+ "vermietet": [
+  "Ja"
+ ],
+ "ansprech": [
+  "Herr Areschin"
+ ],
+ "firma": [
+  "Haskamp Immobilien GmbH"
+ ],
+ "_stand": "20.12.2026",
+ "_fazit": "Gute Lage in Vechta, aber für die Miete viel zu teuer: Kaufpreis ÷ Jahresmiete = 25,7. Du zahlst anfangs ca. 305 €/Monat zu, auch mit Mieterhöhung noch ca. 240 €. Nach 15 Jahren bleiben nur ca. 9.400 € Gewinn (1,4 % pro Jahr). Nicht empfehlenswert zu diesem Preis.",
+ "_chancen": [
+  "Vechta ist ein gefragter Mietmarkt (Uni), die Wohnung ist leicht vermietbar.",
+  "Tiefgarage, Terrasse und eigene Therme sind gut für Mieter.",
+  "Die Miete liegt unter dem Markt, deshalb hat sie Luft nach oben."
+ ],
+ "_probleme": [
+  "Der Preis passt nicht zur Miete. Damit die Wohnung sich ungefähr selbst trägt, müsste der Preis deutlich niedriger sein.",
+  "Hausgeld und Rücklage sind unbekannt.",
+  "Wohnen mit Kochnische spricht vor allem Singles und Studenten an, deshalb wechseln die Mieter öfter."
+ ]
+}

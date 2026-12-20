@@ -1,0 +1,114 @@
+{
+ "_titel": "Kalkulations-Cockpit – ETW Osnabrück-Haste (EG, 70,8 m²)",
+ "_hinweis": "ImmoScout 172399382 · Bj. 1967, vermietet, Sonderumlage Wasserleitungen 37.400 € beschlossen (zurückgestellt). Nur hellblaue Felder ändern. Keine Steuer-, Rechts- oder Finanzberatung.",
+ "adresse": [
+  "Haste, 49090 Osnabrück"
+ ],
+ "kuerzel": [
+  "OS-Ha"
+ ],
+ "wfl": [
+  70.8
+ ],
+ "baujahr": [
+  1967
+ ],
+ "kp": [
+  109000,
+  "Anzeige"
+ ],
+ "makler": [
+  0.0357,
+  "Anzeige: 3,57 % inkl. MwSt."
+ ],
+ "inv1": [
+  0
+ ],
+ "inv1s": [
+  "Aktivieren",
+  "liegt über der 15-%-Grenze → anschaffungsnah, über die AfA"
+ ],
+ "inv1w": [
+  0,
+  "Werterhalt, keine Wertsteigerung"
+ ],
+ "miete": [
+  7.415,
+  "Anzeige: 6.300 €/Jahr = 525 € kalt"
+ ],
+ "mieterh": [
+  "Ja"
+ ],
+ "zielmiete": [
+  9.0,
+  "Haste Median 9,00 €/m² (mietpreise.info, 9/2025); Mietspiegel OS 2025/26 prüfen"
+ ],
+ "kapp": [
+  0.15,
+  "Osnabrück: abgesenkte Kappungsgrenze 15 % (Nds. Mieterschutzverordnung)"
+ ],
+ "hg_uml": [
+  225,
+  "Hausgeld 325,69 € − nicht umlagefähig 101 € (geschätzt)"
+ ],
+ "grundsteuer": [
+  15,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  101,
+  "Verwaltung 30 € + Rücklage 71 € (1 €/m², geschätzt)"
+ ],
+ "weg_rl": [
+  71,
+  "ca. 1 €/m² – erfragen"
+ ],
+ "ekin": [
+  20000,
+  "deine Eingabe"
+ ],
+ "halte": [
+  15
+ ],
+ "objektart": [
+  "Eigentumswohnung"
+ ],
+ "ort": [
+  "Osnabrück-Haste"
+ ],
+ "quelle": [
+  "ImmoScout 172399382"
+ ],
+ "energie": [
+  "D"
+ ],
+ "vermietet": [
+  "Ja"
+ ],
+ "ansprech": [
+  "Herr Sakarya"
+ ],
+ "firma": [
+  "Sakarya Immobilien GmbH"
+ ],
+ "sonder": [
+  37400,
+  "Hauptwasserleitungen (Eigentümerversammlung 2025, Umsetzung zurückgestellt)"
+ ],
+ "inv1n": [
+  "–"
+ ],
+ "_stand": "20.12.2026",
+ "_fazit": "Der Preis wirkt günstig (1.540 €/m²), aber auf der Wohnung liegt eine beschlossene Sonderumlage von 37.400 € für neue Hauptwasserleitungen. Mit Sonderumlage zahlst du anfangs ca. 297 €/Monat zu und hast nach 15 Jahren ca. 19.200 € Verlust. Nur interessant, wenn der Verkäufer die Sonderumlage trägt oder der Preis um diesen Betrag sinkt. Dann zahlst du ca. 157 € im Monat zu, und der Gewinn nach 15 Jahren liegt bei ca. 28.800 € (4,9 % pro Jahr).",
+ "_chancen": [
+  "Osnabrück ist ein Oberzentrum mit Uni und Hochschule, die Nachfrage nach Mietwohnungen ist stabil.",
+  "Die Miete liegt mit 7,42 €/m² deutlich unter dem Markt (ca. 9 €/m²), deshalb kann sie über Jahre steigen.",
+  "Nach dem Leitungstausch ist ein großes Risiko im Haus erledigt."
+ ],
+ "_probleme": [
+  "Sonderumlage 37.400 €: Das ist mehr als ein Drittel des Kaufpreises. Wer bei Fälligkeit Eigentümer ist, muss zahlen. Ohne Regelung im Kaufvertrag zahlst du.",
+  "Die Umsetzung ist nur „zurückgestellt“. Der Betrag kann bei der späteren Ausführung höher ausfallen.",
+  "Kappungsgrenze nur 15 %, deshalb steigt die Miete langsamer.",
+  "Gebäude von 1967: Prüfe, ob weitere Maßnahmen (Strangsanierung, Elektro, Dach, Fassade) kommen."
+ ]
+}

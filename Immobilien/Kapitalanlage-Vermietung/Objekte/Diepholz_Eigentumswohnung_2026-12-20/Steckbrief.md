@@ -2,7 +2,7 @@
 
 **Stand:** 20.12.2026 · Daten über Leverage aus der Anzeige · Rechner: `Diepholz_Eigentumswohnung_2026-12-20_Cockpit.xlsx`
 
-> **Fazit:** Sehr günstiger Preis (1.084 €/m²), aber die Miete des langjährigen Mieters ist mit 4,89 €/m² sehr niedrig und das Hausgeld mit 370 € hoch. Anfangs zahlst du ca. 164 €/Monat zu. Interessant wird die Wohnung nur, wenn du die Miete in Stufen auf die ortsübliche Miete anheben kannst – dann nach 15 Jahren ca. +18.400 € Gewinn (3,7 % pro Jahr).
+> **Fazit:** Sehr günstiger Preis (1.084 €/m²), aber die Miete des langjährigen Mieters ist mit 4,89 €/m² sehr niedrig und das Hausgeld mit 370 € hoch. Anfangs zahlst du ca. 176 €/Monat zu. Interessant wird die Wohnung nur, wenn du die Miete in Stufen auf die ortsübliche Miete anheben kannst – dann nach 15 Jahren ca. +16.500 € Gewinn (3,3 % pro Jahr).
 
 ## Fakten aus der Anzeige
 | | |
@@ -21,11 +21,11 @@ Eigenkapital 18.000 €, Zins 4,4 %, Tilgung 2 %, Steuersatz 30 %. Hausgeld nich
 ## Ergebnis
 | | |
 |---|---|
-| Cashflow nach Steuern Jahr 1 / 2 / 5 / 8 | −164 € / −117 € / −70 € / −47 € pro Monat |
+| Cashflow nach Steuern Jahr 1 / 2 / 5 / 8 | −176 € / −129 € / −83 € / −61 € pro Monat |
 | Kaufpreis ÷ Jahresmiete | 18,5 (wegen der niedrigen Miete) |
-| Verkauf nach 15 Jahren | Wert 96.360 €, Restschuld 43.081 €, Geld beim Verkauf 49.839 € |
-| **Gewinn nach 15 Jahren** | **18.379 €** (3,7 % pro Jahr auf 18.000 €) |
-| Gewinn nach 10 / 20 Jahren | 500 € / 36.500 € |
+| Verkauf nach 15 Jahren | Wert 96.360 €, Restschuld 42.505 €, Geld beim Verkauf 50.416 € |
+| **Gewinn nach 15 Jahren** | **16.485 €** (3,3 % pro Jahr auf 18.000 €) |
+| Gewinn nach 10 / 20 Jahren | −600 € / 33.400 € |
 
 ## Chancen
 - Sehr niedriger Kaufpreis, unter der Hälfte des Diepholzer Durchschnitts.
@@ -33,7 +33,7 @@ Eigenkapital 18.000 €, Zins 4,4 %, Tilgung 2 %, Steuersatz 30 %. Hausgeld nich
 - Familienwohnung mit 4 Zimmern und Balkon, langjähriger Mieter (wenig Wechsel).
 
 ## Probleme
-- Hohe Startlücke: ca. 164 € pro Monat Zuschuss, solange die Miete niedrig ist.
+- Hohe Startlücke: ca. 176 € pro Monat Zuschuss, solange die Miete niedrig ist.
 - Mieterhöhung nur in Stufen (Kappungsgrenze, Begründung über Mietspiegel oder Vergleichswohnungen) – und ein langjähriger Mieter ist oft älter, die Erhöhung muss sozial verträglich sein.
 - Hausgeld 370 € ist hoch: Wie viel davon zahlt der Mieter über die Nebenkosten? Läuft die Heizkostenabrechnung korrekt?
 - Energieklasse G: Du trägst einen großen Teil der CO₂-Kosten; die Eigentümergemeinschaft wird in den nächsten Jahren über Dämmung oder Heizung entscheiden müssen → Sonderumlagen möglich.
