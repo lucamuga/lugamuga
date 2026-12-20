@@ -20,7 +20,7 @@
 | Anbieter | Landessparkasse zu Oldenburg (LzO), Damme |
 
 ## Ergebnis aus dem Rechner
-Datei: `Rechner_Damme-Glueckauf_Zweifamilienhaus.xlsx` (Spalte C vorsichtig, D Spanne, E günstig).
+Datei: `Damme_Zweifamilienhaus_2026-11-21_Rechner.xlsx` (Spalte C vorsichtig, D Spanne, E günstig).
 
 | Kennzahl | Vorsichtig | Günstig |
 |---|---|---|

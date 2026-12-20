@@ -4,7 +4,7 @@ Budget-Variante (Webseite): `bohmte_budget.html` – online: https://claude.ai/a
 
 Webseite (interaktiv): `bohmte_projekt.html` – online: https://claude.ai/artifact/SpzPYbxpGB5D7sCZii38Wp
 
-Datei: `Bohmte_ETW_FixFlip_Renovierung.xlsx` (erzeugt mit `_Werkzeuge/bohmte_reno_rechner.py`)
+Datei: `Bohmte_Eigentumswohnung_2026-11-25_FixFlip-Renovierung.xlsx` (erzeugt mit `_Werkzeuge/bohmte_reno_rechner.py`)
 
 | Blatt | Inhalt |
 |---|---|

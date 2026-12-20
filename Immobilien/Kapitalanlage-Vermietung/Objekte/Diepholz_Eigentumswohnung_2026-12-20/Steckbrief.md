@@ -1,6 +1,6 @@
 # Eigentumswohnung Diepholz, Möldersstr. (ImmoScout 173555891)
 
-**Stand:** 20.12.2026 · Daten über Leverage aus der Anzeige · Rechner: `Diepholz_ETW_Buy_and_Hold.xlsx`
+**Stand:** 20.12.2026 · Daten über Leverage aus der Anzeige · Rechner: `Diepholz_Eigentumswohnung_2026-12-20_Buy-and-Hold.xlsx`
 
 > **Fazit:** Sehr günstiger Preis (1.084 €/m²), aber die Miete des langjährigen Mieters ist mit 4,89 €/m² sehr niedrig und das Hausgeld mit 370 € hoch. Anfangs zahlst du ca. 164 €/Monat zu. Interessant wird die Wohnung nur, wenn du die Miete in Stufen auf die ortsübliche Miete anheben kannst – dann nach 15 Jahren ca. +18.400 € Gewinn (3,7 % pro Jahr).
 

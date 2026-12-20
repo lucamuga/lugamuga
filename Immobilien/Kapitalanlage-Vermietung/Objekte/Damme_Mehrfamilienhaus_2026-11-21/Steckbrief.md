@@ -18,7 +18,7 @@
 | Eindruck Foto | Klinkerbau, Kunststofffenster mit Rollläden, Gauben, Garage – gepflegt, optisch eher 1990er/2000er (unbestätigt) |
 
 ## Ergebnis aus dem Rechner
-Datei: `Rechner_Damme-CAD_Mehrfamilienhaus.xlsx` (C vorsichtig, D Spanne, E günstig). Kaufpreis und Mieten sind **Schätzungen**.
+Datei: `Damme_Mehrfamilienhaus_2026-11-21_Rechner.xlsx` (C vorsichtig, D Spanne, E günstig). Kaufpreis und Mieten sind **Schätzungen**.
 
 | Kennzahl | Vorsichtig | Günstig |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Neubau-Doppelhaushälfte Damme – allkauf Ausbauhaus (Kleinanzeigen 3578260976)
 
-**Stand:** 21.11.2026 · **Quelle:** Kleinanzeigen-Anzeige (PDF), gewerblicher Anbieter (allkauf Handelsvertretung, Gebiet Nord West) · Rechner: `Rechner_Damme-Neubau-DHH.xlsx`
+**Stand:** 21.11.2026 · **Quelle:** Kleinanzeigen-Anzeige (PDF), gewerblicher Anbieter (allkauf Handelsvertretung, Gebiet Nord West) · Rechner: `Damme_Doppelhaushaelfte-Neubau_2026-11-21_Rechner.xlsx`
 
 > **Fazit in einem Satz:** Als Kapitalanlage rechnet sich dieses Haus nicht. Selbst im günstigsten Fall zahlst du jeden Monat rund 95 € zu, im vorsichtigen Fall rund 1.465 €. Der Grund: Ein Neubau kostet in Damme mehr als die Miete hergibt.
 

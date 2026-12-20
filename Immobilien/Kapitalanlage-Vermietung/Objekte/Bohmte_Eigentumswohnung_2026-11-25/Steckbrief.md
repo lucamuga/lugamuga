@@ -1,6 +1,6 @@
 # Eigentumswohnung Bohmte, 1. OG, 80 m² (Kleinanzeigen 3563162731 / ImmoScout 172422160)
 
-**Stand:** 25.11.2026 · Daten über Leverage aus der Anzeige ausgelesen · Rechner: `Rechner_Bohmte_ETW.xlsx`
+**Stand:** 25.11.2026 · Daten über Leverage aus der Anzeige ausgelesen · Rechner: `Bohmte_Eigentumswohnung_2026-11-25_Rechner-erste-Version.xlsx`
 
 > **Fazit:** Günstiger Einstieg (1.275 €/m², Faktor ca. 16), aber vorsichtig gerechnet leicht negativ (−120 €/Monat). Ob die Wohnung gut ist, entscheiden zwei Zahlen, die in der Anzeige fehlen: **aktuelle Miete** und **Hausgeld**.
 
@@ -62,7 +62,7 @@ Annahme: Wohnung ist leer, 500 €/m² Renovierung + 15 % Puffer, 8 Monate, voll
 - 20 % Marge erst bei ca. 37 % Nachlass (Kaufpreis ca. 64.000 €).
 - Zusätzlich: Die Wohnung ist vermietet – ein Flip geht erst, wenn der Mieter auszieht. **Als Flip ungeeignet, als Vermietungsobjekt deutlich besser.**
 
-## Buy & Hold über 20 Jahre (Excel `Bohmte_ETW_Buy_and_Hold.xlsx`, Webseite `bohmte_buy_and_hold.html`, online: https://claude.ai/artifact/WLjb3oSWkRLVU6QKesMHim)
+## Buy & Hold über 20 Jahre (Excel `Bohmte_Eigentumswohnung_2026-11-25_Buy-and-Hold.xlsx`, Webseite `bohmte_buy_and_hold.html`, online: https://claude.ai/artifact/WLjb3oSWkRLVU6QKesMHim)
 Jahr 1 identisch mit dem Excel-Rechner. Zusätzlich: Mietsteigerung, Kostensteigerung, Wertsteigerung, Anschlusszins nach 10 Jahren, Steuer, Verkauf nach 10 Jahren (steuerfrei).
 - **Vorsichtig:** −120 €/Monat Jahr 1, Vermögenszuwachs nach 10 Jahren ca. +3.400 €, Rendite auf 25.000 € Eigenkapital ca. 1,1 % pro Jahr.
 - **Günstig:** +89 €/Monat Jahr 1, nach 10 Jahren ca. +38.600 €, ca. 11,1 % pro Jahr.
@@ -81,11 +81,11 @@ Deine Annahmen: Miete 750 € (9,38 €/m²), Renovierung 24.000 €, Darlehen 1
 Korrekturen: Renovierung ist nicht in der Gesamtinvestition (EK eher 34.800 € statt 10.800 €), 0 % Tilgung baut kein Vermögen auf, 24.000 € Renovierung im 1. Jahr sind „anschaffungsnah“ (über 15 % des Gebäudewerts) → nur 2 % AfA, nicht sofort absetzbar; 750 € gehen nur mit Neuvermietung nach Auszug.
 Realistisch (2 % Tilgung, 4,4 %, 3 Monate leer, Steuersatz 30 %): Cashflow Jahr 1 ca. −119 €/Monat, ab Jahr 2 ca. +13 €/Monat. Vermögenszuwachs nach 10 Jahren hängt am Wert nach Renovierung: bei 102.000 € ca. −1.500 €, bei 140.000 € ca. +39.000 €, bei 150.000 € ca. +49.600 €.
 
-### BOHXXX ohne Renovierung (Excel `Bohmte_BOHXXX_Leverage_ohne_Renovierung.xlsx`)
+### BOHXXX ohne Renovierung (Excel `Bohmte_Eigentumswohnung_2026-11-25_Leverage-ohne-Renovierung.xlsx`)
 Miete 750 €, Darlehen 102.000 € zu 4,2 % ohne Tilgung, Steuersatz 42 %: Cashflow +246 € vor / +175 € nach Steuern pro Monat, Faktor 11,3, Bruttorendite 8,8 %, Vermögenszuwachs nach 10 Jahren ca. +18.700 €, Rendite 19 % p. a. auf 10.781 €.
 Mit 2 % Tilgung: Cashflow nach Steuern ca. +4 €/Monat, Tilgung +173 €/Monat, nach 10 Jahren ca. +21.600 € (Restschuld 76.700 €), Rendite 11,7 % p. a.
 Entscheidend: Sind 750 € die tatsächliche Miete des jetzigen Mieters?
 
 ## Exposé der OLB (04.12.2026)
 Adresse: **Beethovenstr. 6, 49163 Bohmte**. Grundriss: Wohnzimmer 20,9 m², Eltern 15,8 m², Kinder 12,4 m², Kind 8,9 m², Küche 6,5 m², Bad 4,7 m² (Wanne), separates WC 1,6 m², Flur 10,1 m², Loggia 2,0 m². Zeilenbau mit Klinker, Kunststofffenster mit Rollläden, gepflegtes Treppenhaus. Bad im Originalzustand (80er-Fliesen) – bei Mieterwechsel ca. 8.000–10.000 € einplanen, jetzt nicht nötig. Miete und Hausgeld weiter offen.
-Excel `Bohmte_Beethovenstr6_Buy_and_Hold.xlsx` (übliche Werte, Haltedauer 15 Jahre): Cashflow −60 €/Monat, Vermögenszuwachs +91 €/Monat, nach 15 Jahren Gewinn ca. 28.700 € (4,7 % p. a.). Mit 750 € Miete: +54 €/Monat, Gewinn nach 15 Jahren ca. 51.500 €.
+Excel `Bohmte_Eigentumswohnung_2026-11-25_Expose-Haltedauer.xlsx` (übliche Werte, Haltedauer 15 Jahre): Cashflow −60 €/Monat, Vermögenszuwachs +91 €/Monat, nach 15 Jahren Gewinn ca. 28.700 € (4,7 % p. a.). Mit 750 € Miete: +54 €/Monat, Gewinn nach 15 Jahren ca. 51.500 €.

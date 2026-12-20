@@ -10,11 +10,11 @@ Häuser und Wohnungen kaufen, vermieten und langfristig halten (Buy & Hold).
 ## Geprüfte Objekte
 | Objekt | Cashflow vorsichtig / günstig | Kurzfazit |
 |---|---|---|
-| `Damme-Glueckauf_Zweifamilienhaus_IS24-171741799` | −896 € / −48 € | zu teuer für Vermietung; max. ca. 207.500 € |
-| `Damme-CAD_Mehrfamilienhaus_KA-3558261375` | −1.056 € / −150 € | Preis fehlt; erst Mietliste und Preis erfragen |
-| `Damme-Neubau-DHH_allkauf_KA-3578260976` | −1.465 € / −94 € | Neubau-Ausbauhaus; Gesamtkosten weit über Anzeigepreis |
-| `Bohmte_ETW_KA-3563162731` | −120 € / +89 € | günstige ETW, Faktor 13–16; Miete und Hausgeld erfragen |
-| `Diepholz_ETW_IS24-173555891` | −164 € (Jahr 1) | 83.000 €, Miete 374 € sehr niedrig, Hausgeld 370 € – lohnt nur mit Mieterhöhung |
+| `Damme_Zweifamilienhaus_2026-11-21` | −896 € / −48 € | zu teuer für Vermietung; max. ca. 207.500 € |
+| `Damme_Mehrfamilienhaus_2026-11-21` | −1.056 € / −150 € | Preis fehlt; erst Mietliste und Preis erfragen |
+| `Damme_Doppelhaushaelfte-Neubau_2026-11-21` | −1.465 € / −94 € | Neubau-Ausbauhaus; Gesamtkosten weit über Anzeigepreis |
+| `Bohmte_Eigentumswohnung_2026-11-25` | −120 € / +89 € | günstige ETW, Faktor 13–16; Miete und Hausgeld erfragen |
+| `Diepholz_Eigentumswohnung_2026-12-20` | −164 € (Jahr 1) | 83.000 €, Miete 374 € sehr niedrig, Hausgeld 370 € – lohnt nur mit Mieterhöhung |
 
 ## Regel: Nur einrechnen, was nötig ist
 Sanierung und Umbau kommen nur in den Rechner, wenn sie **Pflicht** sind (Gesetz, Sicherheit) oder du **ohne sie nicht vermieten kannst**. Beispiele:
@@ -24,7 +24,7 @@ Sanierung und Umbau kommen nur in den Rechner, wenn sie **Pflicht** sind (Gesetz
 Jeder Steckbrief hat dazu einen Abschnitt „Sanierungs-Check“.
 
 ## So prüfst du ein neues Objekt (Standard ab 20.12.2026: Kalkulations-Cockpit)
-1. Ordner `Objekte/Ort_Objektart_Quelle-ID` anlegen.
+1. Ordner `Objekte/Ort_Immobilienart_JJJJ-MM-TT` anlegen (Datum = Tag der Prüfung), Dateien darin genauso benennen + `_Cockpit`.
 2. Werte als JSON anlegen (ein Wert je Annahme, unbekannte Werte = übliche Werte mit Quelle).
 3. Rechner erzeugen: `python3 _Werkzeuge/kalkulations_cockpit.py roh.xlsx werte.json`, danach `python3 _Werkzeuge/excel_werte_speichern.py roh.xlsx Objekt_Cockpit.xlsx`.
 4. Steckbrief schreiben (Fakten, Ergebnis, Chancen, Probleme, Fragen an den Makler).
