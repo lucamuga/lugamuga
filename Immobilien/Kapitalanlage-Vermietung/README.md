@@ -23,8 +23,9 @@ Sanierung und Umbau kommen nur in den Rechner, wenn sie **Pflicht** sind (Gesetz
 - **Laufende Folgen trotzdem rechnen:** z. B. CO₂-Kosten-Anteil des Vermieters bei schlechter Energieklasse.
 Jeder Steckbrief hat dazu einen Abschnitt „Sanierungs-Check“.
 
-## So prüfst du ein neues Objekt
+## So prüfst du ein neues Objekt (Standard ab 20.12.2026: Kalkulations-Cockpit)
 1. Ordner `Objekte/Ort_Objektart_Quelle-ID` anlegen.
-2. `objekt.json` aus einem vorhandenen Objekt kopieren und die Werte anpassen (konservativ / Spanne / günstig).
-3. Rechner erzeugen: `python3 _Werkzeuge/objekt_rechner.py objekt.json roh.xlsx`, danach `python3 _Werkzeuge/excel_werte_speichern.py roh.xlsx Rechner_….xlsx`.
-4. Steckbrief schreiben.
+2. Werte als JSON anlegen (ein Wert je Annahme, unbekannte Werte = übliche Werte mit Quelle).
+3. Rechner erzeugen: `python3 _Werkzeuge/kalkulations_cockpit.py roh.xlsx werte.json`, danach `python3 _Werkzeuge/excel_werte_speichern.py roh.xlsx Objekt_Cockpit.xlsx`.
+4. Steckbrief schreiben (Fakten, Ergebnis, Chancen, Probleme, Fragen an den Makler).
+Vorlage zum Ausfüllen von Hand: `Kalkulationsgrundlage/Kalkulations_Cockpit_Vorlage.xlsx`.
