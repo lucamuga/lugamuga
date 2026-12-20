@@ -1,0 +1,128 @@
+{
+ "_titel": "Kalkulations-Cockpit – ETW Bohmte, Szenario mit deinen Leverage-Werten",
+ "_hinweis": "OLB 500/3436 · 1. OG, Bj. 1964, 4 Zimmer, Loggia, 2 Stellplätze, vermietet. Miete und Hausgeld nicht im Exposé – übliche Werte. Nur hellblaue Felder ändern.",
+ "adresse": [
+  "Beethovenstr. 6, 49163 Bohmte"
+ ],
+ "kuerzel": [
+  "BO-Bee6"
+ ],
+ "wfl": [
+  80
+ ],
+ "baujahr": [
+  1964
+ ],
+ "kp": [
+  102000,
+  "Exposé"
+ ],
+ "miete": [
+  9.375,
+  "Leverage-Eingabe: 750 € kalt"
+ ],
+ "hg_uml": [
+  170,
+  "geschätzt – erfragen"
+ ],
+ "hg_nu": [
+  80,
+  "Leverage: 80 € nicht umlagefähig (Verwaltung 30 € + Rücklage 50 €)"
+ ],
+ "weg_rl": [
+  50
+ ],
+ "instand": [
+  10,
+  "Leverage"
+ ],
+ "halte": [
+  15
+ ],
+ "ekin": [
+  10781,
+  "Leverage: nur die Kaufnebenkosten aus Eigenkapital"
+ ],
+ "objektart": [
+  "Eigentumswohnung"
+ ],
+ "ort": [
+  "Bohmte"
+ ],
+ "quelle": [
+  "OLB 500/3436 (Kleinanzeigen 3563162731)"
+ ],
+ "vermietet": [
+  "Ja"
+ ],
+ "ansprech": [
+  "Frau Lampert"
+ ],
+ "firma": [
+  "OLB Immobilien"
+ ],
+ "_stand": "25.11.2026",
+ "_fazit": "Szenario mit deinen Leverage-Werten (750 € Kaltmiete, keine Tilgung, 42 % Steuersatz, nur Nebenkosten als Eigenkapital). So gerechnet ist die Wohnung vom ersten Monat an positiv – aber nur, wenn 750 € Miete wirklich erzielbar sind (9,38 €/m², Bohmte Median 7,33 €/m²) und die Bank ohne Tilgung finanziert. Die realistische Rechnung steht im normalen Cockpit.",
+ "_chancen": [
+  "Niedriger Einstieg, Kaufpreisfaktor ca. 14,6 – deutlich besser als die Häuser in Damme.",
+  "Vermietet: sofort Einnahmen, keine Mietersuche.",
+  "Gasheizung erst 2019 erneuert.",
+  "Zwei Stellplätze und zwei Kellerräume – gut vermietbar, evtl. Stellplatz extra vermietbar.",
+  "Kleiner Kapitalbedarf: ca. 25.000 € Eigenkapital reichen."
+ ],
+ "_probleme": [
+  "Miete und Hausgeld unbekannt – das Ergebnis hängt fast nur daran.",
+  "Energieklasse E: Bei Gas trägst du einen Teil der CO₂-Kosten des Mieters (bei Klasse E ca. 30–50 %, geschätzt 5–10 €/Monat).",
+  "WEG-Risiko: alte Gebäude brauchen bald Dach, Fenster, Fassade, Strangsanierung → Sonderumlagen möglich.",
+  "Bohmte ist ein kleiner Ort; Wiederverkauf und Wertsteigerung langsamer.",
+  "Leverage hat die Anzeige als „Zwangsversteigerung“ markiert – passt nicht zu einem Maklerangebot, klären."
+ ],
+ "energie": [
+  "E",
+  "Energieausweis laut Exposé"
+ ],
+ "notar": [
+  0.015,
+  "Leverage"
+ ],
+ "grundbuch": [
+  0.005,
+  "Leverage"
+ ],
+ "z1": [
+  0.042,
+  "Leverage-Eingabe"
+ ],
+ "t1": [
+  0,
+  "Leverage-Eingabe: keine Tilgung – Banken verlangen meist 1–2 %"
+ ],
+ "anschl": [
+  0.042,
+  "wie heute"
+ ],
+ "ausfall": [
+  0,
+  "Leverage-Eingabe"
+ ],
+ "mietpl": [
+  0.01,
+  "Leverage"
+ ],
+ "kostpl": [
+  0.01,
+  "Leverage"
+ ],
+ "wertpl": [
+  0.01,
+  "Leverage"
+ ],
+ "geb": [
+  0.6774,
+  "Leverage: 76.398 € von 112.781 €"
+ ],
+ "steuer": [
+  0.42,
+  "Leverage-Eingabe"
+ ]
+}

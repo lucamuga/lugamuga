@@ -1,6 +1,6 @@
 # Zweifamilienhaus Damme-Glückauf (ImmoScout 171741799)
 
-**Status:** geprüft am 21.11.2026 · **Bewertung:** als reine Kapitalanlage zum Angebotspreis **nicht tragfähig** – interessant nur mit deutlich mehr Eigenkapital, starkem Preisnachlass oder als „selbst wohnen + eine Wohnung vermieten“.
+**Status:** geprüft am 21.11.2026, neu gerechnet am 20.12.2026 im Kalkulations-Cockpit · **Ampel: ✘ Finger weg** – als reine Kapitalanlage zum Angebotspreis **nicht tragfähig**. Interessant nur mit deutlich mehr Eigenkapital, starkem Preisnachlass oder als „selbst wohnen + eine Wohnung vermieten“.
 
 ## Eckdaten aus dem Exposé
 | | |
@@ -19,43 +19,45 @@
 | Zustand | „äußerst gepflegt“, **leer stehend**, sofort verfügbar |
 | Anbieter | Landessparkasse zu Oldenburg (LzO), Damme |
 
-## Ergebnis aus dem Rechner
-Datei: `Damme_Zweifamilienhaus_2026-11-21_Rechner.xlsx` (Spalte C vorsichtig, D Spanne, E günstig).
+## Ergebnis aus dem Cockpit
+Datei: `Damme_Zweifamilienhaus_2026-11-21_Cockpit.xlsx` – ein Wert je Annahme, Herkunft steht im Reiter „Eingaben“.
 
-| Kennzahl | Vorsichtig | Günstig |
-|---|---|---|
-| Kaufpreis | 395.000 € | 355.000 € |
-| Kaltmiete beide Wohnungen | 1.553 €/Monat | 1.875 €/Monat |
-| Kaufpreisfaktor | 21,2 | 15,8 |
-| Pflicht-Maßnahmen vor Vermietung | 12.000 € | 5.000 € |
-| Gesamtinvestition | 448.752 € | 395.748 € |
-| Darlehen (bei 55.000 € Eigenkapital) | 393.752 € | 340.748 € |
-| **Cashflow nach Steuern** | **−896 €/Monat** | **−48 €/Monat** |
-| Anlaufkosten bis zur Vermietung | 6.728 € (3 Monate) | 1.725 € (1 Monat) |
-| **Max. Kaufpreis für Cashflow ≥ 0** | **ca. 207.500 €** | ca. 342.200 € |
+| Kennzahl | Wert |
+|---|---|
+| Kaufpreis | 395.000 € (Angebotspreis) |
+| Kaltmiete beide Wohnungen | 1.613 €/Monat (7,50 €/m²: WE1 ca. 7,75 €, WE2 ca. 7,25 €) |
+| Kaufpreisfaktor | 20,4 (Bruttorendite 4,9 %) |
+| Pflicht-Maßnahmen vor Vermietung | 8.500 € |
+| Gesamtinvestition | 445.252 € (inkl. 41.752 € Nebenkosten) |
+| Darlehen (bei 55.000 € Eigenkapital, 4,4 %, 2 % Tilgung) | 390.252 € · Rate 2.081 €/Monat |
+| **Cashflow nach Steuern (Jahr 1, voll vermietet)** | **−564 €/Monat** |
+| Monate ohne Miete (2) | einmalig ca. 3.400 € nach Steuern |
+| **Gewinn nach 15 Jahren** | **ca. 21.100 € (1,1 % pro Jahr auf dein Eigenkapital)** |
+| Gewinn nach 10 / 20 Jahren | ca. −28.900 € / +79.100 € |
+| Preis für Faktor 18 | ca. 348.300 € |
 
-Verhandlungstabelle (vorsichtige Annahmen): 395.000 € → −896 € · 375.000 € → −800 € · 355.000 € → −705 € · 335.000 € → −609 € pro Monat.
+Annahmen: Nebenkosten der Mieter ca. 800 €/Monat (Klasse H), nicht umlagefähig 80 €/Monat (davon ca. 60 € CO₂-Anteil), Instandhaltung 15 €/m² im Jahr, Mietausfall 3 %, Gebäudeanteil 50 %, Steuersatz 30 %, Wertsteigerung 1 % pro Jahr.
 
 ## Sanierungs-Check: Was muss wirklich gemacht werden?
 Gerechnet wird nur, was **Pflicht** ist oder ohne das du **nicht vermieten kannst**. Alles andere ist „kann“ und steht nicht im Rechner.
 
-| Maßnahme | Muss? | Begründung | Im Rechner (vorsichtig / günstig) |
+| Maßnahme | Muss? | Begründung | Im Cockpit |
 |---|---|---|---|
-| Küchenanschlüsse 2. Wohnung (Wasser, Abwasser, Herd 400 V) | **ja** | Eine Küche musst du nicht stellen, aber die Anschlüsse. Der Anbau von 1972 war ein eigenes Wohnhaus – Anschlüsse sind wahrscheinlich noch da | 3.000 € / 1.000 € |
-| 2. Stromzähler bzw. Zählerplatz | **ja** | Jede Mietpartei braucht ihren eigenen Stromvertrag; evtl. schon vorhanden | 3.000 € / 1.500 € |
-| Heizkostenerfassung (Wärmezähler/Heizkostenverteiler) | **ja** | Heizkostenverordnung, sobald zwei Parteien zur Miete wohnen; auch mietbar | 1.500 € / 500 € |
-| Warmwasser-/Heizungsrohre in unbeheizten Räumen dämmen | **ja** | GEG-Pflicht beim Eigentümerwechsel, innerhalb von 2 Jahren | 500 € / 300 € |
+| Küchenanschlüsse 2. Wohnung (Wasser, Abwasser, Herd 400 V) | **ja** | Eine Küche musst du nicht stellen, aber die Anschlüsse. Der Anbau von 1972 war ein eigenes Wohnhaus – Anschlüsse sind wahrscheinlich noch da | zusammen 5.000 € |
+| 2. Stromzähler bzw. Zählerplatz | **ja** | Jede Mietpartei braucht ihren eigenen Stromvertrag; evtl. schon vorhanden | (in 5.000 €) |
+| Heizkostenerfassung (Wärmezähler/Heizkostenverteiler) | **ja** | Heizkostenverordnung, sobald zwei Parteien zur Miete wohnen; auch mietbar | (in 5.000 €) |
+| Warmwasser-/Heizungsrohre in unbeheizten Räumen dämmen | **ja** | GEG-Pflicht beim Eigentümerwechsel, innerhalb von 2 Jahren | zusammen 3.500 € |
 | Oberste Geschossdecke dämmen | nein | Dach 2000 neu gedämmt – Pflicht damit erfüllt | 0 € |
 | Heizung tauschen | nein | Gas-Brennwert ist von der Austauschpflicht ausgenommen | 0 € |
-| Rauchmelder | **ja** | Pflicht in Niedersachsen (Schlafräume, Kinderzimmer, Flure) | 400 € / 200 € |
-| Elektro-Check + Kleinreparaturen | **ja** (Prüfung) | Sicherheit; nur reparieren, was der Elektriker beanstandet | 3.600 € / 1.500 € |
-| **Summe** | | | **12.000 € / 5.000 €** |
+| Rauchmelder | **ja** | Pflicht in Niedersachsen (Schlafräume, Kinderzimmer, Flure) | (in 3.500 €) |
+| Elektro-Check + Kleinreparaturen | **ja** (Prüfung) | Sicherheit; nur reparieren, was der Elektriker beanstandet | (in 3.500 €) |
+| **Summe** | | | **8.500 €** |
 | Einbauküche, Maler, neue Böden | nein | Keine Pflicht; Haus laut Exposé „äußerst gepflegt“ | 0 € |
 | Bäder modernisieren | nein | Zwei Bäder vorhanden; nur wenn defekt | 0 € |
-| Fenster, Fassade, neue Heizung (Klasse H) | nein | Keine Pflicht. Kostet aber laufend: Du trägst ca. 95 % der CO₂-Kosten der Mieter (ca. 30–70 €/Monat) – **ist im Rechner bei den laufenden Kosten enthalten** | 0 € |
+| Fenster, Fassade, neue Heizung (Klasse H) | nein | Keine Pflicht. Kostet aber laufend: Du trägst ca. 95 % der CO₂-Kosten der Mieter (ca. 30–70 €/Monat) – **ist im Cockpit bei den laufenden Kosten enthalten** | 0 € |
 | Kachelöfen | prüfen | Schornsteinfeger fragen; notfalls stilllegen statt nachrüsten (kostet fast nichts) | 0 € |
 
-Vorher waren 25.000–60.000 € eingerechnet (inkl. neuer Küche, Maler, Böden). Das war mehr als nötig.
+Ganz am Anfang waren 25.000–60.000 € eingerechnet (inkl. neuer Küche, Maler, Böden). Das war mehr als nötig.
 
 
 ## Chancen
@@ -68,11 +70,12 @@ Vorher waren 25.000–60.000 € eingerechnet (inkl. neuer Küche, Maler, Böden
 - **Selbst wohnen + vermieten:** Du wohnst in einem Hausteil und vermietest den anderen. Dann finanzierst du als Eigenheim (bessere Konditionen, Förderung für Selbstnutzer), die Miete (ca. 840 €) trägt einen großen Teil der Rate, und später vermietest du beide Teile.
 
 ## Mögliche Probleme
-- **Cashflow:** Bei 55.000 € Eigenkapital musst du vorsichtig gerechnet rund 900 € im Monat zuschießen. Für einen Cashflow um null brauchst du deutlich mehr Eigenkapital oder einen Kaufpreis um 340.000 € plus gute Mieten.
+- **Cashflow:** Bei 55.000 € Eigenkapital zahlst du rund 560 € im Monat zu, und nach 15 Jahren bleiben nur ca. 21.000 € Gewinn. Für ein gutes Ergebnis brauchst du einen deutlich niedrigeren Preis oder mehr Eigenkapital.
 - **Zweite Wohnung nicht fertig:** Laut Exposé gibt es **nur eine Küche**. Ob die zweite Einheit als eigene Wohnung genehmigt ist (Abgeschlossenheit, getrennte Eingänge, Zähler, Brandschutz) ist offen → Bauakte prüfen.
 - **Energieklasse H (307 kWh/m²a):** hohe Heizkosten für Mieter, schwächere Vermietbarkeit, Wertabschlag. Eine energetische Sanierung ist **keine Pflicht** und deshalb nicht eingerechnet; sie würde 50.000–100.000 € kosten.
 - **Unbekanntes Alter** von Fenstern, Elektrik, Leitungen und Bädern (1950/1972) – „gepflegt“ heißt nicht „modernisiert“.
-- **Geringe Abschreibung:** Durch das große, teure Grundstück ist der abschreibbare Gebäudeanteil klein (ca. 40–60 %).
+- **Geringe Abschreibung:** Durch das große, teure Grundstück ist der abschreibbare Gebäudeanteil klein (gerechnet 50 %).
+- **Volle Maklerprovision möglich:** Die Halbteilung (§ 656c BGB) gilt nicht für Zweifamilienhäuser.
 - **Gas-Heizung:** steigende CO₂-Kosten; bei Vermietung trägt der Vermieter einen Teil der CO₂-Abgabe (bei Klasse H einen hohen Anteil).
 
 ## Fragen an den Makler (Herr Ening, LzO)
@@ -88,4 +91,4 @@ Vorher waren 25.000–60.000 € eingerechnet (inkl. neuer Küche, Maler, Böden
 - [ ] Bauamt Damme: Genehmigungsstand und Aufteilbarkeit in zwei Wohnungen
 - [ ] Bank: Finanzierung als Kapitalanlage vs. Eigenheim mit Teilvermietung vergleichen
 - [ ] Checkliste Objektprüfung (`Kauf-mit-Rueckmietung/03_Objektpruefung`) durchgehen
-- [ ] Erst dann Angebot – Zielpreis nach Rechner, Startgebot deutlich unter 355.000 €
+- [ ] Erst dann Angebot – Zielpreis aus dem Cockpit (Stellschraube „Kaufpreis“), Startgebot deutlich unter 355.000 €

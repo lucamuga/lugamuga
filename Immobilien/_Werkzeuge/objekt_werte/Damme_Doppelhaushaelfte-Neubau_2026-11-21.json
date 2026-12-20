@@ -1,0 +1,146 @@
+{
+ "_titel": "Kalkulations-Cockpit – Neubau-Doppelhaushälfte Damme (allkauf Ausbauhaus)",
+ "_stand": "21.11.2026",
+ "objektart": [
+  "Doppelhaushälfte (Neubau, Ausbauhaus)"
+ ],
+ "adresse": [
+  "49401 Damme (Baugebiet nicht genannt)"
+ ],
+ "ort": [
+  "Damme"
+ ],
+ "kuerzel": [
+  "DA-DHH"
+ ],
+ "quelle": [
+  "Kleinanzeigen 3578260976 (allkauf)"
+ ],
+ "wfl": [
+  131.18,
+  "Anzeige"
+ ],
+ "baujahr": [
+  2027,
+  "Neubau"
+ ],
+ "energie": [
+  "A+",
+  "KfW 55, Luft-Wasser-Wärmepumpe"
+ ],
+ "vermietet": [
+  "Nein",
+  "Neubau – erst nach Fertigstellung vermietbar"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "vergl_kp": [
+  0
+ ],
+ "kp": [
+  466850,
+  "Haus 353.650 € (Anzeige) + Grundstück 566 m² × 200 €/m² = 113.200 € – ob das Grundstück enthalten ist, erfragen"
+ ],
+ "makler": [
+  0,
+  "keine Käuferprovision"
+ ],
+ "grest": [
+  0.05,
+  "Niedersachsen 5 % – bei Grundstück mit Bauvertrag aus einer Hand auf alles"
+ ],
+ "inv1n": [
+  "Innenausbau einfacher Mietstandard (Böden, Wände, Fliesen, Bad, Türen)"
+ ],
+ "inv1": [
+  52500,
+  "Ausbauhaus: Pflicht, sonst nicht vermietbar; mit etwas Eigenleistung"
+ ],
+ "inv1s": [
+  "Aktivieren"
+ ],
+ "inv1w": [
+  52500
+ ],
+ "inv2n": [
+  "Bodenplatte, Hausanschlüsse, Genehmigung, Statik, Vermessung, Außenanlagen minimal"
+ ],
+ "inv2": [
+  40000,
+  "was laut Anzeige nicht sicher enthalten ist"
+ ],
+ "inv2s": [
+  "Aktivieren"
+ ],
+ "inv2w": [
+  40000
+ ],
+ "miete": [
+  9.75,
+  "Damme Häuser Ø ca. 8,40 €/m²; Neubau mit Wärmepumpe und Fußbodenheizung → Aufschlag"
+ ],
+ "leer": [
+  10,
+  "Bauzeit und Innenausbau: Rate läuft, noch keine Miete"
+ ],
+ "ausfall": [
+  0.02,
+  "Familienhaus, lange Mietdauer"
+ ],
+ "hg_uml": [
+  250,
+  "Wärmepumpenstrom, Wasser, Müll, Versicherung – zahlt der Mieter"
+ ],
+ "grundsteuer": [
+  40,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  25,
+  "Bank, Nebenkostenabrechnung, Wartung"
+ ],
+ "weg_rl": [
+  0
+ ],
+ "instand": [
+  6,
+  "Neubau: anfangs wenig; Wärmepumpe und Lüftung brauchen Wartung"
+ ],
+ "geb": [
+  0.76,
+  "Grundstück ca. 113.000 € nicht abschreibbar"
+ ],
+ "afa": [
+  0.03,
+  "Neubau linear 3 % – degressiv 5 % möglich (Steuerberater)"
+ ],
+ "ekin": [
+  55000,
+  "dein bisheriger Wert"
+ ],
+ "halte": [
+  15
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  "allkauf Handelsvertretung Nord West"
+ ],
+ "_fazit": "Ein Bauangebot, kein fertiges Haus: Zum Anzeigepreis kommen Grundstück, Innenausbau, Bodenplatte, Anschlüsse und rund 10 Monate Bauzeit ohne Miete. Mit allen Kosten liegt die Investition bei über 580.000 € – die Miete von ca. 1.280 € deckt das nicht annähernd. Als Kapitalanlage nicht sinnvoll.",
+ "_chancen": [
+  "Neubau: in den ersten 10–15 Jahren kaum Reparaturen, gut an Familien vermietbar.",
+  "Steuer: degressive AfA 5 % (Baubeginn 10/2023–9/2029) und evtl. § 7b Sonder-AfA – hier nur 3 % linear gerechnet.",
+  "KfW-40-Förderkredit möglich.",
+  "Eigenleistung senkt die Ausbaukosten – deine Handwerkserfahrung hilft.",
+  "Neue Häuser sind in Damme knapp; Wiederverkauf leichter."
+ ],
+ "_probleme": [
+  "Unklar, ob Grundstück und Bodenplatte im Preis enthalten sind.",
+  "Gesamtkosten weit über dem Anzeigepreis.",
+  "Bauzeit ohne Miete, Bau- und Mehrkostenrisiko liegen bei dir.",
+  "Viel eigener Zeitaufwand beim Innenausbau.",
+  "Fertighauspreise sind Listenpreise – kaum Verhandlungsspielraum."
+ ]
+}

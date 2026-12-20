@@ -1,0 +1,135 @@
+{
+ "_titel": "Kalkulations-Cockpit – Zweifamilienhaus Damme-Glückauf",
+ "_stand": "21.11.2026",
+ "objektart": [
+  "Zweifamilienhaus"
+ ],
+ "adresse": [
+  "49401 Damme-Glückauf (Adresse beim Makler)"
+ ],
+ "ort": [
+  "Damme"
+ ],
+ "kuerzel": [
+  "DA-ZFH"
+ ],
+ "quelle": [
+  "ImmoScout24 171741799"
+ ],
+ "wfl": [
+  215,
+  "Exposé: Hausteil 1950 ca. 95 m² + Anbau 1972 ca. 120 m²"
+ ],
+ "baujahr": [
+  1950,
+  "Anbau 1972; Dach 2000 neu gedämmt"
+ ],
+ "energie": [
+  "H",
+  "Bedarfsausweis 307 kWh/(m²·a)"
+ ],
+ "vermietet": [
+  "Nein",
+  "Exposé: leer stehend"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "vergl_kp": [
+  2420,
+  "Damme Ø Häuser ca. 2.420 €/m²"
+ ],
+ "kp": [
+  395000,
+  "Exposé (vorher 425.000 €) – Verhandlungsziel ca. 355.000 €"
+ ],
+ "makler": [
+  0.0357,
+  "Exposé: 3,57 % inkl. MwSt. (LzO)"
+ ],
+ "inv1n": [
+  "2. Wohnung herrichten: Küchenanschlüsse, 2. Zähler, Heizkostenerfassung"
+ ],
+ "inv1": [
+  5000,
+  "Pflicht für 2 Mietparteien (HeizkostenV); Anschlüsse vermutlich vorhanden"
+ ],
+ "inv1s": [
+  "Sofort absetzen"
+ ],
+ "inv2n": [
+  "Rohrdämmung (GEG), Rauchmelder, Elektro-Check + Kleinreparaturen"
+ ],
+ "inv2": [
+  3500,
+  "nur Pflicht und Sicherheit – keine Küche, kein Maler"
+ ],
+ "inv2s": [
+  "Sofort absetzen"
+ ],
+ "miete": [
+  7.5,
+  "WE1 95 m² ca. 7,75 €, WE2 120 m² ca. 7,25 € (Damme 7,75–9,06 €/m², Abschlag für Klasse H und große Wohnung)"
+ ],
+ "leer": [
+  2,
+  "Haus steht leer: Zähler, Anschlüsse, Mietersuche"
+ ],
+ "ausfall": [
+  0.03,
+  "zwei Mieter"
+ ],
+ "hg_uml": [
+  800,
+  "Heizung bei Klasse H ca. 650 € + Wasser, Müll, Versicherung – zahlen die Mieter"
+ ],
+ "grundsteuer": [
+  40,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  80,
+  "CO₂-Kostenanteil Vermieter bei Klasse H 95 % (ca. 60 €) + Bank/Kleinkram 20 €"
+ ],
+ "weg_rl": [
+  0
+ ],
+ "instand": [
+  15,
+  "Altbau 1950/1972; Dach 2000 erneuert"
+ ],
+ "geb": [
+  0.5,
+  "Grundstück 1.025 m² × ca. 200 €/m² ≈ 205.000 € (BORIS prüfen)"
+ ],
+ "ekin": [
+  55000,
+  "dein bisheriger Wert"
+ ],
+ "halte": [
+  15
+ ],
+ "ansprech": [
+  "Herr Ening"
+ ],
+ "firma": [
+  "Landessparkasse zu Oldenburg (LzO)"
+ ],
+ "_fazit": "Großes, gepflegtes Zweifamilienhaus in Glückauf, günstig pro m² (1.837 €/m²), aber als reine Kapitalanlage zu teuer: Mit 55.000 € Eigenkapital zahlst du im ersten Jahr spürbar zu, und die Rendite bleibt schwach. Interessant nur mit deutlichem Preisnachlass, mehr Eigenkapital oder als „selbst wohnen + eine Wohnung vermieten“.",
+ "_chancen": [
+  "1.837 €/m² liegt deutlich unter dem Damme-Durchschnitt (ca. 2.420 €/m²).",
+  "Preis schon um 7 % gesenkt – Leerstand und Klasse H sind weitere Verhandlungsargumente.",
+  "Zwei getrennte Hausteile mit je eigenem Bad – gute Basis für zwei Wohnungen.",
+  "Dach 2000 erneuert und gedämmt, Gas-Brennwert, Betondecke.",
+  "PV-Anlage (Volleinspeisung) als Zusatzeinnahme – Höhe erfragen, nicht eingerechnet.",
+  "Großes Grundstück als Wertreserve; evtl. teilbar (Bauamt fragen).",
+  "Selbst wohnen + vermieten: Eigenheim-Finanzierung, die Miete trägt einen Teil der Rate."
+ ],
+ "_probleme": [
+  "Nur eine Küche: Ist die zweite Einheit als Wohnung genehmigt (Bauakte, Brandschutz, Zähler)?",
+  "Energieklasse H: hohe Heizkosten für Mieter, du trägst 95 % der CO₂-Kosten.",
+  "Alter von Fenstern, Elektrik, Leitungen und Bädern unbekannt.",
+  "Großes Grundstück → kleiner Gebäudeanteil, wenig Abschreibung.",
+  "Volle Maklerprovision möglich: Die Halbteilung gilt nicht für Zweifamilienhäuser."
+ ]
+}

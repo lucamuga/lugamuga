@@ -81,13 +81,13 @@ Deine Annahmen: Miete 750 € (9,38 €/m²), Renovierung 24.000 €, Darlehen 1
 Korrekturen: Renovierung ist nicht in der Gesamtinvestition (EK eher 34.800 € statt 10.800 €), 0 % Tilgung baut kein Vermögen auf, 24.000 € Renovierung im 1. Jahr sind „anschaffungsnah“ (über 15 % des Gebäudewerts) → nur 2 % AfA, nicht sofort absetzbar; 750 € gehen nur mit Neuvermietung nach Auszug.
 Realistisch (2 % Tilgung, 4,4 %, 3 Monate leer, Steuersatz 30 %): Cashflow Jahr 1 ca. −119 €/Monat, ab Jahr 2 ca. +13 €/Monat. Vermögenszuwachs nach 10 Jahren hängt am Wert nach Renovierung: bei 102.000 € ca. −1.500 €, bei 140.000 € ca. +39.000 €, bei 150.000 € ca. +49.600 €.
 
-### BOHXXX ohne Renovierung (heute im Cockpit bzw. in `Bohmte_Eigentumswohnung_2026-11-25_Leverage-Haltedauer.xlsx`)
-Miete 750 €, Darlehen 102.000 € zu 4,2 % ohne Tilgung, Steuersatz 42 %: Cashflow +246 € vor / +175 € nach Steuern pro Monat, Faktor 11,3, Bruttorendite 8,8 %, Vermögenszuwachs nach 10 Jahren ca. +18.700 €, Rendite 19 % p. a. auf 10.781 €.
-Mit 2 % Tilgung: Cashflow nach Steuern ca. +4 €/Monat, Tilgung +173 €/Monat, nach 10 Jahren ca. +21.600 € (Restschuld 76.700 €), Rendite 11,7 % p. a.
+### BOHXXX ohne Renovierung – jetzt als Cockpit: `Bohmte_Eigentumswohnung_2026-11-25_Cockpit-Leverage-Szenario.xlsx`
+Deine Leverage-Werte im neuen Cockpit (Miete 750 €, Darlehen 102.000 € zu 4,2 % ohne Tilgung, Eigenkapital nur die Nebenkosten 10.781 €, Steuersatz 42 %, kein Mietausfall, Instandhaltung 10 €/m²): Cashflow +246 € vor / **+147 € nach Steuern** pro Monat, Faktor 11,3, Bruttorendite 8,8 %, **Gewinn nach 15 Jahren ca. 31.900 €** (18,1 % p. a. auf 10.781 €), nach 10 Jahren ca. 10.500 € (Verkauf dann noch steuerpflichtig).
+Achtung: Ohne Tilgung bleibt die Restschuld bei 102.000 € – der ganze Gewinn kommt aus Cashflow und Wertsteigerung. Tilgung kannst du auf der Übersicht als Stellschraube ändern.
 Entscheidend: Sind 750 € die tatsächliche Miete des jetzigen Mieters?
 
 ## Exposé der OLB (04.12.2026)
 Adresse: **Beethovenstr. 6, 49163 Bohmte**. Grundriss: Wohnzimmer 20,9 m², Eltern 15,8 m², Kinder 12,4 m², Kind 8,9 m², Küche 6,5 m², Bad 4,7 m² (Wanne), separates WC 1,6 m², Flur 10,1 m², Loggia 2,0 m². Zeilenbau mit Klinker, Kunststofffenster mit Rollläden, gepflegtes Treppenhaus. Bad im Originalzustand (80er-Fliesen) – bei Mieterwechsel ca. 8.000–10.000 € einplanen, jetzt nicht nötig. Miete und Hausgeld weiter offen.
-Excel `Bohmte_Eigentumswohnung_2026-11-25_Cockpit.xlsx` (übliche Werte, Haltedauer 15 Jahre): Cashflow −60 €/Monat, Vermögenszuwachs +91 €/Monat, nach 15 Jahren Gewinn ca. 28.700 € (4,7 % p. a.). Mit 750 € Miete: +54 €/Monat, Gewinn nach 15 Jahren ca. 51.500 €.
+Cockpit `Bohmte_Eigentumswohnung_2026-11-25_Cockpit.xlsx` (übliche Werte: 7,30 €/m², 2 % Tilgung, 4,4 %, Haltedauer 15 Jahre): Cashflow −68 €/Monat, nach 15 Jahren Gewinn ca. 27.500 € (4,5 % p. a.). Wie es mit 750 € Miete aussieht: Stellschraube „Kaltmiete“ auf 9,38 €/m² setzen.
 
-> **Aktuelle Rechnung:** `Bohmte_Eigentumswohnung_2026-11-25_Cockpit.xlsx` (Standard). Szenario mit deinen Leverage-Werten (750 € Miete): `…_Leverage-Haltedauer.xlsx`. Ältere Zwischenstände sind gelöscht (stehen noch in der Git-Historie).
+> **Aktuelle Rechnung:** `Bohmte_Eigentumswohnung_2026-11-25_Cockpit.xlsx` (Standard). Szenario mit deinen Leverage-Werten (750 € Miete, ohne Tilgung): `…_Cockpit-Leverage-Szenario.xlsx`. Ältere Zwischenstände sind gelöscht (stehen noch in der Git-Historie).

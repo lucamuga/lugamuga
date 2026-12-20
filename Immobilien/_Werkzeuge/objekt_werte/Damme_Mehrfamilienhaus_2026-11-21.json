@@ -1,0 +1,121 @@
+{
+ "_titel": "Kalkulations-Cockpit – Mehrfamilienhaus Damme, Auf dem Hassel 6A",
+ "_stand": "21.11.2026",
+ "objektart": [
+  "Mehrfamilienhaus (3 Wohnungen)"
+ ],
+ "adresse": [
+  "Auf dem Hassel 6A, 49401 Damme"
+ ],
+ "ort": [
+  "Damme"
+ ],
+ "kuerzel": [
+  "DA-MFH"
+ ],
+ "quelle": [
+  "Kleinanzeigen 3558261375 (privat)"
+ ],
+ "wfl": [
+  206.57,
+  "Anzeige: 3 Wohnungen, zusammen 206,57 m²"
+ ],
+ "baujahr": [
+  0,
+  "nicht angegeben – Foto wirkt wie 1990er/2000er"
+ ],
+ "energie": [
+  "",
+  "nicht angegeben"
+ ],
+ "vermietet": [
+  "Ja",
+  "Anzeige: teilweise/vollständig vermietet"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "vergl_kp": [
+  2420,
+  "Damme Ø Häuser ca. 2.420 €/m²"
+ ],
+ "kp": [
+  430000,
+  "Anzeige: VB ohne Preis – Schätzung ca. 2.080 €/m²; Preisvorstellung erfragen"
+ ],
+ "makler": [
+  0,
+  "privat, provisionsfrei"
+ ],
+ "inv1n": [
+  "Reserve: Rauchmelder, Rohrdämmung (GEG), Kleinreparaturen"
+ ],
+ "inv1": [
+  2500,
+  "vermietet und gepflegt – keine Sanierung"
+ ],
+ "inv1s": [
+  "Sofort absetzen"
+ ],
+ "miete": [
+  7.75,
+  "Bestandsmieten unbekannt; Damme 7,75–9,06 €/m² (kleine Wohnungen) – Mietliste anfordern"
+ ],
+ "ausfall": [
+  0.03,
+  "drei Mieter, häufiger Wechsel"
+ ],
+ "hg_uml": [
+  540,
+  "ca. 2,60 €/m² – zahlen die Mieter"
+ ],
+ "grundsteuer": [
+  45,
+  "Schätzung"
+ ],
+ "hg_nu": [
+  45,
+  "Bank, drei Nebenkostenabrechnungen, Kleinkram – selbst verwaltet"
+ ],
+ "weg_rl": [
+  0
+ ],
+ "instand": [
+  15,
+  "Baujahr unbekannt, 4 Bäder"
+ ],
+ "geb": [
+  0.82,
+  "kleines Grundstück 334 m² × ca. 200 €/m² ≈ 67.000 €"
+ ],
+ "ekin": [
+  55000,
+  "dein bisheriger Wert"
+ ],
+ "halte": [
+  15
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  "privat (ADW)"
+ ],
+ "_fazit": "Drei kleine, vermietete Wohnungen, provisionsfrei und gepflegt – grundsätzlich das richtige Objekt für dich. Ohne Preis und Mietliste ist es aber nur eine Schätzung: Bei 430.000 € und 7,75 €/m² liegt der Faktor bei über 22, das trägt sich mit 55.000 € Eigenkapital nicht. Erst Preisvorstellung und Mietliste holen, dann neu rechnen.",
+ "_chancen": [
+  "Drei kleine Wohnungen (Ø ca. 69 m²): in Damme gefragt, Risiko auf drei Mieter verteilt.",
+  "Provisionsfrei und privat: spart rund 15.000 €; Privatverkäufer verhandeln oft direkter.",
+  "Bereits vermietet: sofort Einnahmen.",
+  "Gepflegter Eindruck (Klinker, Kunststofffenster, Rollläden, Garage).",
+  "Kleines Grundstück → hoher Gebäudeanteil, mehr Abschreibung.",
+  "Potenzial laut Verkäufer: Dachboden ausbauen, Mieten an den Markt anpassen."
+ ],
+ "_probleme": [
+  "Kein Preis („VB“) – nie zuerst eine Zahl nennen.",
+  "Mieten unbekannt: niedrige Bestandsmieten steigen nur langsam (Kappungsgrenze 20 % in 3 Jahren).",
+  "Mietverträge, Kautionen und Streit gehen auf dich über.",
+  "Baujahr, Heizung und Energieklasse unbekannt.",
+  "Wenig Stellplätze und Garten für drei Mietparteien (334 m²).",
+  "Mit 55.000 € Eigenkapital ca. 90 % Finanzierung – hohe Rate."
+ ]
+}

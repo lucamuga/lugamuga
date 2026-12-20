@@ -1,6 +1,6 @@
 # Mehrfamilienhaus Damme, Auf dem Hassel 6A (Kleinanzeigen 3558261375)
 
-**Status:** geprüft am 21.11.2026 · **Bewertung:** interessantes Objekt (3 kleine Wohnungen, provisionsfrei, vermietet) – **aber ohne Preis und Mietliste nicht abschließend bewertbar**. Mit 55.000 € Eigenkapital trägt es sich erst bei einem Kaufpreis um **225.000 € (vorsichtig) bis 357.000 € (günstig)**.
+**Status:** geprüft am 21.11.2026, neu gerechnet am 20.12.2026 im Kalkulations-Cockpit · **Ampel: ⚠ mit Vorsicht** – grundsätzlich passendes Objekt (3 kleine Wohnungen, provisionsfrei, vermietet), **aber ohne Preis und Mietliste nur eine Schätzung**. Bei geschätzten 430.000 € und 7,75 €/m² zahlst du rund 680 € im Monat zu.
 
 ## Fakten aus der Anzeige
 | | |
@@ -17,27 +17,29 @@
 | Nicht angegeben | Preis, Mieten, Baujahr, Heizung, Energieausweis, Modernisierungen, Aufteilung der Wohnungen |
 | Eindruck Foto | Klinkerbau, Kunststofffenster mit Rollläden, Gauben, Garage – gepflegt, optisch eher 1990er/2000er (unbestätigt) |
 
-## Ergebnis aus dem Rechner
-Datei: `Damme_Mehrfamilienhaus_2026-11-21_Rechner.xlsx` (C vorsichtig, D Spanne, E günstig). Kaufpreis und Mieten sind **Schätzungen**.
+## Ergebnis aus dem Cockpit
+Datei: `Damme_Mehrfamilienhaus_2026-11-21_Cockpit.xlsx`. Kaufpreis und Mieten sind **Schätzungen** – sobald Preis und Mietliste da sind, im Cockpit eintragen.
 
-| Kennzahl | Vorsichtig | Günstig |
-|---|---|---|
-| Kaufpreis (geschätzt) | 470.000 € | 400.000 € |
-| Kaltmiete 3 Wohnungen | 1.521 €/Monat | 1.831 €/Monat |
-| Kaufpreisfaktor | 25,8 | 18,2 |
-| Gesamtinvestition | 507.900 € | 426.000 € |
-| **Cashflow nach Steuern** | **−1.056 €/Monat** | **−150 €/Monat** |
-| **Max. Kaufpreis für Cashflow ≥ 0** | **ca. 233.700 €** | **ca. 357.300 €** |
-| Kaufpreis für Faktor 20 | ca. 365.000 € | ca. 439.400 € |
+| Kennzahl | Wert |
+|---|---|
+| Kaufpreis (geschätzt, Mitte) | 430.000 € (ca. 2.080 €/m²) |
+| Kaltmiete 3 Wohnungen | 1.601 €/Monat (7,75 €/m²) |
+| Kaufpreisfaktor | 22,4 (Bruttorendite 4,5 %) |
+| Gesamtinvestition | 462.600 € (provisionsfrei, 2.500 € Reserve) |
+| Darlehen (bei 55.000 € Eigenkapital, 4,4 %, 2 % Tilgung) | 407.600 € · Rate 2.174 €/Monat |
+| **Cashflow nach Steuern (Jahr 1)** | **−681 €/Monat** |
+| **Gewinn nach 15 Jahren** | **ca. 58.000 € (2,8 % pro Jahr auf dein Eigenkapital)** |
+| Gewinn nach 10 / 20 Jahren | ca. −12.700 € / +123.800 € |
+| Preis für Faktor 18 | ca. 345.800 € |
 
-Verhandlungstabelle (vorsichtige Annahmen): 470.000 € → −1.056 € · 430.000 € → −877 € · 400.000 € → −743 € · 375.000 € → −631 € · 335.000 € → −452 € pro Monat.
+Annahmen: Baujahr unbekannt, Instandhaltung 15 €/m² im Jahr, nicht umlagefähig 45 €/Monat (selbst verwaltet), Mietausfall 3 %, Gebäudeanteil 82 %, Steuersatz 30 %.
 
 ## Sanierungs-Check: Was muss wirklich gemacht werden?
 Das Haus ist **vermietet** und wirkt auf dem Foto **gepflegt** (Klinker, Kunststofffenster, Rollläden). Es gibt keinen Hinweis auf Pflicht-Sanierungen. Deshalb ist **keine Sanierung** eingerechnet, nur eine kleine Reserve:
 
-| Maßnahme | Muss? | Im Rechner (vorsichtig / günstig) |
+| Maßnahme | Muss? | Im Cockpit |
 |---|---|---|
-| Rauchmelder prüfen/ergänzen, Rohrdämmung (GEG), Kleinreparaturen | ja, falls fehlend | 5.000 € / 0 € |
+| Rauchmelder prüfen/ergänzen, Rohrdämmung (GEG), Kleinreparaturen | ja, falls fehlend | 2.500 € |
 | Heizung tauschen | nur wenn Konstanttemperaturkessel älter als 30 Jahre – **Alter erfragen** | 0 € |
 | Küchen, Bäder, Böden, Maler | nein – Wohnungen sind vermietet | 0 € |
 | Energetische Sanierung | nein – keine Pflicht | 0 € |
@@ -60,7 +62,7 @@ Vorher waren bis 15.000 € eingerechnet.
 - **Mietverträge werden übernommen:** Mietkautionen, Nebenkostenabrechnungen und offene Streitigkeiten gehen auf dich über.
 - **Baujahr, Heizung, Energieklasse unbekannt** – das entscheidet über die Instandhaltung der nächsten Jahre.
 - **Kleines Grundstück (334 m²):** wenig Garten pro Wohnung, wenig Stellplätze für drei Mietparteien.
-- **Eigenkapital:** Mit 55.000 € liegt die Finanzierung bei ca. 90 % der Gesamtkosten – das treibt Rate und Zins nach oben. Für einen Cashflow um null brauchst du deutlich mehr Eigenkapital oder einen Preis unter ca. 360.000 € **und** gute Mieten.
+- **Eigenkapital:** Mit 55.000 € liegt die Finanzierung bei ca. 88 % der Gesamtkosten – das treibt Rate und Zins nach oben. Für einen Cashflow um null brauchst du deutlich mehr Eigenkapital oder einen Preis um Faktor 18 (ca. 346.000 €) **und** marktgerechte Mieten.
 
 ## Fragen an den Verkäufer
 1. Welche Preisvorstellung haben Sie?
@@ -71,7 +73,7 @@ Vorher waren bis 15.000 € eingerechnet.
 
 ## Nächste Schritte
 - [ ] Verkäufer kontaktieren und die Fragen oben klären (Mietliste schriftlich geben lassen)
-- [ ] Echte Werte in `objekt.json` eintragen und Rechner neu erzeugen
+- [ ] Echte Werte im Cockpit eintragen (Reiter „Eingaben“ bzw. Stellschrauben auf der Übersicht)
 - [ ] Besichtigung mit Bausachverständigem
 - [ ] Checkliste Objektprüfung durchgehen, Bank-Vorgespräch
-- [ ] Angebot nur bis zum max. Kaufpreis aus dem Rechner (mit echten Mieten)
+- [ ] Angebot nur bis zu dem Preis, bei dem das Cockpit grün zeigt (mit echten Mieten)

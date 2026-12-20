@@ -1,8 +1,8 @@
 # Neubau-Doppelhaushälfte Damme – allkauf Ausbauhaus (Kleinanzeigen 3578260976)
 
-**Stand:** 21.11.2026 · **Quelle:** Kleinanzeigen-Anzeige (PDF), gewerblicher Anbieter (allkauf Handelsvertretung, Gebiet Nord West) · Rechner: `Damme_Doppelhaushaelfte-Neubau_2026-11-21_Rechner.xlsx`
+**Stand:** 21.11.2026 · **Quelle:** Kleinanzeigen-Anzeige (PDF), gewerblicher Anbieter (allkauf Handelsvertretung, Gebiet Nord West) · neu gerechnet am 20.12.2026 · Cockpit: `Damme_Doppelhaushaelfte-Neubau_2026-11-21_Cockpit.xlsx`
 
-> **Fazit in einem Satz:** Als Kapitalanlage rechnet sich dieses Haus nicht. Selbst im günstigsten Fall zahlst du jeden Monat rund 95 € zu, im vorsichtigen Fall rund 1.465 €. Der Grund: Ein Neubau kostet in Damme mehr als die Miete hergibt.
+> **Fazit in einem Satz (Ampel ✘ Finger weg):** Als Kapitalanlage rechnet sich dieses Haus nicht. Mit allen Kosten liegt die Investition bei ca. 592.000 €, du zahlst nach Fertigstellung rund 1.130 € im Monat zu. Der Grund: Ein Neubau kostet in Damme mehr, als die Miete hergibt.
 
 ## Das Wichtigste vorweg: Es ist kein fertiges Haus
 Die Anzeige ist ein **Bauangebot eines Fertighausanbieters**. „Ausbauhaus“ heißt: Die Hülle wird gestellt, den **Innenausbau** (Böden, Wände, Fliesen, Bad, Türen, teils Elektro/Sanitär-Feininstallation) machst du selbst oder bezahlst ihn extra. Unklar ist außerdem:
@@ -21,38 +21,38 @@ Die Anzeige ist ein **Bauangebot eines Fertighausanbieters**. „Ausbauhaus“ h
 | Energie | KfW 55 Standard, KfW 40 als Upgrade; Luft-Wasser-Wärmepumpe, Fußbodenheizung, Lüftungsanlage, 3-fach-Fenster |
 | Sonstiges | „Einliegerwohnung“ angehakt – im Text nicht beschrieben, wahrscheinlich ein Formularfehler |
 
-## Ergebnis (Kapitalanlage)
-| | Vorsichtig (gerechnet) | Günstig |
-|---|---|---|
-| Haus + Grundstück | 466.850 € (Grundstück extra, 200 €/m²) | 353.650 € (Grundstück enthalten) |
-| Zusatzkosten Bau (nur Nötiges) | 123.000 € | 60.000 € |
-| **Gesamtinvestition** | **622.530 €** | **423.764 €** |
-| Kaltmiete | 1.181 €/Monat (9,00 €/m²) | 1.377 €/Monat (10,50 €/m²) |
-| Kreditrate | 3.247 €/Monat | 1.862 €/Monat |
-| **Cashflow nach Steuern** | **−1.465 €/Monat** | **−94 €/Monat** |
-| Kosten während Bauzeit (ohne Miete) | ca. 37.200 € (12 Monate) | ca. 14.700 € (8 Monate) |
-| Eigenkapitalbedarf gesamt | ca. 92.200 € | ca. 69.700 € |
-| Faktor auf **Gesamtkosten** | ca. 44 | ca. 26 |
-| Max. Preis Haus + Grundstück für Cashflow ≥ 0 | ca. 126.000 € | ca. 320.000 € |
+## Ergebnis aus dem Cockpit (Kapitalanlage)
+| Kennzahl | Wert |
+|---|---|
+| Haus + Grundstück | 466.850 € (353.650 € + 566 m² × 200 €/m² – ob das Grundstück enthalten ist, ist offen) |
+| Zusatzkosten Bau (nur Nötiges) | 92.500 € |
+| **Gesamtinvestition** | **592.030 €** (inkl. 32.680 € Nebenkosten, 5 % Grunderwerbsteuer auf alles) |
+| Kaltmiete | 1.279 €/Monat (9,75 €/m²) |
+| Darlehen (bei 55.000 € Eigenkapital, 4,4 %, 2 % Tilgung) | 537.030 € · Rate 2.864 €/Monat |
+| **Cashflow nach Steuern (nach Fertigstellung)** | **−1.130 €/Monat** |
+| 10 Monate Bauzeit ohne Miete | einmalig ca. 10.800 € nach Steuern |
+| **Gewinn nach 15 Jahren** | **ca. 44.000 € (1,7 % pro Jahr auf dein Eigenkapital)** |
+| Gewinn nach 10 / 20 Jahren | ca. −52.700 € / +118.800 € |
+| Kaufpreisfaktor (nur Haus + Grundstück) | 30,4 – auf die Gesamtkosten ca. 38; gut wären bis 18–20 |
 
-Der Kaufpreisfaktor im Rechner (33 bzw. 21) bezieht sich nur auf Haus + Grundstück. Mit Ausbau und Baunebenkosten liegt er bei 26–44 – gut wären bis 18–20.
+AfA hier 3 % linear. Mit der degressiven AfA (5 % vom Restwert) wäre die Steuerersparnis in den ersten Jahren höher – mit dem Steuerberater klären.
 
 ## Bau-Check: Was ist wirklich nötig?
 Ein Ausbauhaus ist ohne Innenausbau nicht vermietbar – der Ausbau ist also Pflicht. Eingerechnet ist aber nur ein **einfacher, solider Mietstandard**:
 
-| Posten | Muss? | Im Rechner (vorsichtig / günstig) |
+| Posten | Muss? | Im Cockpit |
 |---|---|---|
-| Innenausbau (Estrich/Böden, Wände, Fliesen, Bad, Türen) – einfacher Mietstandard | **ja** | 65.000 € / 40.000 € |
-| Bodenplatte | **ja**, falls nicht im Preis | 25.000 € / 0 € |
-| Hausanschlüsse, Baugenehmigung, Statik, Vermessung | **ja** | 25.000 € / 15.000 € |
-| Außenanlagen: Zuweg, Rasen, Mülltonnenplatz | **ja** (minimal) | 8.000 € / 5.000 € |
-| **Summe** | | **123.000 € / 60.000 €** |
+| Innenausbau (Estrich/Böden, Wände, Fliesen, Bad, Türen) – einfacher Mietstandard | **ja** | 52.500 € (Investition 1) |
+| Bodenplatte | **ja**, falls nicht im Preis | zusammen 40.000 € (Investition 2) |
+| Hausanschlüsse, Baugenehmigung, Statik, Vermessung | **ja** | (in 40.000 €) |
+| Außenanlagen: Zuweg, Rasen, Mülltonnenplatz | **ja** (minimal) | (in 40.000 €) |
+| **Summe** | | **92.500 €** |
 | Einbauküche | nein – Mieter bringen sie mit | 0 € |
 | Gepflasterte Terrasse, Carport, Zaun, Garten | nein | 0 € |
 | KfW-40-Upgrade | nein (nur wenn die Förderung es bezahlt) | 0 € |
-| Bauzeitzinsen | stecken bereits in „Monate ohne Miete“ | – |
+| Bauzeitzinsen | stecken in „Monate ohne Miete“ (10) | – |
 
-Vorher waren 70.000–155.000 € eingerechnet (inkl. Außenanlagen-Puffer und doppelt gezählter Bauzeitzinsen).
+Ganz am Anfang waren 70.000–155.000 € eingerechnet (inkl. Außenanlagen-Puffer und doppelt gezählter Bauzeitzinsen).
 
 ## Chancen
 - **Neubau:** In den ersten 10–15 Jahren kaum Reparaturen, moderner Standard (Wärmepumpe, Fußbodenheizung) – gut vermietbar an Familien, eher lange Mietdauer.
@@ -62,9 +62,9 @@ Vorher waren 70.000–155.000 € eingerechnet (inkl. Außenanlagen-Puffer und d
 - **Wertsteigerung:** Neue Häuser in Damme sind knapp; Wiederverkauf ist leichter als bei alten Häusern.
 
 ## Probleme
-- **Gesamtkosten deutlich über dem Anzeigepreis:** Grundstück, Bodenplatte, Ausbau, Anschlüsse und Außenanlagen bedeuten 60.000–236.000 € zusätzlich.
-- **Miete deckt die Kosten nicht:** Selbst mit 10,50 €/m² bleibt im günstigen Fall ein Minus.
-- **Bauzeit ohne Miete:** 8–12 Monate Rate (bzw. Bauzeitzinsen und Bereitstellungszinsen) ohne Einnahmen.
+- **Gesamtkosten deutlich über dem Anzeigepreis:** Grundstück, Bodenplatte, Ausbau, Anschlüsse und Außenanlagen bedeuten gerechnet rund 206.000 € zusätzlich (plus Nebenkosten).
+- **Miete deckt die Kosten nicht:** Selbst mit 9,75 €/m² fehlen jeden Monat rund 1.130 €.
+- **Bauzeit ohne Miete:** ca. 10 Monate Rate (bzw. Bauzeitzinsen und Bereitstellungszinsen) ohne Einnahmen.
 - **Bau- und Ausbaurisiko:** Verzögerungen, Mehrkosten, Pleite eines Handwerkers; Abschlagszahlungen trägst du.
 - **Dein Zeitaufwand:** Ein Innenausbau in Eigenleistung bedeutet viele Monate Abend- und Wochenendarbeit.
 - **Kaum Verhandlungsspielraum:** Fertighaus-Preise sind Listenpreise; Nachlass gibt es eher über Ausstattung als über den Preis.
@@ -80,9 +80,9 @@ Vorher waren 70.000–155.000 € eingerechnet (inkl. Außenanlagen-Puffer und d
 7. Was kostet das Upgrade auf KfW 40 (mit QNG)?
 
 ## Nächste Schritte
-- Antworten von allkauf abwarten und im Rechner die gelben Felder anpassen.
+- Antworten von allkauf abwarten und im Cockpit die hellblauen Felder anpassen.
 - Bodenrichtwert amtlich prüfen (BORIS Niedersachsen), sobald die Lage bekannt ist.
-- Nur weiterverfolgen, wenn Haus + Grundstück höchstens ca. 320.000 € kosten und der Ausbau mit viel Eigenleistung bei ca. 60.000 € bleibt (zusammen ca. 390.000 €) – dann wäre der Cashflow im günstigen Fall etwa bei null.
+- Nur weiterverfolgen, wenn die Gesamtkosten deutlich sinken (z. B. Grundstück im Preis enthalten und viel Eigenleistung) – im Cockpit die Stellschraube „Kaufpreis“ und die Investitionen anpassen und prüfen, ob die Ampel auf Gelb oder Grün springt.
 - Vor einer Unterschrift: Bauvertrag von Fachanwalt oder Verbraucherzentrale prüfen lassen.
 
 ## Quellen

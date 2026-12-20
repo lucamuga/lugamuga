@@ -1,4 +1,7 @@
-"""Kalkulations-Cockpit (Version 2) – Buy & Hold für eine Wohnung.
+"""Kalkulations-Cockpit (Version 2) – Buy & Hold für Wohnungen und Häuser.
+
+Schalter „Eigentümergemeinschaft (WEG)?“: Nein = ganzes Haus (kein Hausgeld, Fragen, Fallen
+und Checkliste für Häuser). Baujahr ≥ Kaufjahr − 1 gilt als Neubau (eigene Fragen und Fallen).
 
 Reiter:
   Übersicht      – Ampel-Urteil, Kennzahlen-Kacheln, Stellschrauben, Cashflow, wichtigste Hinweise, Diagramme
@@ -32,6 +35,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 OUT = sys.argv[1]
 OV = json.load(open(sys.argv[2], encoding="utf-8")) if len(sys.argv) > 2 else {}
+WEG_PY = str((OV.get("weg") or ["Ja"])[0]) == "Ja"
+NB_PY = int((OV.get("baujahr") or [1964])[0] or 0) >= int((OV.get("kaufjahr") or [2027])[0]) - 1
 
 # ---------------------------------------------------------------- Stil
 NAVY, ACC, GREY = "1F3A5F", "2E75B6", "6B7280"
@@ -129,7 +134,7 @@ LEVERS = [("kp", "Kaufpreis", "€", 100000, EUR, "Angebotspreis – oder dein V
           ("z1", "Sollzins", "%", 0.044, PCT2, "Zinsbindung und Anschlusszins: Reiter „Eingaben“"),
           ("t1", "Anfängliche Tilgung", "%", 0.02, PCT2, ""),
           ("halte", "Betrachtung nach … Jahren", "Jahre", 15, "0", "1–30; Verkauf nach mehr als 10 Jahren steuerfrei"),
-          ("verkauf", "Am Ende verkaufen?", "Ja/Nein", "Ja", None, "Nein = du behältst die Wohnung im Bestand (kein Makler, keine Verkaufssteuer)")]
+          ("verkauf", "Am Ende verkaufen?", "Ja/Nein", "Ja", None, "Nein = du behältst die Immobilie im Bestand (kein Makler, keine Verkaufssteuer)")]
 LEVER_HINT = {}
 for i, (k, t, e, d, f, h) in enumerate(LEVERS):
     r = LEVER_ROW + i
@@ -212,10 +217,13 @@ inp("quelle", "Anzeige / Quelle", "", "", None, "z. B. ImmoScout-Nr. oder Link")
 inp("stand", "Stand der Kalkulation", "", OV.get("_stand", datetime.date.today().strftime("%d.%m.%Y")))
 inp("kaufjahr", "Kaufjahr", "", 2027, "0", "für die Jahreszahlen im Verlauf")
 inp("wfl", "Wohnfläche", "m²", 80, "0.0")
-inp("baujahr", "Baujahr", "", 1964, "0")
+inp("baujahr", "Baujahr", "", 1964, "0", "0 = unbekannt · ab Kaufjahr − 1 = Neubau")
 inp("energie", "Energieklasse", "", "", None, "aus dem Energieausweis; leer = unbekannt", EN)
 inp("vermietet", "Vermietet?", "", "Ja", None, "Ja / Nein / wird frei", VM)
 inp("ferien", "Ferien- oder Kuranlage?", "", "Nein", None, "Ja = Dauerwohnen und Finanzierung extra prüfen", JN)
+inp("weg", "Teil einer Eigentümergemeinschaft (WEG)?", "", "Ja", None, "Ja = Eigentumswohnung · Nein = ganzes Haus (kein Hausgeld; Dach, Heizung & Co. zahlst du allein)", JN)
+WEGJ = f"{A['weg']}=\"Ja\""
+NBJ = f"AND({A['baujahr']}>0,{A['baujahr']}>={A['kaufjahr']}-1)"
 inp("vergl_kp", "Vergleichspreis Kauf (ähnliche Wohnungen im Ort)", "€/m²", 0, EUR, "0 = unbekannt; Quelle z. B. Gutachterausschuss, Portale")
 
 esec("2  Kaufpreis und Kaufnebenkosten")
@@ -227,7 +235,7 @@ inp("grest", "Grunderwerbsteuer", "%", 0.05, PCT2, "Niedersachsen 5 %")
 inp("nksonst", "Sonstige Nebenkosten", "%", 0.0, PCT2)
 
 esec("3  Investitionen und Sonderumlagen")
-inp("sonder", "Bekannte Sonderumlage für diese Wohnung", "€", 0, EUR, "aus den Protokollen; zählt zu den Investitionen")
+inp("sonder", "Bekannte Sonderumlage (nur bei WEG)", "€", 0, EUR, "aus den Protokollen; zählt zu den Investitionen")
 inp("inv1n", "Investition 1 – was?", "", "z. B. Bad")
 inp("inv1", "  Kosten", "€", 0, EUR, "nur notwendige Arbeiten")
 inp("inv1s", "  steuerlich", "", "Aktivieren", None, "Aktivieren = über die AfA; Sofort absetzen = Werbungskosten im 1. Jahr", SA)
@@ -245,13 +253,16 @@ inp("msonst", "Sonstige Miete", "€", 0, EUR, "z. B. Garten, Keller")
 inp("mieterh", "Miete auf die ortsübliche anheben?", "", "Nein", None, "Ja = alle 3 Jahre um die Kappungsgrenze, höchstens bis zur ortsüblichen Miete", JN)
 inp("zielmiete", "  Ortsübliche Vergleichsmiete", "€/m²", 7.3, EUR2)
 inp("kapp", "  Kappungsgrenze in 3 Jahren", "%", 0.2, PCT, "20 %, in angespannten Gemeinden 15 %")
+inp("leer", "Monate ohne Miete im 1. Jahr", "Monate", 0, "0", "Leerstand, Mietersuche oder Bauzeit – Rate läuft, Nebenkosten zahlst du in dieser Zeit selbst")
 
 esec("5  Bewirtschaftung (pro Monat)")
-inp("hg_uml", "Hausgeld – umlagefähiger Teil", "€", 170, EUR, "Heizung, Wasser, Müll, Versicherung … zahlt der Mieter")
+inp("hg_uml", f'=IF({WEGJ},"Hausgeld – umlagefähiger Teil","Umlagefähige Nebenkosten")', "€", 170, EUR,
+    f'=IF({WEGJ},"Heizung, Wasser, Müll, Versicherung … zahlt der Mieter","Heizung, Wasser, Müll, Gebäudeversicherung … zahlt der Mieter über die Nebenkosten")')
 inp("grundsteuer", "Grundsteuer", "€", 15, EUR, "zahlt der Mieter")
-inp("hg_nu", "Hausgeld – nicht umlagefähiger Teil", "€", 110, EUR, "Verwaltung + Erhaltungsrücklage der WEG – zahlst du")
-inp("weg_rl", "  davon Erhaltungsrücklage der WEG", "€", 80, EUR, "steuerlich erst absetzbar, wenn die WEG sie ausgibt")
-inp("instand", "Eigene Instandhaltungsrücklage", "€/m² p. a.", 8, EUR2, "für deine Wohnung (Bad, Böden …) – Vorsorge, keine Werbungskosten")
+inp("hg_nu", f'=IF({WEGJ},"Hausgeld – nicht umlagefähiger Teil","Nicht umlagefähige Kosten")', "€", 110, EUR,
+    f'=IF({WEGJ},"Verwaltung + Erhaltungsrücklage der WEG – zahlst du","Bankgebühren, Nebenkostenabrechnung, CO₂-Kostenanteil, Kleinkram – zahlst du")')
+inp("weg_rl", f'=IF({WEGJ},"  davon Erhaltungsrücklage der WEG","  davon WEG-Rücklage (Haus: 0)")', "€", 80, EUR, "steuerlich erst absetzbar, wenn die WEG sie ausgibt")
+inp("instand", "Eigene Instandhaltungsrücklage", "€/m² p. a.", 8, EUR2, "für deine Wohnung bzw. das ganze Haus (Bad, Böden, Dach, Heizung …) – Vorsorge, keine Werbungskosten")
 inp("ausfall", "Kalkulatorischer Mietausfall", "%", 0.02, PCT, "von der Kaltmiete")
 
 esec("6  Steuern")
@@ -332,11 +343,14 @@ out("wert0", "Wert nach Investitionen", f"={A['kp']}+{A['inv1w']}+{A['inv2w']}",
 
 bsec("2  Bewirtschaftung (pro Monat, Jahr 1)")
 out("uml", "Umlagefähige Kosten (zahlt der Mieter)", f"={A['hg_uml']}+{A['grundsteuer']}", EUR, "€")
-out("hg_ges", "Hausgeld gesamt", f"={A['hg_uml']}+{A['hg_nu']}", EUR, "€")
-out("hg_qm", "Hausgeld je m²", f"=IFERROR({Z['hg_ges']}/{A['wfl']},0)", EUR2, "€/m²")
+out("hg_ges", f'=IF({WEGJ},"Hausgeld gesamt","Laufende Kosten gesamt (ohne Grundsteuer)")', f"={A['hg_uml']}+{A['hg_nu']}", EUR, "€")
+out("hg_qm", f'=IF({WEGJ},"Hausgeld je m²","Laufende Kosten je m²")', f"=IFERROR({Z['hg_ges']}/{A['wfl']},0)", EUR2, "€/m²")
 out("eig_m", "Eigene Instandhaltungsrücklage", f"={A['instand']}*{A['wfl']}/12", EUR, "€")
 out("ausf_m", "Kalkulatorischer Mietausfall", f"=-{J1('G')}/12", EUR, "€")
 out("nu", "Nicht umlagefähig (zahlst du)", f"={A['hg_nu']}+{Z['eig_m']}+{Z['ausf_m']}", EUR, "€", "Hausgeld nicht uml. + eigene Rücklage + Mietausfall")
+out("leer_k", "Monate ohne Miete: entgangene Miete + Nebenkosten", f"=MIN(12,{A['leer']})*({J1('D')}/12*(1-{A['ausfall']})+{A['hg_uml']}+{A['grundsteuer']})", EUR, "€",
+    "einmalig im 1. Jahr; steht in „Jahr für Jahr“ bei den nicht umlagefähigen Kosten")
+out("leer_kn", "  davon nach Steuern", f"={Z['leer_k']}*(1-{A['steuer']})", EUR, "€")
 out("nkm_m", "Nettokaltmiete (Jahr 1)", f"={J1('D')}/12", EUR2, "€")
 out("nu_pct", "Nicht umlagefähig in % der Kaltmiete", f"=IFERROR({Z['nu']}/{Z['nkm_m']},0)", PCT)
 out("bew", "BEWIRTSCHAFTUNGSKOSTEN", f"={Z['uml']}+{Z['nu']}", EUR, "€", "", True)
@@ -355,22 +369,22 @@ out("beleih", "Beleihung (Darlehen ÷ Kaufpreis)", f"={Z['dar']}/{A['kp']}", PCT
 out("voll1", "Darlehen I abbezahlt im Jahr", f"=IFERROR(INDEX({RNG('B')},MATCH(0,{RNG('L')},0)),\"nach \"&({A['kaufjahr']}+29))", "0")
 out("rest_bind", "Restschuld am Ende der Zinsbindung", f"=IFERROR(INDEX({RNG('Z')},{A['bind']}),0)", EUR, "€")
 
-bsec("4  Cashflow pro Monat (Jahr 1)")
+bsec("4  Cashflow pro Monat (Jahr 1, bei voller Vermietung)")
 out("warm", "Warmmiete", f"={J1('F')}/12", EUR2, "€")
-out("bewk", "− Bewirtschaftungskosten", f"=-({J1('E')}-{J1('G')}-{J1('H')}-{J1('J')})/12", EUR2, "€")
+out("bewk", "− Bewirtschaftungskosten", f"=-({J1('E')}-{J1('G')}-{J1('H')}-{J1('J')}-{Z['leer_k']})/12", EUR2, "€")
 out("zins", "− Zinsen", f"=-({J1('M')}+{J1('Q')})/12", EUR2, "€")
 out("tilg", "− Tilgung", f"=-({J1('N')}+{J1('R')})/12", EUR2, "€")
-out("cfop", "→ Cashflow vor Steuern", f"={J1('S')}/12", EUR2, "€", "", True)
-out("st", "± Steuern (+ = Erstattung)", f"=-{J1('V')}/12", EUR2, "€")
-out("cfn", "→ CASHFLOW NACH STEUERN", f"={J1('W')}/12", EUR2, "€", "", True)
+out("cfop", "→ Cashflow vor Steuern", f"=({J1('S')}+{Z['leer_k']})/12", EUR2, "€", "", True)
+out("st", "± Steuern (+ = Erstattung)", f"=-({J1('V')}+{Z['leer_k']}*{A['steuer']})/12", EUR2, "€")
+out("cfn", "→ CASHFLOW NACH STEUERN", f"=({J1('W')}+{Z['leer_kn']})/12", EUR2, "€", "", True)
 out("vz", "Vermögensaufbau (Cashflow + Tilgung)", f"={Z['cfn']}-{Z['tilg']}", EUR2, "€")
 
 bsec("5  Renditen")
 out("nkm", "Nettokaltmiete pro Jahr", f"={J1('D')}", EUR, "€")
 out("brutto", "Bruttomietrendite", f"={Z['nkm']}/{A['kp']}", PCT)
 out("faktor", "Kaufpreisfaktor", f"={A['kp']}/{Z['nkm']}", "0.0", "", "Kaufpreis ÷ Jahreskaltmiete")
-out("netto", "Nettomietrendite", f"=({J1('D')}+{J1('G')}+{J1('H')})/{Z['ges']}", PCT)
-out("ekr", "Eigenkapitalrendite (Jahr 1)", f"=IFERROR(({J1('W')}+{J1('N')}+{J1('R')})/{Z['ek']},0)", PCT)
+out("netto", "Nettomietrendite", f"=({J1('D')}+{J1('G')}+{J1('H')}+{Z['leer_k']})/{Z['ges']}", PCT)
+out("ekr", "Eigenkapitalrendite (Jahr 1)", f"=IFERROR(({Z['cfn']}*12+{J1('N')}+{J1('R')})/{Z['ek']},0)", PCT)
 out("zinsrisk", "Zins Darlehen I, bei dem Cashflow 0 wäre", f"=IFERROR({A['z1']}+{Z['cfn']}*12/({Z['d1']}*(1-{A['steuer']})),0)", PCT2)
 
 bsec("6  Ergebnis nach der gewählten Haltedauer (Verkauf oder Bestand)")
@@ -382,7 +396,7 @@ out("cf_z", "Cashflow nach Steuern pro Monat", f"={IX('W')}/12", EUR2, "€")
 out("sumcf", "Summe aller Cashflows bis dahin", f"={IX('X')}", EUR, "€")
 out("rest", "Restschuld", f"={IX('Z')}", EUR, "€")
 out("stv", "Steuer auf den Verkaufsgewinn", f"={IX('AA')}", EUR, "€", "nur bei Verkauf innerhalb von 10 Jahren")
-out("geld", "Geld beim Verkauf bzw. Eigenkapital in der Wohnung", f"={Z['wertv']}*(1-IF({VKJ},{A['vk']},0))-{Z['rest']}-{Z['stv']}", EUR, "€",
+out("geld", "Geld beim Verkauf bzw. Eigenkapital in der Immobilie", f"={Z['wertv']}*(1-IF({VKJ},{A['vk']},0))-{Z['rest']}-{Z['stv']}", EUR, "€",
     "Verkauf: nach Makler, Restschuld und Steuer · Bestand: Wert − Restschuld")
 out("verm", "GEWINN (Vermögenszuwachs)", f"={IX('AB')}", EUR, "€", "Geld beim Verkauf + alle Cashflows − Eigenkapital", True)
 out("irr", "RENDITE AUF DEIN EIGENKAPITAL P. A.", "", PCT, "", "interner Zinsfuß; −100 % = Verlust ohne Lösung", True)
@@ -418,11 +432,11 @@ setup_print(be, area=f"A1:E{HV0-1}")
 # ================================================================ JAHR FÜR JAHR (Motor)
 X = lambda k: A[k]
 jt["A1"] = "Jahr für Jahr – 30 Jahre"; jt["A1"].font = TITEL
-jt["A2"] = ("Raten monatlich, Zinsen und Tilgung monatsgenau. Steuer: Nettokaltmiete − Mietausfall − (nicht umlagefähiges Hausgeld ohne WEG-Rücklage) "
+jt["A2"] = ("Raten monatlich, Zinsen und Tilgung monatsgenau. Steuer: Nettokaltmiete − Mietausfall − (nicht umlagefähige Kosten ohne WEG-Rücklage) "
             "− Zinsen − AfA − sofort absetzbare Investitionen. Die eigene Instandhaltungsrücklage ist Vorsorge, keine Werbungskosten. "
-            "Die markierte Zeile ist dein Betrachtungsjahr. Bei „Am Ende verkaufen? = Nein“ entfallen Makler und Verkaufssteuer. Darlehen II (Spalten O–R) über das „+“ oben einblenden.")
+            "Monate ohne Miete stehen einmalig im 1. Jahr bei „Kosten nicht uml.“. Die markierte Zeile ist dein Betrachtungsjahr. Bei „Am Ende verkaufen? = Nein“ entfallen Makler und Verkaufssteuer. Darlehen II (Spalten O–R) über das „+“ oben einblenden.")
 jt["A2"].font = KLEIN_I
-SP = ["Jahr", "Kalenderjahr", "Zins Darl. I", "Nettokaltmiete", "Umlagefähig (Mieter)", "Warmmiete", "Mietausfall", "Hausgeld nicht uml.",
+SP = ["Jahr", "Kalenderjahr", "Zins Darl. I", "Nettokaltmiete", "Umlagefähig (Mieter)", "Warmmiete", "Mietausfall", "Kosten nicht uml.",
       "davon WEG-Rücklage", "Eigene Instandh.-Rückl.", "Schuld I Anfang", "Schuld I Ende", "Zinsen I", "Tilgung I", "Schuld II Anfang",
       "Schuld II Ende", "Zinsen II", "Tilgung II", "Cashflow vor Steuern", "AfA", "Zu versteuern", "Steuer (− = Erstattung)",
       "Cashflow nach Steuern", "Summe Cashflow", "Wert", "Restschuld gesamt", "Steuer bei Verkauf", "Vermögens-zuwachs",
@@ -443,6 +457,7 @@ for j in range(1, 31):
     qm = (f"IF({X('mieterh')}=\"Ja\",MAX({X('miete')},MIN({X('zielmiete')}*(1+{X('mietpl')})^(A{rr}-1),"
           f"{X('miete')}*(1+{X('kapp')})^INT((A{rr}+1)/3))),{X('miete')}*(1+{X('mietpl')})^(A{rr}-1))")
     q1, q2 = f"(1+C{rr}/12)", f"(1+{X('z2')}/12)"
+    lk = f"-{Z['leer_k']}" if j == 1 else ""                                    # Monate ohne Miete (einmalig im Jahr 1)
     FX = {
         1: j,
         2: f"={X('kaufjahr')}+A{rr}-1",
@@ -451,7 +466,7 @@ for j in range(1, 31):
         5: f"=({X('hg_uml')}+{X('grundsteuer')})*12*{kf}",
         6: f"=D{rr}+E{rr}",
         7: f"=-({qm}*{X('wfl')})*12*{X('ausfall')}",
-        8: f"=-{X('hg_nu')}*12*{kf}",
+        8: f"=-{X('hg_nu')}*12*{kf}{lk}",
         9: f"=-{X('weg_rl')}*12*{kf}",
         10: f"=-{X('instand')}*{X('wfl')}*{kf}",
         11: f"={Z['d1']}" if j == 1 else f"=L{rr-1}",
@@ -651,7 +666,7 @@ TM = "Mehrbelastung bei +2 % Zins nach Bindung (€/Monat)"
 CHECKS = [
     ("Cashflow nach Steuern (Jahr 1)", f"={cfn}", EUR2,
      f"=IF({cfn}>={T('Cashflow nach Steuern pro Monat','C')},0,IF({cfn}>={T('Cashflow nach Steuern pro Monat','D')},1,2))",
-     f"=IF({cfn}>=0,\"Die Wohnung trägt sich selbst – die Miete deckt alle Kosten und die Rate.\","
+     f"=IF({cfn}>=0,\"Die Immobilie trägt sich selbst – die Miete deckt alle Kosten und die Rate.\","
      f"\"Du zahlst im 1. Jahr \"&FIXED(-{cfn},0)&\" € pro Monat aus eigener Tasche zu (\"&FIXED(-{cfn}*12,0)&\" € im Jahr). Plane das fest in dein Budget ein.\")"),
     ("Kaufpreisfaktor", f"={fak}", "0.0",
      f"=IF({fak}<={T('Kaufpreisfaktor','C')},0,IF({fak}<={T('Kaufpreisfaktor','D')},1,2))",
@@ -664,7 +679,7 @@ CHECKS = [
     ("Gewinn nach der Haltedauer", f"={verm}", EUR,
      f"=IF({verm}>=0,0,2)",
      f"=IF({verm}>=0,IF({VKJ},\"Nach \"&{A['halte']}&\" Jahren bleiben \"&FIXED({verm},0)&\" € Gewinn – alle Zuzahlungen sind schon abgezogen.\","
-     f"\"Nach \"&{A['halte']}&\" Jahren im Bestand bist du um \"&FIXED({verm},0)&\" € reicher. Das Geld steckt als Eigenkapital in der Wohnung (Wert minus Restschuld), alle Zuzahlungen sind schon abgezogen.\"),"
+     f"\"Nach \"&{A['halte']}&\" Jahren im Bestand bist du um \"&FIXED({verm},0)&\" € reicher. Das Geld steckt als Eigenkapital in der Immobilie (Wert minus Restschuld), alle Zuzahlungen sind schon abgezogen.\"),"
      f"\"Nach \"&{A['halte']}&\" Jahren hast du \"&FIXED(-{verm},0)&\" € verloren. Prüfe eine längere Haltedauer oder einen niedrigeren Preis.\")"),
     ("Kaufpreis je m² im Vergleich", f"={Z['kpqm']}", EUR,
      f"=IF({A['vergl_kp']}<=0,3,IF({Z['kpqm']}<={A['vergl_kp']},0,IF({Z['kpqm']}<={A['vergl_kp']}*1.15,1,2)))",
@@ -675,32 +690,32 @@ CHECKS = [
      f"=IF({A['miete']}>{A['zielmiete']}*1.1,\"Die Miete liegt über der ortsüblichen – bei einem Mieterwechsel kann sie sinken. Rechne vorsichtig.\","
      f"IF({A['miete']}<{A['zielmiete']}*0.9,\"Die Miete liegt unter der ortsüblichen (\"&FIXED({A['zielmiete']},2)&\" €/m²) – Potenzial, aber Erhöhung nur in Stufen "
      f"(\"&FIXED({A['kapp']}*100,0)&\" % in 3 Jahren) und mit Begründung.\",\"Die Miete ist marktgerecht.\"))"),
-    ("Hausgeld je m²", f"={Z['hg_qm']}", EUR2,
-     f"=IF({Z['hg_ges']}<=0,3,IF({Z['hg_qm']}<={T('Hausgeld gesamt je m²','C')},0,IF({Z['hg_qm']}<={T('Hausgeld gesamt je m²','D')},1,2)))",
-     f"=IF({Z['hg_ges']}<=0,\"Hausgeld unbekannt – beim Verkäufer erfragen.\",IF({Z['hg_qm']}<={T('Hausgeld gesamt je m²','C')},\"Normales Hausgeld.\","
-     f"\"Hohes Hausgeld (\"&FIXED({Z['hg_ges']},0)&\" € im Monat). Lass dir die Aufteilung zeigen – was davon zahlt der Mieter?\"))"),
+    (f"=IF({WEGJ},\"Hausgeld je m²\",\"Laufende Kosten je m²\")", f"={Z['hg_qm']}", EUR2,
+     f"=IF(NOT({WEGJ}),IF({Z['hg_ges']}<=0,3,0),IF({Z['hg_ges']}<=0,3,IF({Z['hg_qm']}<={T('Hausgeld gesamt je m²','C')},0,IF({Z['hg_qm']}<={T('Hausgeld gesamt je m²','D')},1,2))))",
+     f"=IF(NOT({WEGJ}),IF({Z['hg_ges']}<=0,\"Nebenkosten unbekannt – letzte Nebenkostenabrechnung anfordern.\",\"Ganzes Haus: kein Hausgeld. Die umlagefähigen Nebenkosten zahlt der Mieter, den Rest (\"&FIXED({A['hg_nu']},0)&\" € im Monat) trägst du.\"),IF({Z['hg_ges']}<=0,\"Hausgeld unbekannt – beim Verkäufer erfragen.\",IF({Z['hg_qm']}<={T('Hausgeld gesamt je m²','C')},\"Normales Hausgeld.\","
+     f"\"Hohes Hausgeld (\"&FIXED({Z['hg_ges']},0)&\" € im Monat). Lass dir die Aufteilung zeigen – was davon zahlt der Mieter?\")))"),
     ("Kosten, die du selbst trägst", f"={Z['nu_pct']}", PCT,
      f"=IF({Z['nu_pct']}<={T('Nicht umlagefähig in % der Kaltmiete','C')},0,IF({Z['nu_pct']}<={T('Nicht umlagefähig in % der Kaltmiete','D')},1,2))",
      f"=\"Von der Kaltmiete gehen \"&FIXED({Z['nu_pct']}*100,0)&\" % für Kosten weg, die der Mieter nicht zahlt (Verwaltung, Rücklagen, Mietausfall).\""),
-    ("Erhaltungsrücklage der WEG", f"={Z['rl_qm']}", EUR2,
-     f"=IF({A['weg_rl']}<=0,3,IF({Z['rl_qm']}>={T('WEG-Rücklage je m² und Jahr','C')},0,IF({Z['rl_qm']}>={T('WEG-Rücklage je m² und Jahr','D')},1,2)))",
-     f"=IF({A['weg_rl']}<=0,\"Rücklage unbekannt – erfragen (monatlicher Beitrag und Stand des Rücklagenkontos).\","
+    (f"=IF({WEGJ},\"Erhaltungsrücklage der WEG\",\"Rücklage fürs ganze Haus\")", f"=IF({WEGJ},{Z['rl_qm']},{Z['empf_rl']})", EUR2,
+     f"=IF(NOT({WEGJ}),IF({A['instand']}>={Z['empf_rl']},0,1),IF({A['weg_rl']}<=0,3,IF({Z['rl_qm']}>={T('WEG-Rücklage je m² und Jahr','C')},0,IF({Z['rl_qm']}>={T('WEG-Rücklage je m² und Jahr','D')},1,2))))",
+     f"=IF(NOT({WEGJ}),\"Keine Eigentümergemeinschaft: Dach, Fassade, Heizung und Leitungen zahlst du allein. Plane nach der Faustformel mindestens \"&FIXED({Z['empf_rl']},2)&\" €/m² im Jahr ein.\",IF({A['weg_rl']}<=0,\"Rücklage unbekannt – erfragen (monatlicher Beitrag und Stand des Rücklagenkontos).\","
      f"IF({Z['rl_qm']}>={T('WEG-Rücklage je m² und Jahr','C')},\"Die Gemeinschaft spart ordentlich für Reparaturen.\","
-     f"\"Die Gemeinschaft spart wenig – größere Reparaturen kommen dann oft als Sonderumlage.\"))"),
+     f"\"Die Gemeinschaft spart wenig – größere Reparaturen kommen dann oft als Sonderumlage.\")))"),
     ("Sonderumlagen und Investitionen", f"={Z['inv']}", EUR,
      f"=IF({A['sonder']}>0,2,IF({Z['inv']}>{Z['grenze15']},1,0))",
      f"=IF({A['sonder']}>0,\"Sonderumlage von \"&FIXED({A['sonder']},0)&\" € bekannt. Im Kaufvertrag regeln, dass der Verkäufer sie trägt – oder den Preis um diesen Betrag senken.\","
      f"IF({Z['inv']}>{Z['grenze15']},\"Investitionen über der 15-%-Grenze: nur über die AfA absetzbar. Arbeiten nach Möglichkeit auf die Zeit nach 3 Jahren verschieben.\","
-     f"\"Keine bekannte Sonderumlage – trotzdem die Protokolle der letzten 3 Jahre lesen.\"))"),
+     f"IF({WEGJ},\"Keine bekannte Sonderumlage – trotzdem die Protokolle der letzten 3 Jahre lesen.\",\"Investitionen unter der 15-%-Grenze.\")))"),
     ("Baujahr", f"={A['baujahr']}", "0",
-     f"=IF({A['baujahr']}<1995,1,0)",
-     f"=IF({A['baujahr']}<1978,\"Älteres Gebäude: Wasser- und Abwasserleitungen, Elektrik, Dach, Fenster und Dämmung prüfen; Schadstoffe (z. B. Asbest) möglich.\","
-     f"IF({A['baujahr']}<1995,\"Fenster, Heizung und Leitungen sind nach 30–45 Jahren oft fällig – nach dem Stand fragen.\",\"Jüngeres Gebäude – geringeres Risiko für große Sanierungen.\"))"),
+     f"=IF({A['baujahr']}=0,3,IF({NBJ},1,IF({A['baujahr']}<1995,1,0)))",
+     f"=IF({A['baujahr']}=0,\"Baujahr unbekannt – erfragen (wichtig für AfA, Leitungen, Dach und Heizung).\",IF({NBJ},\"Neubau: in den ersten Jahren kaum Reparaturen – dafür Baurisiko (Bauzeit, Mehrkosten, Mängel). Bauvertrag prüfen lassen.\",IF({A['baujahr']}<1978,\"Älteres Gebäude: Wasser- und Abwasserleitungen, Elektrik, Dach, Fenster und Dämmung prüfen; Schadstoffe (z. B. Asbest) möglich.\","
+     f"IF({A['baujahr']}<1995,\"Fenster, Heizung und Leitungen sind nach 30–45 Jahren oft fällig – nach dem Stand fragen.\",\"Jüngeres Gebäude – geringeres Risiko für große Sanierungen.\"))))"),
     ("Energieklasse", f"=IF({A['energie']}=\"\",\"?\",{A['energie']})", None,
      f"=IF({A['energie']}=\"\",3,IF(OR({A['energie']}=\"F\",{A['energie']}=\"G\",{A['energie']}=\"H\"),2,IF(OR({A['energie']}=\"D\",{A['energie']}=\"E\"),1,0)))",
      f"=IF({A['energie']}=\"\",\"Energieausweis anfordern.\",IF(OR({A['energie']}=\"F\",{A['energie']}=\"G\",{A['energie']}=\"H\"),"
-     f"\"Schlechte Energieklasse: Du trägst einen großen Teil der CO₂-Kosten, und Dämmung oder Heizungstausch können als Sonderumlage kommen.\","
-     f"IF(OR({A['energie']}=\"D\",{A['energie']}=\"E\"),\"Mittlere Energieklasse – Alter der Heizung und Pläne der Gemeinschaft erfragen.\",\"Gute Energieklasse.\")))"),
+     f"\"Schlechte Energieklasse: Du trägst einen großen Teil der CO₂-Kosten, und Dämmung oder Heizungstausch \"&IF({WEGJ},\"können als Sonderumlage kommen.\",\"zahlst du allein.\"),"
+     f"IF(OR({A['energie']}=\"D\",{A['energie']}=\"E\"),\"Mittlere Energieklasse – Alter der Heizung und geplante Arbeiten erfragen.\",\"Gute Energieklasse.\")))"),
     ("Zinsrisiko nach der Zinsbindung", f"={Z['rest_bind']}", EUR,
      f"=IF({mehr}<={T(TM,'C')},0,IF({mehr}<={T(TM,'D')},1,2))",
      f"=\"Nach \"&{A['bind']}&\" Jahren sind noch \"&FIXED({Z['rest_bind']},0)&\" € offen. Steigt der Zins dann um 2 Prozentpunkte, zahlst du ca. \"&FIXED({mehr},0)&\" € mehr im Monat.\""),
@@ -714,11 +729,12 @@ CHECKS = [
      f"\"Die Bank müsste \"&FIXED({Z['beleih']}*100,0)&\" % des Kaufpreises finanzieren. Das geht nur mit guter Bonität und meist mit Zinsaufschlag.\")"),
     ("Verkauf oder Bestand", f"=IF({VKJ},\"Verkauf\",\"Bestand\")", None,
      f"=IF(AND({VKJ},{A['halte']}<=10),1,0)",
-     f"=IF(NOT({VKJ}),\"Du behältst die Wohnung: kein Makler, keine Verkaufssteuer. Der Wert ist eine Schätzung (\"&FIXED({A['wertpl']}*100,1)&\" % Wertsteigerung pro Jahr) – Geld fließt erst bei einem Verkauf oder über eine neue Beleihung.\",IF({A['halte']}<=10,\"Verkauf innerhalb von 10 Jahren: Der Gewinn ist steuerpflichtig (Spekulationsfrist).\",\"Verkauf nach mehr als 10 Jahren – der Gewinn ist steuerfrei.\"))"),
+     f"=IF(NOT({VKJ}),\"Du behältst die Immobilie: kein Makler, keine Verkaufssteuer. Der Wert ist eine Schätzung (\"&FIXED({A['wertpl']}*100,1)&\" % Wertsteigerung pro Jahr) – Geld fließt erst bei einem Verkauf oder über eine neue Beleihung.\",IF({A['halte']}<=10,\"Verkauf innerhalb von 10 Jahren: Der Gewinn ist steuerpflichtig (Spekulationsfrist).\",\"Verkauf nach mehr als 10 Jahren – der Gewinn ist steuerfrei.\"))"),
     ("Vermietungsstand", f"={A['vermietet']}", None,
      f"=IF({A['vermietet']}=\"Ja\",0,1)",
-     f"=IF({A['vermietet']}=\"Ja\",\"Vermietet: Mietvertrag, Kaution und Zahlungseingänge prüfen. Du übernimmst den Mieter mit allen Rechten.\","
-     f"\"Nicht vermietet: Leerstand bis zur Vermietung und Kosten für die Mietersuche einplanen – dafür Neuvermietung zum Marktpreis.\")"),
+     f"=IF({A['vermietet']}=\"Ja\",\"Vermietet: Mietvertrag, Kaution und Zahlungseingänge prüfen. Du übernimmst den Mieter mit allen Rechten\","
+     f"IF({NBJ},\"Neubau: vermietbar erst nach Fertigstellung\",\"Nicht vermietet: Leerstand und Kosten für die Mietersuche einplanen – dafür Neuvermietung zum Marktpreis\"))"
+     f"&IF({A['leer']}>0,\". Die \"&{A['leer']}&\" Monate ohne Miete kosten dich einmalig ca. \"&FIXED({Z['leer_kn']},0)&\" € nach Steuern.\",\".\")"),
     ("Ferien- oder Kuranlage", f"={A['ferien']}", None,
      f"=IF({A['ferien']}=\"Ja\",2,0)",
      f"=IF({A['ferien']}=\"Ja\",\"Klären, ob Dauerwohnen und Dauervermietung laut Teilungserklärung und Bebauungsplan erlaubt sind. Banken finanzieren Ferienwohnungen oft schlechter.\","
@@ -785,7 +801,7 @@ for title, key, icon in (("Chancen", "_chancen", "+"), ("Probleme und Fallen", "
         r += 1
 
 r += 1
-sec(an, r, "3  Typische Fallen beim Wohnungskauf – und wie du dich schützt", 2, 5)
+sec(an, r, "3  Typische Fallen beim " + ("Wohnungskauf" if WEG_PY else "Neubau" if NB_PY else "Hauskauf") + " – und wie du dich schützt", 2, 5)
 r += 1
 an.merge_cells(start_row=r, start_column=2, end_row=r, end_column=4)
 for c, t in ((2, "Falle"), (5, "So schützt du dich")):
@@ -811,6 +827,26 @@ FALLEN = [
     ("Verkauf vor 10 Jahren", "Gewinne sind dann steuerpflichtig – die Haltedauer bewusst planen."),
     ("Maklerprovision", "Bei Wohnungen gilt meist die Halbteilung, wenn der Verkäufer den Makler beauftragt hat. Höhe vorher schriftlich klären."),
 ]
+WEG_FALLEN = {"Beschlossene Sonderumlagen", "Zu niedrige Rücklage der Gemeinschaft", "Hausgeldrückstände des Verkäufers",
+              "Stellplatz, Garten oder Keller nur „mündlich“", "Verwalterzustimmung nötig (§ 12 WEG)"}
+if not WEG_PY:
+    FALLEN = [f for f in FALLEN if f[0] not in WEG_FALLEN and f[0] != "Maklerprovision"]
+    FALLEN[0:0] = [
+        ("Instandhaltungsstau am Haus", "Dach, Fassade, Fenster, Heizung, Leitungen und Keller mit einem Bausachverständigen ansehen (ca. 500–800 €). Fällige Arbeiten vom Preis abziehen."),
+        ("Wohnungen nicht genehmigt", "Bei Zwei- und Mehrfamilienhäusern beim Bauamt prüfen, ob alle Wohnungen genehmigt sind (Baugenehmigung, Brandschutz, Stellplätze). Sonst droht eine Nutzungsuntersagung."),
+        ("Fehlende Zähler und Heizkostenabrechnung", "Ab zwei Mietparteien ist eine verbrauchsabhängige Heizkostenabrechnung Pflicht (HeizkostenV). Getrennte Strom- und Wärmezähler vorher prüfen."),
+        ("Grenzen, Zufahrt und Baulasten", "Liegenschaftskarte und Baulastenverzeichnis prüfen: Stimmen Grenzen, Zufahrt und Leitungsrechte?"),
+    ]
+    FALLEN.append(("Maklerprovision", "Die Halbteilung (§ 656c BGB) gilt nur für Wohnungen und Einfamilienhäuser. Bei Zwei- und Mehrfamilienhäusern kann die volle Provision beim Käufer landen – Höhe vorher schriftlich klären."))
+if NB_PY:
+    FALLEN = [f for f in FALLEN if f[0] not in ("Feuchtigkeit, Schimmel, alte Leitungen", "Instandhaltungsstau am Haus", "Haken im Mietvertrag",
+                                                "Fehlende Zähler und Heizkostenabrechnung", "Heizung und Energie")]
+    FALLEN[0:0] = [
+        ("Unklar, was im Preis steckt", "Baubeschreibung genau lesen: Grundstück, Bodenplatte, Hausanschlüsse, Ausbaustufe, Außenanlagen. Alles, was fehlt, vorher schriftlich anfragen."),
+        ("Bauzeit und Mehrkosten", "Festpreis, Fertigstellungstermin und Vertragsstrafe in den Bauvertrag; Zahlungen nur nach Baufortschritt. Bauvertrag vor der Unterschrift prüfen lassen (Fachanwalt oder Verbraucherzentrale)."),
+        ("Bereitstellungszinsen", "Mit der Bank eine bereitstellungszinsfreie Zeit von mindestens 12 Monaten vereinbaren – Bauzeiten ziehen sich."),
+        ("Baumängel", "Bauabnahme mit einem unabhängigen Sachverständigen machen; Gewährleistung 5 Jahre (BGB) im Vertrag lassen."),
+    ]
 for t, s in FALLEN:
     an.merge_cells(start_row=r, start_column=2, end_row=r, end_column=4)
     a = an.cell(row=r, column=2, value=t); a.alignment = WRAP; a.font = Font(bold=True, color=NAVY)
@@ -825,7 +861,8 @@ sec(an, r, "4  Tipps für Verhandlung und Kauf", 2, 5)
 r += 1
 TIPPS = [
     "Verhandle mit Zahlen: Preis = Zielfaktor × Jahreskaltmiete. Diese Rechnung zeigt der Prüfpunkt „Kaufpreisfaktor“.",
-    "Ziehe bekannte Kosten vom Preis ab: Sonderumlagen, Instandhaltungsstau, Renovierungsbedarf.",
+    "Ziehe bekannte Kosten vom Preis ab: " + ("Sonderumlagen, Instandhaltungsstau, Renovierungsbedarf." if WEG_PY else
+                                               "fehlende Leistungen und Bauzeit-Kosten." if NB_PY else "Dach, Heizung, Fenster, Zähler – alles, was bald fällig ist."),
     "Hol dir vorab eine Finanzierungsbestätigung der Bank – damit bist du für Verkäufer ein ernsthafter Käufer.",
     "Mach dein Angebot schriftlich und knüpfe es an Bedingungen: vollständige Unterlagen, Finanzierung, Besichtigung.",
     "Lass dich nicht hetzen: Ein seriöser Verkäufer gibt dir Zeit für Unterlagen und Bank.",
@@ -854,27 +891,35 @@ SPACE = " "
 BAUST = [
     ("immer", 1, 0, f"=\"Hallo \"&{A['ansprech']}&\",\""),
     ("immer", 1, 0, SPACE),
-    ("immer", 1, 0, f"=\"ich habe Ihre Anzeige für die \"&{ob}&\" in \"&{ort}&\" gesehen und finde sie wirklich interessant. Ich baue mir gerade Schritt für Schritt "
-                    f"ein kleines Standbein mit vermieteten Wohnungen auf und komme selbst aus der Gegend. Damit ich mir ein gutes Bild machen und Ihnen zügig "
+    ("immer", 1, 0, f"=\"ich habe Ihre Anzeige gesehen (\"&{ob}&\" in \"&{ort}&\") und finde das Angebot wirklich interessant. Ich baue mir gerade Schritt für Schritt "
+                    f"ein kleines Standbein mit vermieteten Immobilien auf und komme selbst aus der Gegend. Damit ich mir ein gutes Bild machen und Ihnen zügig "
                     f"eine Rückmeldung geben kann, hätte ich vorab ein paar Fragen:\""),
     ("immer", 1, 0, SPACE),
     ("wenn vermietet", f"=IF({vm}=\"Ja\",1,0)", 1, "Wie hoch sind die aktuelle Kaltmiete und die Nebenkostenvorauszahlung, seit wann besteht das Mietverhältnis und wann war die letzte Mieterhöhung? Gibt es eine Staffel- oder Indexmiete?"),
     ("wenn vermietet", f"=IF({vm}=\"Ja\",1,0)", 1, "Zahlt der Mieter zuverlässig, gab es Mietrückstände oder Streit, und wie hoch ist die Kaution?"),
-    ("wenn nicht vermietet", f"=IF({vm}=\"Ja\",0,1)", 1, "Ab wann ist die Wohnung frei, und ist sicher, dass sie bei der Übergabe leer ist?"),
-    ("immer", 1, 1, "Wie hoch ist das Hausgeld, und wie teilt es sich auf (umlagefähig, nicht umlagefähig, Erhaltungsrücklage)?"),
-    ("immer", 1, 1, "Wie hoch ist die Erhaltungsrücklage der Gemeinschaft aktuell, und wie viele Wohnungen gibt es im Haus?"),
-    ("immer", 1, 1, "Sind Sonderumlagen beschlossen oder in Planung, oder stehen größere Arbeiten an – zum Beispiel an Dach, Fassade, Fenstern, Heizung oder Leitungen?"),
+    ("wenn nicht vermietet", f"=IF(OR({vm}=\"Ja\",{NBJ}),0,1)", 1, f"=\"Ab wann ist \"&IF({WEGJ},\"die Wohnung\",\"das Haus\")&\" frei, und ist sicher, dass bei der Übergabe niemand mehr dort wohnt?\""),
+    ("wenn Neubau", f"=IF({NBJ},1,0)", 1, "Ist das Grundstück im Preis enthalten, und wo genau liegt es?"),
+    ("wenn Neubau", f"=IF({NBJ},1,0)", 1, "Welche Leistungen sind im Preis enthalten (Bodenplatte, Hausanschlüsse, Ausbaustufe, Außenanlagen), und was würde die schlüsselfertige Variante kosten?"),
+    ("wenn Neubau", f"=IF({NBJ},1,0)", 1, "Wie lange dauert der Bau, und gibt es einen Festpreis und einen verbindlichen Fertigstellungstermin?"),
+    ("wenn WEG", f"=IF({WEGJ},1,0)", 1, "Wie hoch ist das Hausgeld, und wie teilt es sich auf (umlagefähig, nicht umlagefähig, Erhaltungsrücklage)?"),
+    ("wenn WEG", f"=IF({WEGJ},1,0)", 1, "Wie hoch ist die Erhaltungsrücklage der Gemeinschaft aktuell, und wie viele Wohnungen gibt es im Haus?"),
+    ("wenn WEG", f"=IF({WEGJ},1,0)", 1, "Sind Sonderumlagen beschlossen oder in Planung, oder stehen größere Arbeiten an – zum Beispiel an Dach, Fassade, Fenstern, Heizung oder Leitungen?"),
+    ("wenn Haus", f"=IF(OR({WEGJ},{NBJ}),0,1)", 1, "Wie hoch waren die Nebenkosten im letzten Jahr (Heizung, Wasser, Müll, Versicherung, Grundsteuer), und gibt es getrennte Zähler für jede Wohnung?"),
+    ("wenn Haus", f"=IF(OR({WEGJ},{NBJ}),0,1)", 1, "Sind alle Wohnungen baurechtlich genehmigt, und stehen größere Arbeiten an – zum Beispiel an Dach, Fassade, Fenstern oder Heizung?"),
+    ("wenn Baujahr unbekannt", f"=IF({A['baujahr']}=0,1,0)", 1, "In welchem Jahr wurde das Haus gebaut?"),
     ("wenn Sonderumlage bekannt", f"=IF({A['sonder']}>0,1,0)", 1,
      f"=\"Zur bekannten Sonderumlage von \"&FIXED({A['sonder']},0)&\" €: Wann wird sie fällig, und wäre es möglich, dass Sie sie übernehmen oder der Kaufpreis entsprechend angepasst wird?\""),
-    ("wenn Baujahr vor 1995", f"=IF({A['baujahr']}<1995,1,0)", 1, "Wurden im Haus schon Wasser- und Abwasserleitungen, Elektrik, Fenster oder das Dach erneuert? Wenn ja, wann ungefähr?"),
-    ("immer", 1, 1, "Welche Heizung hat das Haus bzw. die Wohnung, und wie alt ist sie?"),
+    ("wenn Baujahr vor 1995", f"=IF(AND({A['baujahr']}<1995,NOT({NBJ})),1,0)", 1, "Wurden im Haus schon Wasser- und Abwasserleitungen, Elektrik, Fenster oder das Dach erneuert? Wenn ja, wann ungefähr?"),
+    ("wenn kein Neubau", f"=IF({NBJ},0,1)", 1, "Welche Heizung hat das Haus, und wie alt ist sie?"),
     ("wenn Ferienanlage", f"=IF({A['ferien']}=\"Ja\",1,0)", 1, "Ist laut Teilungserklärung und Bebauungsplan ein dauerhaftes Wohnen und eine normale Dauervermietung erlaubt?"),
-    ("immer", 1, 1, "Gehören Keller, Stellplatz oder Garten fest zur Wohnung (Sondereigentum oder Sondernutzungsrecht)?"),
-    ("immer", 1, 1, "Sind Ihnen Mängel bekannt, zum Beispiel Feuchtigkeit, Schimmel oder frühere Wasserschäden?"),
-    ("immer", 1, 1, "Warum wird die Wohnung verkauft, und ab wann wäre ein Kauf möglich?"),
+    ("wenn WEG", f"=IF({WEGJ},1,0)", 1, "Gehören Keller, Stellplatz oder Garten fest zur Wohnung (Sondereigentum oder Sondernutzungsrecht)?"),
+    ("wenn kein Neubau", f"=IF({NBJ},0,1)", 1, "Sind Ihnen Mängel bekannt, zum Beispiel Feuchtigkeit, Schimmel oder frühere Wasserschäden?"),
+    ("immer", 1, 1, f"=IF({NBJ},\"Ab wann wäre ein Vertragsabschluss möglich, und wie läuft die Zahlung ab (Raten nach Baufortschritt)?\",\"Warum wird \"&IF({WEGJ},\"die Wohnung\",\"das Haus\")&\" verkauft, und ab wann wäre ein Kauf möglich?\")"),
     ("immer", 1, 0, SPACE),
-    ("immer", 1, 0, f"=\"Wenn Sie die Unterlagen schon griffbereit haben, würde ich mich außerdem sehr freuen über: Energieausweis, Wirtschaftsplan und letzte "
-                    f"Hausgeldabrechnung, die Protokolle der letzten drei Eigentümerversammlungen, die Teilungserklärung\"&IF({vm}=\"Ja\",\" und den Mietvertrag\",\"\")&\". "
+    ("immer", 1, 0, f"=\"Wenn Sie die Unterlagen schon griffbereit haben, würde ich mich außerdem sehr freuen über: \"&IF({NBJ},\"Baubeschreibung, Grundriss mit Wohnflächenberechnung, Lageplan und einen Entwurf des Bau- bzw. Kaufvertrags\","
+                    f"IF({WEGJ},\"Energieausweis, Wirtschaftsplan und letzte Hausgeldabrechnung, die Protokolle der letzten drei Eigentümerversammlungen, die Teilungserklärung\","
+                    f"\"Energieausweis, Grundriss mit Wohnflächenberechnung, die letzte Nebenkostenabrechnung, die Baugenehmigung und Unterlagen zu Modernisierungen\"))"
+                    f"&IF({vm}=\"Ja\",\" und den Mietvertrag\",\"\")&\". "
                     f"Das muss aber nicht sofort sein – vieles können wir sicher auch bei einer Besichtigung besprechen.\""),
     ("immer", 1, 0, SPACE),
     ("immer", 1, 0, f"=\"Wann würde es Ihnen für eine Besichtigung passen? Ich bin zeitlich flexibel\"&IF({vm}=\"Ja\",\" und richte mich gern nach Ihnen und dem Mieter\",\"\")&\". "
@@ -918,7 +963,7 @@ r = 6 + NMAX
 sec(na, r, "Bevor du abschickst", 2, 2)
 for i, t in enumerate(["Nur Fragen stellen, die die Anzeige nicht schon beantwortet – sonst wirkt es, als hättest du nicht gelesen.",
                        "Noch kein Preisangebot in der ersten Nachricht – erst Unterlagen und Besichtigung.",
-                       "Antworten im Reiter „Eingaben“ nachtragen (Miete, Hausgeld, Rücklage, Sonderumlage) – die Rechnung passt sich an.",
+                       "Antworten im Reiter „Eingaben“ nachtragen (" + ("Miete, Hausgeld, Rücklage, Sonderumlage" if WEG_PY else "Miete, Nebenkosten, Investitionen") + ") – die Rechnung passt sich an.",
                        "Erhaltene Unterlagen im Reiter „Checkliste“ abhaken."]):
     z = na.cell(row=r + 1 + i, column=2, value="•  " + t); z.alignment = WRAP; z.font = Font(size=10)
 setup_print(na)
@@ -948,6 +993,20 @@ UNTERL = [
     ("Finanzierungszusage der Bank", "Liegt vor dem Notartermin vor"),
     ("Kaufvertragsentwurf", "14 Tage Prüfzeit; Sonderumlagen, Übergabe, Kaufpreisaufteilung (Gebäude, Inventar)"),
 ]
+WEG_UNT = {"Teilungserklärung und Gemeinschaftsordnung", "Protokolle der letzten 3 Eigentümerversammlungen", "Wirtschaftsplan und letzte Jahresabrechnung",
+           "Stand der Erhaltungsrücklage", "Hausgeldbestätigung des Verwalters"}
+if not WEG_PY:
+    UNTERL = [u for u in UNTERL if u[0] not in WEG_UNT]
+    UNTERL[2:2] = [("Baugenehmigung und genehmigte Wohneinheiten", "Sind alle Wohnungen genehmigt? Auskunft beim Bauamt"),
+                   ("Nebenkosten des Eigentümers (letztes Jahr)", "Heizung, Wasser, Müll, Gebäudeversicherung, Grundsteuer"),
+                   ("Liegenschaftskarte / Lageplan", "Grenzen, Zufahrt, Leitungsrechte")]
+    UNTERL = [(t, "14 Tage Prüfzeit; Übergabe, Gewährleistung, Kaufpreisaufteilung (Gebäude, Inventar)") if t == "Kaufvertragsentwurf" else (t, w) for t, w in UNTERL]
+if NB_PY:
+    UNTERL = [u for u in UNTERL if u[0] not in ("Mietvertrag mit allen Nachträgen", "Nachweis der Mietzahlungen", "Letzte Nebenkostenabrechnung an den Mieter",
+                                                "Rechnungen zu Modernisierungen", "Nebenkosten des Eigentümers (letztes Jahr)")]
+    UNTERL[0:0] = [("Baubeschreibung mit Ausbaustufe", "Was ist enthalten: Grundstück, Bodenplatte, Anschlüsse, Innenausbau, Außenanlagen?"),
+                   ("Bauvertrag mit Festpreis und Zahlungsplan", "Fertigstellungstermin, Vertragsstrafe, Zahlung nach Baufortschritt, Gewährleistung 5 Jahre"),
+                   ("Baugrundgutachten", "Tragfähigkeit, Grundwasser – sonst Mehrkosten bei der Bodenplatte")]
 for i, (t, w) in enumerate(UNTERL):
     r = 5 + i
     cl.cell(row=r, column=2, value=t).alignment = WRAP
@@ -972,14 +1031,14 @@ for c, w in zip("ABCDEFGH", [2.5, 46, 15, 15, 15, 16, 16, 16]):
 vs["B1"] = f'=IF({VKJ},"Was passiert, wenn du nach "&{A["halte"]}&" Jahren verkaufst","Was du nach "&{A["halte"]}&" Jahren im Bestand hast")'; vs["B1"].font = TITEL
 vs["B2"] = "Haltedauer auf der „Übersicht“ ändern – alles hier passt sich an."; vs["B2"].font = KLEIN_I
 IFV = lambda a, b: f'=IF({VKJ},"{a}","{b}")'
-VK = [("h", IFV("1  Was du beim Verkauf bekommst", "1  Was dir die Wohnung im Bestand wert ist")),
-      ("Kaufpreis heute (zum Vergleich)", f"={A['kp']}"), (IFV("Wert beim Verkauf", "Geschätzter Wert der Wohnung"), f"={Z['wertv']}"),
-      (IFV("− Makler beim Verkauf", "− Makler (entfällt, du behältst die Wohnung)"), f"=-{Z['wertv']}*IF({VKJ},{A['vk']},0)"),
+VK = [("h", IFV("1  Was du beim Verkauf bekommst", "1  Was dir die Immobilie im Bestand wert ist")),
+      ("Kaufpreis heute (zum Vergleich)", f"={A['kp']}"), (IFV("Wert beim Verkauf", "Geschätzter Wert der Immobilie"), f"={Z['wertv']}"),
+      (IFV("− Makler beim Verkauf", "− Makler (entfällt, du behältst die Immobilie)"), f"=-{Z['wertv']}*IF({VKJ},{A['vk']},0)"),
       (IFV("− Restschuld an die Bank", "− Restschuld (noch offen)"), f"=-{Z['rest']}"),
       (IFV("− Steuer auf den Verkaufsgewinn", "− Steuer (entfällt ohne Verkauf)"), f"=-{Z['stv']}"),
-      ("t", IFV("→ Geld, das auf deinem Konto landet", "→ Dein Eigenkapital in der Wohnung"), "=SUM(C6:C9)"),
+      ("t", IFV("→ Geld, das auf deinem Konto landet", "→ Dein Eigenkapital in der Immobilie"), "=SUM(C6:C9)"),
       ("h", "2  Dein Gewinn über die ganze Zeit"),
-      (IFV("Geld beim Verkauf", "Eigenkapital in der Wohnung"), "=C10"), ("+ Summe aller Cashflows nach Steuern", f"={Z['sumcf']}"), ("− dein Eigenkapital", f"=-{Z['ek']}"),
+      (IFV("Geld beim Verkauf", "Eigenkapital in der Immobilie"), "=C10"), ("+ Summe aller Cashflows nach Steuern", f"={Z['sumcf']}"), ("− dein Eigenkapital", f"=-{Z['ek']}"),
       ("t", "→ DEIN GEWINN", "=SUM(C13:C15)"),
       ("Gewinn pro Jahr", f"=C16/{A['halte']}"), ("Rendite auf dein Eigenkapital p. a.", f"=IF({Z['irr']}<=-0.99,\"negativ\",{Z['irr']})")]
 rr = 4
