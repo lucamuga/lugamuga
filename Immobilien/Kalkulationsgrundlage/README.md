@@ -7,7 +7,7 @@ Erzeugt wird sie mit `_Werkzeuge/kalkulations_cockpit.py` (die Werte je Objekt k
 
 | Reiter | Inhalt |
 |---|---|
-| **Übersicht** | Ampel-Urteil (gut / mit Vorsicht / Finger weg) · 8 Kennzahl-Kacheln · Stellschrauben (Kaufpreis, Miete, Eigenkapital, Zins, Tilgung, Haltedauer) · Cashflow im 1. Jahr · die 4 wichtigsten Punkte aus der Analyse · 2 Diagramme. Passt auf eine A4-Seite. |
+| **Übersicht** | Ampel-Urteil (gut / mit Vorsicht / Finger weg) · 8 Kennzahl-Kacheln · Stellschrauben (Kaufpreis, Miete, Eigenkapital, Zins, Tilgung, Haltedauer, **am Ende verkaufen? Ja/Nein**) · Cashflow im 1. Jahr · die 4 wichtigsten Punkte aus der Analyse · 2 Diagramme. Passt auf eine A4-Seite. |
 | Eingaben | alle weiteren Annahmen in 9 Abschnitten, je ein Wert, mit sichtbarem Hinweis bzw. Quelle |
 | Berechnung | alle Zwischenergebnisse zum Nachvollziehen (Hilfswerte eingeklappt) |
 | Jahr für Jahr | 30 Jahre: Miete, Kosten, beide Darlehen, Steuer, Cashflow, Wert, Gewinn bei Verkauf; das Verkaufsjahr ist markiert |
@@ -22,3 +22,5 @@ Erzeugt wird sie mit `_Werkzeuge/kalkulations_cockpit.py` (die Werte je Objekt k
 Bedienung: Hellblau = Eingabe, grau = Wert kommt von der Übersicht. Kein Blattschutz – alle Zellen und Formeln sind änderbar. Jeder Reiter ist fürs Drucken eingerichtet (eine Seite breit).
 
 Rechenlogik: Steuer auf den Verkaufsgewinn bis 10 Jahre, schrittweise Mieterhöhung bis zur ortsüblichen Miete (Kappungsgrenze), Prüfung der 15-%-Grenze (Sonderumlagen zählen mit), Anschlusszins nach der Zinsbindung, Zinsänderungsrisiko, Grunderwerbsteuer Niedersachsen 5 %.
+
+**Verkaufen oder behalten:** Mit „Am Ende verkaufen? = Nein“ bleibt die Wohnung im Bestand. Dann fallen Makler und Verkaufssteuer weg, und als Ergebnis zählt dein Eigenkapital in der Wohnung (geschätzter Wert − Restschuld) plus alle Cashflows. Die Haltedauer ist dann der Betrachtungszeitpunkt.

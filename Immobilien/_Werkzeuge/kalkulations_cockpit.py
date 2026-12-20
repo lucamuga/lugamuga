@@ -128,7 +128,8 @@ LEVERS = [("kp", "Kaufpreis", "€", 100000, EUR, "Angebotspreis – oder dein V
           ("ekin", "Dein Eigenkapital", "€", 20000, EUR, "Darlehen = Gesamtinvestition − Eigenkapital"),
           ("z1", "Sollzins", "%", 0.044, PCT2, "Zinsbindung und Anschlusszins: Reiter „Eingaben“"),
           ("t1", "Anfängliche Tilgung", "%", 0.02, PCT2, ""),
-          ("halte", "Verkauf nach … Jahren", "Jahre", 15, "0", "1–30; nach mehr als 10 Jahren steuerfrei")]
+          ("halte", "Betrachtung nach … Jahren", "Jahre", 15, "0", "1–30; Verkauf nach mehr als 10 Jahren steuerfrei"),
+          ("verkauf", "Am Ende verkaufen?", "Ja/Nein", "Ja", None, "Nein = du behältst die Wohnung im Bestand (kein Makler, keine Verkaufssteuer)")]
 LEVER_HINT = {}
 for i, (k, t, e, d, f, h) in enumerate(LEVERS):
     r = LEVER_ROW + i
@@ -136,7 +137,9 @@ for i, (k, t, e, d, f, h) in enumerate(LEVERS):
     ub.merge_cells(start_row=r, start_column=2, end_row=r, end_column=5)
     lab = ub.cell(row=r, column=2, value=t); lab.alignment = MID
     z = ub.cell(row=r, column=6, value=v); z.fill, z.border, z.font = BLAU, RA, Font(bold=True, color=NAVY)
-    z.number_format = f; z.alignment = Alignment(horizontal="right", vertical="center")
+    if f:
+        z.number_format = f
+    z.alignment = Alignment(horizontal="right", vertical="center")
     ub.cell(row=r, column=7, value=e).font = KLEIN
     for c in range(2, 8):
         if c != 6:
@@ -145,6 +148,9 @@ for i, (k, t, e, d, f, h) in enumerate(LEVERS):
     ub.row_dimensions[r].height = 19
     A[k] = ref(ub, r, 6)
     LEVER_HINT[k] = h
+VKDV = DataValidation(type="list", formula1='"Ja,Nein"', allow_blank=False); ub.add_data_validation(VKDV)
+VKDV.add(A["verkauf"].split("!")[1].replace("$", ""))
+VKJ = f"{A['verkauf']}=\"Ja\""
 
 # ================================================================ EINGABEN
 for c, w in zip("ABCDE", [2.5, 42, 17, 10, 78]):
@@ -183,7 +189,8 @@ def lever_show(k, label, unit, fmt):
     r = ER[0]
     ei.cell(row=r, column=2, value=label).border = UL
     z = ei.cell(row=r, column=3, value=f"={A[k]}"); z.fill, z.border, z.font = GRAUF, RA, Font(italic=True, color=GREY)
-    z.number_format = fmt
+    if fmt:
+        z.number_format = fmt
     ei.cell(row=r, column=4, value=unit).font = KLEIN
     ei.cell(row=r, column=4).border = UL
     hz = ei.cell(row=r, column=5, value="→ auf der Übersicht ändern (Stellschraube)" + (f" · {LEVER_HINT[k]}" if LEVER_HINT.get(k) else ""))
@@ -267,7 +274,8 @@ inp("mietpl", "Mietsteigerung", "% p. a.", 0.015, PCT)
 inp("kostpl", "Kostensteigerung", "% p. a.", 0.02, PCT)
 inp("wertpl", "Wertsteigerung", "% p. a.", 0.01, PCT)
 inp("vk", "Verkaufskosten (Makler)", "%", 0.0357, PCT2)
-lever_show("halte", "Verkauf nach … Jahren", "Jahre", "0")
+lever_show("halte", "Betrachtung nach … Jahren", "Jahre", "0")
+lever_show("verkauf", "Am Ende verkaufen?", "Ja/Nein", None)
 
 esec("9  Kontakt für die Nachricht")
 inp("ansprech", "Ansprechpartner (für die Anrede)", "", "Frau Mustermann", None, "z. B. „Frau Idelmann“ oder „Herr Sakarya“")
@@ -365,7 +373,7 @@ out("netto", "Nettomietrendite", f"=({J1('D')}+{J1('G')}+{J1('H')})/{Z['ges']}",
 out("ekr", "Eigenkapitalrendite (Jahr 1)", f"=IFERROR(({J1('W')}+{J1('N')}+{J1('R')})/{Z['ek']},0)", PCT)
 out("zinsrisk", "Zins Darlehen I, bei dem Cashflow 0 wäre", f"=IFERROR({A['z1']}+{Z['cfn']}*12/({Z['d1']}*(1-{A['steuer']})),0)", PCT2)
 
-bsec("6  Verkauf nach der gewählten Haltedauer")
+bsec("6  Ergebnis nach der gewählten Haltedauer (Verkauf oder Bestand)")
 out("jahr", "Verkaufsjahr", f"={A['kaufjahr']}+{A['halte']}-1", "0")
 out("nkm_z", "Nettokaltmiete pro Monat", f"={IX('D')}/12", EUR2, "€")
 out("nkm_qm", "  pro m²", f"={Z['nkm_z']}/{A['wfl']}", EUR2, "€/m²")
@@ -374,7 +382,8 @@ out("cf_z", "Cashflow nach Steuern pro Monat", f"={IX('W')}/12", EUR2, "€")
 out("sumcf", "Summe aller Cashflows bis dahin", f"={IX('X')}", EUR, "€")
 out("rest", "Restschuld", f"={IX('Z')}", EUR, "€")
 out("stv", "Steuer auf den Verkaufsgewinn", f"={IX('AA')}", EUR, "€", "nur bei Verkauf innerhalb von 10 Jahren")
-out("geld", "Geld beim Verkauf", f"={Z['wertv']}*(1-{A['vk']})-{Z['rest']}-{Z['stv']}", EUR, "€", "nach Makler, Restschuld und Steuer")
+out("geld", "Geld beim Verkauf bzw. Eigenkapital in der Wohnung", f"={Z['wertv']}*(1-IF({VKJ},{A['vk']},0))-{Z['rest']}-{Z['stv']}", EUR, "€",
+    "Verkauf: nach Makler, Restschuld und Steuer · Bestand: Wert − Restschuld")
 out("verm", "GEWINN (Vermögenszuwachs)", f"={IX('AB')}", EUR, "€", "Geld beim Verkauf + alle Cashflows − Eigenkapital", True)
 out("irr", "RENDITE AUF DEIN EIGENKAPITAL P. A.", "", PCT, "", "interner Zinsfuß; −100 % = Verlust ohne Lösung", True)
 
@@ -411,15 +420,15 @@ X = lambda k: A[k]
 jt["A1"] = "Jahr für Jahr – 30 Jahre"; jt["A1"].font = TITEL
 jt["A2"] = ("Raten monatlich, Zinsen und Tilgung monatsgenau. Steuer: Nettokaltmiete − Mietausfall − (nicht umlagefähiges Hausgeld ohne WEG-Rücklage) "
             "− Zinsen − AfA − sofort absetzbare Investitionen. Die eigene Instandhaltungsrücklage ist Vorsorge, keine Werbungskosten. "
-            "Die markierte Zeile ist dein Verkaufsjahr. Darlehen II (Spalten O–R) über das „+“ oben einblenden.")
+            "Die markierte Zeile ist dein Betrachtungsjahr. Bei „Am Ende verkaufen? = Nein“ entfallen Makler und Verkaufssteuer. Darlehen II (Spalten O–R) über das „+“ oben einblenden.")
 jt["A2"].font = KLEIN_I
 SP = ["Jahr", "Kalenderjahr", "Zins Darl. I", "Nettokaltmiete", "Umlagefähig (Mieter)", "Warmmiete", "Mietausfall", "Hausgeld nicht uml.",
       "davon WEG-Rücklage", "Eigene Instandh.-Rückl.", "Schuld I Anfang", "Schuld I Ende", "Zinsen I", "Tilgung I", "Schuld II Anfang",
       "Schuld II Ende", "Zinsen II", "Tilgung II", "Cashflow vor Steuern", "AfA", "Zu versteuern", "Steuer (− = Erstattung)",
-      "Cashflow nach Steuern", "Summe Cashflow", "Wert", "Restschuld gesamt", "Steuer bei Verkauf", "Gewinn bei Verkauf",
+      "Cashflow nach Steuern", "Summe Cashflow", "Wert", "Restschuld gesamt", "Steuer bei Verkauf", "Vermögens-zuwachs",
       "Cashflow pro Monat"]
 GROUPS = [(1, 3, "Zeit", "44546A"), (4, 10, "Miete und Kosten (pro Jahr)", "2E75B6"), (11, 14, "Darlehen I", "1F3A5F"),
-          (15, 18, "Darlehen II", "1F3A5F"), (19, 24, "Cashflow und Steuer", "2E7D32"), (25, 29, "Verkauf in diesem Jahr", "B7791F")]
+          (15, 18, "Darlehen II", "1F3A5F"), (19, 24, "Cashflow und Steuer", "2E7D32"), (25, 29, "Ergebnis in diesem Jahr (Verkauf oder Bestand)", "B7791F")]
 for c1, c2, t, col in GROUPS:
     jt.merge_cells(start_row=3, start_column=c1, end_row=3, end_column=c2)
     z = jt.cell(row=3, column=c1, value=t); z.font = WHITE_B; z.alignment = CEN
@@ -461,8 +470,8 @@ for j in range(1, 31):
         24: f"=W{rr}" if j == 1 else f"=X{rr-1}+W{rr}",
         25: f"={Z['wert0']}*(1+{X('wertpl')})^A{rr}",
         26: f"=L{rr}+P{rr}",
-        27: (f"=IF(A{rr}>10,0,MAX(0,Y{rr}*(1-{X('vk')})-({X('kp')}+{Z['nk']}+{Z['inv_akt']}-SUM($T${H+1}:T{rr})))*{X('steuer')})"),
-        28: f"=Y{rr}*(1-{X('vk')})-Z{rr}-AA{rr}+X{rr}-{Z['ek']}",
+        27: (f"=IF(OR(NOT({VKJ}),A{rr}>10),0,MAX(0,Y{rr}*(1-{X('vk')})-({X('kp')}+{Z['nk']}+{Z['inv_akt']}-SUM($T${H+1}:T{rr})))*{X('steuer')})"),
+        28: f"=Y{rr}*(1-IF({VKJ},{X('vk')},0))-Z{rr}-AA{rr}+X{rr}-{Z['ek']}",
         29: f"=W{rr}/12",
     }
     for c, v in FX.items():
@@ -502,7 +511,7 @@ def chart_bar(title, col, w=16, h=7.5):
 
 jt.add_chart(chart_line("Wert und Restschuld", [25, 26]), "A37")
 jt.add_chart(chart_line("Cashflow nach Steuern pro Monat", [29], w=14), "J37")
-jt.add_chart(chart_bar("Gewinn bei Verkauf im Jahr …", 28, w=14), "S37")
+jt.add_chart(chart_bar("Vermögenszuwachs nach … Jahren", 28, w=14), "S37")
 
 # ================================================================ EINSTELLUNGEN
 es["B1"] = "Einstellungen – Grenzen für die Ampelfarben"; es["B1"].font = TITEL
@@ -546,7 +555,7 @@ for r in (5, 6):
     ub.row_dimensions[r].height = 22
 ub.merge_cells("B7:M7")
 IRRT = f"IF({Z['irr']}<=-0.99,\"negativ\",FIXED({Z['irr']}*100,1)&\" %\")"
-ub["B7"] = (f"=\"Rendite auf dein Eigenkapital \"&{IRRT}&\" pro Jahr bei Verkauf nach \"&{A['halte']}&\" Jahren  ·  "
+ub["B7"] = (f"=\"Rendite auf dein Eigenkapital \"&{IRRT}&IF({VKJ},\" pro Jahr bei Verkauf nach \",\" pro Jahr im Bestand über \")&{A['halte']}&IF({VKJ},\" Jahren\",\" Jahre\")&\"  ·  "
             f"Cashflow im 1. Jahr \"&FIXED({Z['cfn']},0)&\" € pro Monat  ·  Kaufpreisfaktor \"&FIXED({Z['faktor']},1)")
 ub["B7"].font = Font(italic=True, size=10, color="374151"); ub["B7"].alignment = CEN
 
@@ -576,7 +585,8 @@ G, Y, R_ = "2E7D32", "B7791F", "C62828"
 tile(9, 2, "CASHFLOW NACH STEUERN", f"={Z['cfn']}", EUR, "pro Monat im 1. Jahr",
      [(f"{Z['cfn']}>=Einstellungen!$C$8", G), (f"AND({Z['cfn']}<Einstellungen!$C$8,{Z['cfn']}>=Einstellungen!$D$8)", Y),
       (f"{Z['cfn']}<Einstellungen!$D$8", R_)])
-tile(9, 5, f"=\"GEWINN NACH \"&{A['halte']}&\" JAHREN\"", f"={Z['verm']}", EUR, "Verkauf + Cashflows − Eigenkapital",
+tile(9, 5, f"=\"GEWINN NACH \"&{A['halte']}&\" JAHREN\"&IF({VKJ},\"\",\" (BESTAND)\")", f"={Z['verm']}", EUR,
+     f"=IF({VKJ},\"Verkauf + Cashflows − Eigenkapital\",\"Wert − Restschuld + Cashflows − Eigenkapital\")",
      [(f"{Z['verm']}>=0", G), (f"{Z['verm']}<0", R_)])
 tile(9, 8, "RENDITE AUF DEIN EIGENKAPITAL", f"=IF({Z['irr']}<=-0.99,\"negativ\",{Z['irr']})", PCT, "pro Jahr über die Haltedauer",
      [(f"{Z['irr']}>=Einstellungen!$C$9", G), (f"AND({Z['irr']}<Einstellungen!$C$9,{Z['irr']}>=Einstellungen!$D$9)", Y),
@@ -617,7 +627,7 @@ sec(ub, TOPR, "Das Wichtigste aus der Analyse", 2, 13, "Details im Reiter „Ana
 sec(ub, 35, "Verlauf über 30 Jahre", 2, 13)
 c1 = chart_line("Cashflow nach Steuern pro Monat", [29], w=12.6, h=7); c1.legend = None
 ub.add_chart(c1, "B36")
-ub.add_chart(chart_bar("Gewinn bei Verkauf im Jahr …", 28, w=12.6, h=7), "H36")
+ub.add_chart(chart_bar("Vermögenszuwachs nach … Jahren", 28, w=12.6, h=7), "H36")
 setup_print(ub, area="A1:N52")
 
 # ================================================================ ANALYSE
@@ -651,9 +661,10 @@ CHECKS = [
      f"=IF({irr}>={T('Rendite auf dein Eigenkapital p. a.','C')},0,IF({irr}>={T('Rendite auf dein Eigenkapital p. a.','D')},1,2))",
      f"=IF({irr}>={T('Rendite auf dein Eigenkapital p. a.','C')},\"Dein Geld arbeitet gut: \"&FIXED({irr}*100,1)&\" % pro Jahr.\","
      f"IF({irr}<=-0.99,\"Du verlierst Geld über die gesamte Haltedauer.\",\"Nur \"&FIXED({irr}*100,1)&\" % pro Jahr – Tagesgeld oder ein ETF bringen ähnlich viel bei weniger Arbeit und Risiko.\"))"),
-    ("Gewinn bei Verkauf", f"={verm}", EUR,
+    ("Gewinn nach der Haltedauer", f"={verm}", EUR,
      f"=IF({verm}>=0,0,2)",
-     f"=IF({verm}>=0,\"Nach \"&{A['halte']}&\" Jahren bleiben \"&FIXED({verm},0)&\" € Gewinn – alle Zuzahlungen sind schon abgezogen.\","
+     f"=IF({verm}>=0,IF({VKJ},\"Nach \"&{A['halte']}&\" Jahren bleiben \"&FIXED({verm},0)&\" € Gewinn – alle Zuzahlungen sind schon abgezogen.\","
+     f"\"Nach \"&{A['halte']}&\" Jahren im Bestand bist du um \"&FIXED({verm},0)&\" € reicher. Das Geld steckt als Eigenkapital in der Wohnung (Wert minus Restschuld), alle Zuzahlungen sind schon abgezogen.\"),"
      f"\"Nach \"&{A['halte']}&\" Jahren hast du \"&FIXED(-{verm},0)&\" € verloren. Prüfe eine längere Haltedauer oder einen niedrigeren Preis.\")"),
     ("Kaufpreis je m² im Vergleich", f"={Z['kpqm']}", EUR,
      f"=IF({A['vergl_kp']}<=0,3,IF({Z['kpqm']}<={A['vergl_kp']},0,IF({Z['kpqm']}<={A['vergl_kp']}*1.15,1,2)))",
@@ -701,9 +712,9 @@ CHECKS = [
      f"=IF({Z['beleih']}<=1,0,IF({Z['beleih']}<=1.1,1,2))",
      f"=IF({Z['beleih']}<=1,\"Dein Eigenkapital deckt mindestens die Nebenkosten – gute Ausgangslage bei der Bank.\","
      f"\"Die Bank müsste \"&FIXED({Z['beleih']}*100,0)&\" % des Kaufpreises finanzieren. Das geht nur mit guter Bonität und meist mit Zinsaufschlag.\")"),
-    ("Steuer beim Verkauf", f"={A['halte']}", '0 "Jahre"',
-     f"=IF({A['halte']}<=10,1,0)",
-     f"=IF({A['halte']}<=10,\"Verkauf innerhalb von 10 Jahren: Der Gewinn ist steuerpflichtig (Spekulationsfrist).\",\"Verkauf nach mehr als 10 Jahren – der Gewinn ist steuerfrei.\")"),
+    ("Verkauf oder Bestand", f"=IF({VKJ},\"Verkauf\",\"Bestand\")", None,
+     f"=IF(AND({VKJ},{A['halte']}<=10),1,0)",
+     f"=IF(NOT({VKJ}),\"Du behältst die Wohnung: kein Makler, keine Verkaufssteuer. Der Wert ist eine Schätzung (\"&FIXED({A['wertpl']}*100,1)&\" % Wertsteigerung pro Jahr) – Geld fließt erst bei einem Verkauf oder über eine neue Beleihung.\",IF({A['halte']}<=10,\"Verkauf innerhalb von 10 Jahren: Der Gewinn ist steuerpflichtig (Spekulationsfrist).\",\"Verkauf nach mehr als 10 Jahren – der Gewinn ist steuerfrei.\"))"),
     ("Vermietungsstand", f"={A['vermietet']}", None,
      f"=IF({A['vermietet']}=\"Ja\",0,1)",
      f"=IF({A['vermietet']}=\"Ja\",\"Vermietet: Mietvertrag, Kaution und Zahlungseingänge prüfen. Du übernimmst den Mieter mit allen Rechten.\","
@@ -958,15 +969,17 @@ setup_print(cl, landscape=True)
 # ================================================================ VERKAUF
 for c, w in zip("ABCDEFGH", [2.5, 46, 15, 15, 15, 16, 16, 16]):
     vs.column_dimensions[c].width = w
-vs["B1"] = f'="Was passiert, wenn du nach "&{A["halte"]}&" Jahren verkaufst"'; vs["B1"].font = TITEL
+vs["B1"] = f'=IF({VKJ},"Was passiert, wenn du nach "&{A["halte"]}&" Jahren verkaufst","Was du nach "&{A["halte"]}&" Jahren im Bestand hast")'; vs["B1"].font = TITEL
 vs["B2"] = "Haltedauer auf der „Übersicht“ ändern – alles hier passt sich an."; vs["B2"].font = KLEIN_I
-VK = [("h", "1  Was du beim Verkauf bekommst"),
-      ("Kaufpreis heute (zum Vergleich)", f"={A['kp']}"), ("Wert beim Verkauf", f"={Z['wertv']}"),
-      ("− Makler beim Verkauf", f"=-{Z['wertv']}*{A['vk']}"), ("− Restschuld an die Bank", f"=-{Z['rest']}"),
-      ("− Steuer auf den Verkaufsgewinn", f"=-{Z['stv']}"),
-      ("t", "→ Geld, das auf deinem Konto landet", "=SUM(C6:C9)"),
+IFV = lambda a, b: f'=IF({VKJ},"{a}","{b}")'
+VK = [("h", IFV("1  Was du beim Verkauf bekommst", "1  Was dir die Wohnung im Bestand wert ist")),
+      ("Kaufpreis heute (zum Vergleich)", f"={A['kp']}"), (IFV("Wert beim Verkauf", "Geschätzter Wert der Wohnung"), f"={Z['wertv']}"),
+      (IFV("− Makler beim Verkauf", "− Makler (entfällt, du behältst die Wohnung)"), f"=-{Z['wertv']}*IF({VKJ},{A['vk']},0)"),
+      (IFV("− Restschuld an die Bank", "− Restschuld (noch offen)"), f"=-{Z['rest']}"),
+      (IFV("− Steuer auf den Verkaufsgewinn", "− Steuer (entfällt ohne Verkauf)"), f"=-{Z['stv']}"),
+      ("t", IFV("→ Geld, das auf deinem Konto landet", "→ Dein Eigenkapital in der Wohnung"), "=SUM(C6:C9)"),
       ("h", "2  Dein Gewinn über die ganze Zeit"),
-      ("Geld beim Verkauf", "=C10"), ("+ Summe aller Cashflows nach Steuern", f"={Z['sumcf']}"), ("− dein Eigenkapital", f"=-{Z['ek']}"),
+      (IFV("Geld beim Verkauf", "Eigenkapital in der Wohnung"), "=C10"), ("+ Summe aller Cashflows nach Steuern", f"={Z['sumcf']}"), ("− dein Eigenkapital", f"=-{Z['ek']}"),
       ("t", "→ DEIN GEWINN", "=SUM(C13:C15)"),
       ("Gewinn pro Jahr", f"=C16/{A['halte']}"), ("Rendite auf dein Eigenkapital p. a.", f"=IF({Z['irr']}<=-0.99,\"negativ\",{Z['irr']})")]
 rr = 4
@@ -984,8 +997,8 @@ for it in VK:
     rr += 1
 assert vs["C6"].value == f"={Z['wertv']}" and vs["C13"].value == "=C10" and vs["C16"].value == "=SUM(C13:C15)"
 VR = 21
-sec(vs, VR, "3  Vergleich: Verkauf nach … Jahren", 2, 8)
-for c, t in enumerate(["Verkauf nach", "Wert", "Restschuld", "Steuer", "Summe Cashflow", "GEWINN", "Gewinn pro Jahr"], 2):
+sec(vs, VR, IFV("3  Vergleich: Verkauf nach … Jahren", "3  Vergleich: Bestand nach … Jahren"), 2, 8)
+for c, t in enumerate(["nach", "Wert", "Restschuld", "Steuer", "Summe Cashflow", "GEWINN", "Gewinn pro Jahr"], 2):
     z = vs.cell(row=VR + 1, column=c, value=t); z.font, z.fill, z.border = B, BAND, RA
 for i, n in enumerate([5, 10, 11, 15, 20, 25, 30]):
     r = VR + 2 + i; jr = H + n
@@ -994,7 +1007,7 @@ for i, n in enumerate([5, 10, 11, 15, 20, 25, 30]):
         z = vs.cell(row=r, column=c, value=v); z.border = RA
         z.number_format = '0 "Jahre"' if c == 2 else EUR
 vs.conditional_formatting.add(f"B{VR+2}:H{VR+8}", FormulaRule(formula=[f"$B{VR+2}={A['halte']}"], fill=SUMF, font=Font(bold=True)))
-vs.cell(row=VR + 9, column=2, value="Nach 10 Jahren ist der Verkauf steuerfrei – deshalb der Sprung von 10 auf 11 Jahre.").font = KLEIN_I
+vs.cell(row=VR + 9, column=2, value=IFV("Nach 10 Jahren ist der Verkauf steuerfrei – deshalb der Sprung von 10 auf 11 Jahre.", "Im Bestand fallen weder Makler noch Verkaufssteuer an; der Wert ist eine Schätzung.")).font = KLEIN_I
 bc = BarChart(); bc.title = "Dein Gewinn je nach Haltedauer"; bc.height, bc.width = 7.5, 15; bc.legend = None
 bc.add_data(Reference(vs, min_col=7, min_row=VR + 1, max_row=VR + 8), titles_from_data=True)
 bc.set_categories(Reference(vs, min_col=2, min_row=VR + 2, max_row=VR + 8))
