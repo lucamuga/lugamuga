@@ -390,7 +390,7 @@ for c in range(31):
     v = (f"=-{Z['ek']}" if c == 0 else
          f"=IF({c}<{A['halte']},'Jahr für Jahr'!W{H+c},IF({c}={A['halte']},'Jahr für Jahr'!W{H+c}+{Z['geld']},0))")
     z = ck.cell(row=zr + 1, column=col, value=v); z.number_format = EUR; z.font = KLEIN
-ck[Z["irr"].replace("$", "")] = f"=IRR(B{zr+1}:AF{zr+1})"
+ck[Z["irr"].replace("$", "")] = f'=IFERROR(IRR(B{zr+1}:AF{zr+1},0.05),IFERROR(IRR(B{zr+1}:AF{zr+1},-0.2),"negativ"))'
 ck.freeze_panes = "A5"
 
 # ---------------------------------------------------------------- Verkauf (anschaulich)

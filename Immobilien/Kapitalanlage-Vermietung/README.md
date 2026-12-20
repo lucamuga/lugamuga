@@ -15,6 +15,10 @@ Häuser und Wohnungen kaufen, vermieten und langfristig halten (Buy & Hold).
 | `Damme_Doppelhaushaelfte-Neubau_2026-11-21` | −1.465 € / −94 € | Neubau-Ausbauhaus; Gesamtkosten weit über Anzeigepreis |
 | `Bohmte_Eigentumswohnung_2026-11-25` | −120 € / +89 € | günstige ETW, Faktor 13–16; Miete und Hausgeld erfragen |
 | `Diepholz_Eigentumswohnung_2026-12-20` | −164 € (Jahr 1) | 83.000 €, Miete 374 € sehr niedrig, Hausgeld 370 € – lohnt nur mit Mieterhöhung |
+| `Diepholz_Erdgeschosswohnung_2026-12-20` | −90 € (Jahr 1) | **beste der Favoriten**: 95.000 €, Faktor 15,2, Hausgeld 166 €, +25.200 € nach 15 J. – aber RESERVIERT |
+| `Osnabrueck_Eigentumswohnung_2026-12-20` | −297 € (Jahr 1) | Sonderumlage 37.400 € → Verlust; nur wenn Verkäufer sie trägt (dann −157 €, +28.800 € nach 15 J.) |
+| `Bad-Essen_Eigentumswohnung_2026-12-20` | −192 € (dauerhaft) | Ferien-/Kuranlage, Hausgeld 410 € zu hoch; Dauerwohnen erlaubt? |
+| `Vechta_Eigentumswohnung_2026-12-20` | −305 € (Jahr 1) | Faktor 25,7 – zu teuer für 422 € Miete |
 
 ## Regel: Nur einrechnen, was nötig ist
 Sanierung und Umbau kommen nur in den Rechner, wenn sie **Pflicht** sind (Gesetz, Sicherheit) oder du **ohne sie nicht vermieten kannst**. Beispiele:
