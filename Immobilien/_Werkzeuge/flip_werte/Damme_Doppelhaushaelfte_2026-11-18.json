@@ -1,0 +1,102 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  55000,
+  "dein verfügbares Eigenkapital"
+ ],
+ "lfd": [
+  250,
+  "Grundsteuer ~40, Versicherung ~60, Strom/Heizung/Wasser ~150 (Leerstand)"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Doppelhaushälfte"
+ ],
+ "adresse": [
+  "Damme-Glückauf, 49401 Damme"
+ ],
+ "ort": [
+  "Damme"
+ ],
+ "kuerzel": [
+  "DA-DHH"
+ ],
+ "quelle": [
+  "Immobilien Völker, ImmoNr 261698"
+ ],
+ "wfl": [
+  113
+ ],
+ "grund": [
+  581
+ ],
+ "baujahr": [
+  1984
+ ],
+ "kp": [
+  235000,
+  "Angebotspreis"
+ ],
+ "vkqm": [
+  2600,
+  "sanierte DHH in Damme"
+ ],
+ "monate": [
+  6
+ ],
+ "_reno": [
+  [
+   "Mittlere Sanierung: Bad, Böden, Maler, Türen (450 €/m² × 113 m²)",
+   50850,
+   "Pauschale aus der Erstkalkulation – durch Handwerkerangebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  "Immobilien Völker"
+ ],
+ "pb_miete": [
+  8.5,
+  "Damme, saniertes Haus"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Als reiner Flip zu teuer: ca. 47.000 € Verlust. Höchstgebot ca. 151.000 € (−36 %). Besser als Live-in rechnen (eigene Datei).",
+ "_chancen": [
+  "Baujahr 1984 – weniger Überraschungen als bei Altbauten."
+ ],
+ "_probleme": [
+  "Der Verkaufspreis reicht nicht für Kauf + Sanierung + Kosten."
+ ]
+}

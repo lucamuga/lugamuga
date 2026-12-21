@@ -1,0 +1,105 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  55000,
+  "dein verfügbares Eigenkapital"
+ ],
+ "lfd": [
+  200,
+  "deine Vorlage"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Doppelhaushälfte"
+ ],
+ "adresse": [
+  "Lohne (Oldenburg)"
+ ],
+ "ort": [
+  "Lohne"
+ ],
+ "kuerzel": [
+  "LO-DHH"
+ ],
+ "quelle": [
+  "ImmoScout 172517721"
+ ],
+ "wfl": [
+  148
+ ],
+ "baujahr": [
+  1932
+ ],
+ "kp": [
+  169000,
+  "Angebotspreis"
+ ],
+ "vkqm": [
+  2500.0,
+  "Mitte deiner Vorlage (2.300–2.700 €/m²)"
+ ],
+ "monate": [
+  10,
+  "deine Vorlage"
+ ],
+ "_reno": [
+  [
+   "Entrümpelung",
+   5000,
+   "deine Vorlage"
+  ],
+  [
+   "Renovierung laut deiner Vorlage",
+   125800,
+   "deine Vorlage – durch Angebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  ""
+ ],
+ "pb_miete": [
+  9.5,
+  "deine Vorlage"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Zum Angebotspreis etwa Null (ca. +900 €). Höchstgebot ca. 117.000 € (−31 %).",
+ "_chancen": [
+  "Lohne: hohe Verkaufspreise."
+ ],
+ "_probleme": [
+  "Bj. 1932, sehr hohe Sanierung (ca. 150.000 €)."
+ ]
+}

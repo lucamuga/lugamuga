@@ -1,27 +1,31 @@
-# Doppelhaushälfte Damme-Glückauf
+# Doppelhaushälfte Damme
 
-**Status:** Verlust zu diesem Preis · Stand Inserat: November 2026 (kann inzwischen verkauft oder geändert sein)
+**Ampel:** ✘ kein Deal · Stand Kalkulation 21.12.2026 (Inserat kann inzwischen verkauft oder geändert sein)
 
 ## Objekt
 - Damme-Glückauf, 581 m² Grundstück, Baujahr 1984, ca. 113 m², 5 Zimmer, renovierungsbedürftig
 - Quelle: Immobilien Völker, ImmoNr 261698 – https://www.immobilienvoelker.de/immobilien/ (Käuferprovision 3,57 %)
 
-## Zahlen aus dem Flip-Rechner
-Annahmen: Mittlere Sanierung 450 €/m² + 15 % Puffer, Verkaufspreis 2.600 €/m², 6 Monate Haltedauer, 70 % Bankfinanzierung zu 4,5 %, Verkauf über Makler (3,57 %).
+## Zahlen aus dem Fix-&-Flip-Cockpit
+Datei: `Damme_Doppelhaushaelfte_2026-11-18_Cockpit.xlsx` (in diesem Ordner). Annahmen: Renovierung Mittlere Sanierung: Bad, Böden, Maler, Türen (450 €/m² × 113 m²) 50.850 €, Puffer 15 %, Verkaufspreis 2.600 €/m², 6 Monate, Eigenkapital 55.000 €, Zins 5 %, Verkauf mit Makler 3,57 %, Steuer 35 %.
 
 | Position | Wert |
 |---|---|
-| Angebotspreis | 235.000 € |
+| Kaufpreis | 235.000 € |
+| Renovierung inkl. Puffer | 58.478 € |
 | Verkaufspreis nach Sanierung | 293.800 € |
-| Kaufnebenkosten | 24.840 € |
-| Sanierung inkl. Puffer | 58.478 € |
-| Gesamtkosten | 337.119 € |
-| **Gewinn vor Steuern** | **−43.319 €** (−14,7 %) |
-| Eigenkapitalbedarf | 102.309 € |
-| **Max. Kaufpreis für 15 % Marge** | **157.190 €** (Abschlag 33,1 %) |
+| Gesamtkosten | 341.022 € |
+| Gewinn vor Steuern | −47.222 € |
+| **Gewinn nach Steuern** | **−47.222 €** |
+| Marge auf die Gesamtkosten | −13,8 % |
+| **Höchstgebot für 20 % Marge** | **150.949 €** (36 % unter dem Angebot) |
+
+### Live-in-Variante
+Datei: `Damme_Doppelhaushaelfte_2026-11-18_Cockpit-Live-in.xlsx`. Kauf 215.000 €, Renovierung 45.482 € mit viel Eigenleistung, 24 Monate selbst wohnen, Zins 3,6 %, Privatverkauf, gesparte Miete 850 €/Monat, steuerfrei.
+Ergebnis: **4.785 €** Gewinn (1,5 % Marge), Höchstgebot für 20 % Marge 175.228 €.
 
 ## Einschätzung
-Als reiner Flip zu teuer. Als Live-in-Flip (selbst einziehen, viel Eigenleistung, nach 2 Jahren steuerfrei verkaufen) das passendste erste Projekt.
+Als reiner Flip zu teuer: ca. 47.000 € Verlust. Höchstgebot ca. 151.000 € (−36 %). Besser als Live-in rechnen (eigene Datei).
 
 ## Nächste Schritte
 - [ ] Preisgespräch mit dem Makler
@@ -30,4 +34,4 @@ Als reiner Flip zu teuer. Als Live-in-Flip (selbst einziehen, viel Eigenleistung
 
 ## Ablage
 Hier sammeln: Exposé, Fotos, Gutachten, Handwerkerangebote, Notizen von der Besichtigung, Schriftverkehr.
-Die Kalkulation liegt in `../../02_Rechner/Fix_Flip_Rechner_Damme.xlsx`.
+Die Nachricht an den Verkäufer steht fertig im Cockpit (Reiter „Nachricht“) – nur als Entwurf, du schickst sie selbst.

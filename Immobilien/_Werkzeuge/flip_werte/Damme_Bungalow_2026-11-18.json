@@ -1,0 +1,105 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  55000,
+  "dein verfügbares Eigenkapital"
+ ],
+ "lfd": [
+  250,
+  "Grundsteuer ~40, Versicherung ~60, Strom/Heizung/Wasser ~150 (Leerstand)"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Bungalow"
+ ],
+ "adresse": [
+  "Damme-West, 49401 Damme"
+ ],
+ "ort": [
+  "Damme"
+ ],
+ "kuerzel": [
+  "DA-Bung"
+ ],
+ "quelle": [
+  "immowelt ad08de2073"
+ ],
+ "wfl": [
+  139.5
+ ],
+ "grund": [
+  748
+ ],
+ "baujahr": [
+  1968,
+  "Inserat widersprüchlich: 1968 bzw. 1979"
+ ],
+ "kp": [
+  250000,
+  "Angebotspreis"
+ ],
+ "vkqm": [
+  2700,
+  "sanierte Häuser in Damme ca. 2.500–2.900 €/m²"
+ ],
+ "monate": [
+  8
+ ],
+ "_reno": [
+  [
+   "Mittlere Sanierung: Bad, Böden, Maler, Elektrik teilweise, Türen (600 €/m² × 139,5 m²)",
+   83700,
+   "Pauschale aus der Erstkalkulation – durch Handwerkerangebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  "immowelt"
+ ],
+ "pb_miete": [
+  8.5,
+  "Damme, saniertes Haus"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Zum Angebotspreis ca. 26.700 € Verlust. Für 20 % Marge höchstens ca. 172.000 € (−31 %).",
+ "_chancen": [
+  "Bungalows sind in Damme gefragt – bei Familien und älteren Käufern.",
+  "748 m² Grundstück."
+ ],
+ "_probleme": [
+  "Baujahr widersprüchlich (1968/1979).",
+  "Sanierung nur pauschal geschätzt – Angebote fehlen."
+ ]
+}

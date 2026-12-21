@@ -1,0 +1,103 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  55000,
+  "dein verfügbares Eigenkapital"
+ ],
+ "lfd": [
+  250,
+  "Grundsteuer ~40, Versicherung ~60, Strom/Heizung/Wasser ~150 (Leerstand)"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.2,
+  "Wasserschaden und Schimmel laut Inserat – 20 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Einfamilienhaus"
+ ],
+ "adresse": [
+  "Bahnhofstraße 76, 49448 Lemförde"
+ ],
+ "ort": [
+  "Lemförde"
+ ],
+ "kuerzel": [
+  "LE-Bhf76"
+ ],
+ "quelle": [
+  "immowelt ad08de1330"
+ ],
+ "wfl": [
+  149
+ ],
+ "grund": [
+  3136
+ ],
+ "baujahr": [
+  0
+ ],
+ "kp": [
+  236000,
+  "Angebotspreis"
+ ],
+ "vkqm": [
+  2300,
+  "sanierte Häuser Lemförde / Stemshorn"
+ ],
+ "monate": [
+  12
+ ],
+ "_reno": [
+  [
+   "Kernsanierung inkl. Schimmel- und Wasserschadensanierung (900 €/m² × 149 m²)",
+   134100,
+   "Pauschale aus der Erstkalkulation – durch Handwerkerangebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  "immowelt"
+ ],
+ "pb_miete": [
+  7.5,
+  "Lemförde"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Als Haus-Flip ein klares Verlustgeschäft (ca. −118.000 €). Höchstgebot ca. 87.000 €. Nur interessant, wenn sich ein Bauplatz abtrennen lässt.",
+ "_chancen": [
+  "3.136 m² Grundstück – vielleicht teilbar."
+ ],
+ "_probleme": [
+  "Wasserschaden und Schimmel laut Inserat.",
+  "Kernsanierung nötig."
+ ]
+}

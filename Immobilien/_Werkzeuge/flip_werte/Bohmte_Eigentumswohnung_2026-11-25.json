@@ -1,0 +1,135 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  25000,
+  "deine Eingabe"
+ ],
+ "lfd": [
+  340,
+  "Hausgeld 280 + Strom/Heizung 60 (deine Vorlage)"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "vermietet",
+  "laut Exposé vermietet – der Renovierungsplan geht von leerer Übergabe aus. Klären!"
+ ],
+ "weg": [
+  "Ja"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Eigentumswohnung"
+ ],
+ "adresse": [
+  "Beethovenstr. 6, 49163 Bohmte"
+ ],
+ "ort": [
+  "Bohmte"
+ ],
+ "kuerzel": [
+  "BO-Bee6"
+ ],
+ "quelle": [
+  "OLB 500/3436 (Kleinanzeigen 3563162731)"
+ ],
+ "wfl": [
+  80
+ ],
+ "grund": [
+  0
+ ],
+ "baujahr": [
+  1964
+ ],
+ "energie": [
+  "E",
+  "Energieausweis laut Exposé"
+ ],
+ "kp": [
+  102000,
+  "Exposé"
+ ],
+ "vkqm": [
+  1950,
+  "Mitte deiner Vorlage (1.800–2.100 €/m²)"
+ ],
+ "monate": [
+  5,
+  "aus dem Renovierungsplan (Gantt)"
+ ],
+ "_reno": [
+  [
+   "Entrümpelung inkl. Container",
+   1419,
+   "Renovierungsplan Schritt 2"
+  ],
+  [
+   "Material inkl. Kleinmaterial",
+   8563,
+   "Renovierungsplan Blatt 4"
+  ],
+  [
+   "Fremdfirmen (Sanitär, Heizung)",
+   9500,
+   "Renovierungsplan"
+  ],
+  [
+   "Lohn Helfer",
+   7520,
+   "Renovierungsplan, 20 €/h"
+  ],
+  [
+   "Fahrten und Fahrtzeit",
+   1465,
+   "25 km einfach"
+  ]
+ ],
+ "ansprech": [
+  "Frau Lampert"
+ ],
+ "firma": [
+  "OLB Immobilien"
+ ],
+ "pb_miete": [
+  7.3,
+  "Bohmte Median 7,33 €/m², saniert eher 8 €"
+ ],
+ "pb_sonst": [
+  110,
+  "Verwaltung + Rücklage (nicht umlagefähiges Hausgeld)"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Zum Angebotspreis von 102.000 € ein knapper Verlust (ca. −2.000 €). Für 20 % Marge darfst du höchstens ca. 77.400 € zahlen (−24 %). Wichtiger als der Preis: Laut Exposé ist die Wohnung vermietet – ohne leere Übergabe kein Flip.",
+ "_chancen": [
+  "Detaillierter Renovierungsplan mit Zeitplan liegt schon vor (5 Monate, ca. 32.700 €).",
+  "Kleiner Kapitalbedarf, kurze Projektdauer."
+ ],
+ "_probleme": [
+  "Vermietet – Mieter müsste ausziehen.",
+  "Kleine Wohnung in kleinem Ort: absoluter Gewinn bleibt auch bei gutem Preis unter 20.000 €.",
+  "WEG: Leitungen und Fenster brauchen evtl. einen Beschluss."
+ ]
+}

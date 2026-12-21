@@ -4,7 +4,10 @@ Budget-Variante (Webseite): `bohmte_budget.html` – online: https://claude.ai/a
 
 Webseite (interaktiv): `bohmte_projekt.html` – online: https://claude.ai/artifact/SpzPYbxpGB5D7sCZii38Wp
 
-Datei: `Bohmte_Eigentumswohnung_2026-11-25_FixFlip-Renovierung.xlsx` (erzeugt mit `_Werkzeuge/bohmte_reno_rechner.py`)
+**Fix-&-Flip-Cockpit:** `Bohmte_Eigentumswohnung_2026-11-25_Cockpit.xlsx` – übernimmt die Kosten aus dem Renovierungsplan (5 Positionen, 15 % Puffer, 5 Monate), Verkaufspreis 1.950 €/m², 25.000 € Eigenkapital, Zins 5 %.
+Ergebnis: **−2.000 €** nach Steuern (−1,3 % Marge), **Höchstgebot für 20 % Marge ca. 77.400 €** (−24 %). Wichtig: Laut Exposé ist die Wohnung **vermietet** – der Plan setzt eine leere Übergabe voraus.
+
+Renovierungsplan: `Bohmte_Eigentumswohnung_2026-11-25_FixFlip-Renovierung.xlsx` (erzeugt mit `_Werkzeuge/bohmte_reno_rechner.py`)
 
 | Blatt | Inhalt |
 |---|---|

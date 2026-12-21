@@ -1,0 +1,108 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  55000,
+  "dein verfügbares Eigenkapital"
+ ],
+ "lfd": [
+  250,
+  "Grundsteuer ~40, Versicherung ~60, Strom/Heizung/Wasser ~150 (Leerstand)"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Einfamilienhaus"
+ ],
+ "adresse": [
+  "Lohne (Oldenburg)"
+ ],
+ "ort": [
+  "Lohne"
+ ],
+ "kuerzel": [
+  "LO-EFH"
+ ],
+ "quelle": [
+  "Haskamp Immobilien r2880"
+ ],
+ "wfl": [
+  224
+ ],
+ "grund": [
+  524
+ ],
+ "baujahr": [
+  1946
+ ],
+ "energie": [
+  "H",
+  "Exposé; Gasheizung von 2024"
+ ],
+ "kp": [
+  195000,
+  "Angebotspreis"
+ ],
+ "vkqm": [
+  2200,
+  "große Häuser in Lohne – Fläche drückt den m²-Preis"
+ ],
+ "monate": [
+  10
+ ],
+ "_reno": [
+  [
+   "Umfassende Sanierung: Bad, Elektrik, Fenster, Böden, Maler, Dämmung oberste Decke (750 €/m² × 224 m²)",
+   168000,
+   "Pauschale aus der Erstkalkulation – durch Handwerkerangebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "Herr Haskamp"
+ ],
+ "firma": [
+  "Haskamp Immobilien"
+ ],
+ "pb_miete": [
+  8.0,
+  "Lohne, großes Haus – evtl. 2 Wohnungen"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Bester der alten Kandidaten: ca. 28.700 € Gewinn nach Steuern, aber nur 9,8 % Marge. Für 20 % höchstens ca. 162.000 € (−17 %). Großer Hebel: Aufteilung in zwei Wohnungen.",
+ "_chancen": [
+  "Sehr niedriger m²-Preis (ca. 870 €/m²).",
+  "Gasheizung von 2024."
+ ],
+ "_probleme": [
+  "Riesige Baustelle (ca. 193.000 € Sanierung).",
+  "Energieklasse H."
+ ]
+}

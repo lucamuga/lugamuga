@@ -1,27 +1,27 @@
-# Haus Lemförde, Bahnhofstraße 76
+# Einfamilienhaus Lemförde
 
-**Status:** Verlust zu diesem Preis · Stand Inserat: November 2026 (kann inzwischen verkauft oder geändert sein)
+**Ampel:** ✘ kein Deal · Stand Kalkulation 21.12.2026 (Inserat kann inzwischen verkauft oder geändert sein)
 
 ## Objekt
 - Lemförde (Landkreis Diepholz), 3.136 m² Grundstück, 149 m², 4 Zimmer, laut Inserat Wasserschaden und Schimmel
 - Quelle: immowelt – https://www.immowelt.de/suche/kaufen/haus/mit-garten/niedersachsen/lemforde-49448/ad08de1330
 
-## Zahlen aus dem Flip-Rechner
-Annahmen: Kernsanierung 900 €/m² + 20 % Puffer, Verkaufspreis 2.300 €/m², 12 Monate Haltedauer, 70 % Bankfinanzierung zu 4,5 %, Verkauf über Makler (3,57 %).
+## Zahlen aus dem Fix-&-Flip-Cockpit
+Datei: `Lemfoerde_Einfamilienhaus_2026-11-18_Cockpit.xlsx` (in diesem Ordner). Annahmen: Renovierung Kernsanierung inkl. Schimmel- und Wasserschadensanierung (900 €/m² × 149 m²) 134.100 €, Puffer 20 %, Verkaufspreis 2.300 €/m², 12 Monate, Eigenkapital 55.000 €, Zins 5 %, Verkauf mit Makler 3,57 %, Steuer 35 %.
 
 | Position | Wert |
 |---|---|
-| Angebotspreis | 236.000 € |
+| Kaufpreis | 236.000 € |
+| Renovierung inkl. Puffer | 160.920 € |
 | Verkaufspreis nach Sanierung | 342.700 € |
-| Kaufnebenkosten | 24.945 € |
-| Sanierung inkl. Puffer | 160.920 € |
-| Gesamtkosten | 452.488 € |
-| **Gewinn vor Steuern** | **−109.788 €** (−32,0 %) |
-| Eigenkapitalbedarf | 143.448 € |
-| **Max. Kaufpreis für 15 % Marge** | **94.668 €** (Abschlag 59,9 %) |
+| Gesamtkosten | 460.612 € |
+| Gewinn vor Steuern | −117.912 € |
+| **Gewinn nach Steuern** | **−117.912 €** |
+| Marge auf die Gesamtkosten | −25,6 % |
+| **Höchstgebot für 20 % Marge** | **86.664 €** (63 % unter dem Angebot) |
 
 ## Einschätzung
-Als Haus-Flip ein klares Verlustgeschäft. Interessant nur, wenn sich ein Teil des großen Grundstücks als Bauplatz abtrennen lässt.
+Als Haus-Flip ein klares Verlustgeschäft (ca. −118.000 €). Höchstgebot ca. 87.000 €. Nur interessant, wenn sich ein Bauplatz abtrennen lässt.
 
 ## Nächste Schritte
 - [ ] Beim Bauamt klären, ob das Grundstück teilbar ist
@@ -30,4 +30,4 @@ Als Haus-Flip ein klares Verlustgeschäft. Interessant nur, wenn sich ein Teil d
 
 ## Ablage
 Hier sammeln: Exposé, Fotos, Gutachten, Handwerkerangebote, Notizen von der Besichtigung, Schriftverkehr.
-Die Kalkulation liegt in `../../02_Rechner/Fix_Flip_Rechner_Damme.xlsx`.
+Die Nachricht an den Verkäufer steht fertig im Cockpit (Reiter „Nachricht“) – nur als Entwurf, du schickst sie selbst.

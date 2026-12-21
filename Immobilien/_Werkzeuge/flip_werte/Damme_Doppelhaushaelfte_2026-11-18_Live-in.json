@@ -1,0 +1,114 @@
+{
+ "zins": [
+  0.036,
+  "Baufinanzierung für Selbstnutzer, 10 Jahre fest mit Sondertilgung"
+ ],
+ "ekin": [
+  38000,
+  "ca. 15 % von Kauf + Renovierung"
+ ],
+ "lfd": [
+  150,
+  "nur Grundsteuer und Versicherung – Strom/Heizung zahlst du ohnehin"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0,
+  "Privatverkauf"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Doppelhaushälfte"
+ ],
+ "adresse": [
+  "Damme-Glückauf, 49401 Damme"
+ ],
+ "ort": [
+  "Damme"
+ ],
+ "kuerzel": [
+  "DA-DHH"
+ ],
+ "quelle": [
+  "Immobilien Völker, ImmoNr 261698"
+ ],
+ "wfl": [
+  113
+ ],
+ "grund": [
+  581
+ ],
+ "baujahr": [
+  1984
+ ],
+ "kp": [
+  215000,
+  "Verhandlungsziel für die Live-in-Variante"
+ ],
+ "vkqm": [
+  2600,
+  "sanierte DHH in Damme"
+ ],
+ "monate": [
+  24,
+  "Live-in: Verkaufsjahr + 2 Jahre davor selbst bewohnt"
+ ],
+ "_reno": [
+  [
+   "Sanierung mit viel Eigenleistung: Bad, Böden, Maler, Türen (350 €/m² × 113 m²)",
+   39550,
+   "Pauschale aus der Erstkalkulation – durch Handwerkerangebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  "Immobilien Völker"
+ ],
+ "pb_miete": [
+  8.5,
+  "Damme, saniertes Haus"
+ ],
+ "livein": [
+  "Ja"
+ ],
+ "vkpausch": [
+  2500,
+  "Energieausweis, Fotos, Anzeigen"
+ ],
+ "ersp": [
+  850,
+  "deine heutige Warmmiete (ohne Nebenkosten) für eine vergleichbare Wohnung"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Live-in: 215.000 € Kauf, 2 Jahre selbst wohnen, viel Eigenleistung, dann steuerfrei privat verkaufen. Inklusive gesparter Miete bleibt ein kleiner Gewinn (ca. 4.800 €). Ein Vermögensaufbau, aber kein lohnender Flip.",
+ "_chancen": [
+  "Steuerfrei nach 2 Jahren Selbstnutzung.",
+  "Günstiger Zins als Selbstnutzer."
+ ],
+ "_probleme": [
+  "Marge nur ca. 1,5 % – jede Überraschung kostet dich Geld."
+ ]
+}

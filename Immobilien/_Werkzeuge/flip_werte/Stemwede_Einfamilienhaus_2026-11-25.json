@@ -1,0 +1,106 @@
+{
+ "zins": [
+  0.05,
+  "Projektfinanzierung, variabel (Stand Ende 2026 ca. 4,5–5,5 %)"
+ ],
+ "ekin": [
+  55000,
+  "dein verfügbares Eigenkapital"
+ ],
+ "lfd": [
+  250,
+  "Grundsteuer ~40, Versicherung ~60, Strom/Heizung/Wasser ~150 (Leerstand)"
+ ],
+ "makler": [
+  0.0357,
+  "Käuferprovision laut Anzeige"
+ ],
+ "vkmakler": [
+  0.0357,
+  "Verkauf über Makler"
+ ],
+ "puffer": [
+  0.15,
+  "üblich 15 %"
+ ],
+ "zustand": [
+  "leer"
+ ],
+ "weg": [
+  "Nein"
+ ],
+ "steuer": [
+  0.35,
+  "Grenzsteuersatz geschätzt"
+ ],
+ "meinname": [
+  "[Dein Name]"
+ ],
+ "telefon": [
+  "[Telefonnummer]"
+ ],
+ "objektart": [
+  "Einfamilienhaus"
+ ],
+ "adresse": [
+  "Stemwede"
+ ],
+ "ort": [
+  "Stemwede"
+ ],
+ "kuerzel": [
+  "ST-1900"
+ ],
+ "quelle": [
+  "ImmoScout 172795623"
+ ],
+ "wfl": [
+  140
+ ],
+ "baujahr": [
+  1900
+ ],
+ "kp": [
+  51750,
+  "Angebotspreis"
+ ],
+ "vkqm": [
+  1750.0,
+  "Mitte deiner Vorlage (1.600–1.900 €/m²)"
+ ],
+ "monate": [
+  12,
+  "deine Vorlage"
+ ],
+ "_reno": [
+  [
+   "Entrümpelung",
+   6000,
+   "deine Vorlage"
+  ],
+  [
+   "Renovierung laut deiner Vorlage",
+   154000,
+   "deine Vorlage – durch Angebote ersetzen"
+  ]
+ ],
+ "ansprech": [
+  "und guten Tag"
+ ],
+ "firma": [
+  ""
+ ],
+ "pb_miete": [
+  8,
+  "deine Vorlage"
+ ],
+ "_stand": "21.12.2026",
+ "_fazit": "Sehr günstiger Kaufpreis, aber die Sanierung (ca. 184.000 €) ist teurer als das, was ein Käufer zahlt. Selbst geschenkt keine 20 % Marge.",
+ "_chancen": [
+  "Kaufpreis nur 51.750 €."
+ ],
+ "_probleme": [
+  "Bj. 1900 – Kernsanierung.",
+  "Niedrige Verkaufspreise in Stemwede."
+ ]
+}
