@@ -13,7 +13,7 @@ Alle Objekte sind im Kalkulations-Cockpit gerechnet (ein Wert je Annahme, 15 Jah
 | Objekt | Cashflow/Monat (Jahr 1) | Gewinn nach 15 J. | Ampel | Kurzfazit |
 |---|---|---|---|---|
 | `Diepholz_Erdgeschosswohnung_2026-12-20` | −90 € | +25.200 € (4,7 %) | ✔ | **beste der Favoriten**: 95.000 €, Faktor 15,2, Hausgeld 166 € – aber RESERVIERT |
-| `Bohmte_Eigentumswohnung_2026-11-25` | −68 € | +27.500 € (4,5 %) | ✔ | günstige ETW, Faktor 14,6; Miete und Hausgeld erfragen · Szenario mit deinen Leverage-Werten: +147 €/Monat |
+| `Bohmte_Eigentumswohnung_2026-11-25` | −68 € | +27.500 € (4,5 %) | ✔ | günstige ETW, Faktor 14,6; Miete und Hausgeld erfragen · ⚠ Kleinanzeigen-Inserat seit 23.12. offline (ImmoScout nicht prüfbar) – bei OLB nachfragen, ob noch verfügbar · Szenario mit deinen Leverage-Werten: +147 €/Monat |
 | `Diepholz_Eigentumswohnung_2026-12-20` | −176 € | +16.500 € (3,3 %) | ⚠ | 83.000 €, Miete 374 € sehr niedrig, Hausgeld 370 € – lohnt nur mit Mieterhöhung |
 | `Damme_Mehrfamilienhaus_2026-11-21` | −681 € | +58.000 € (2,8 %) | ⚠ | Preis (VB) und Mieten geschätzt; erst Preisvorstellung und Mietliste holen |
 | `Bad-Essen_Eigentumswohnung_2026-12-20` | −192 € | +10.200 € (1,7 %) | ✘ | Ferien-/Kuranlage, Hausgeld 410 € zu hoch; Dauerwohnen erlaubt? |

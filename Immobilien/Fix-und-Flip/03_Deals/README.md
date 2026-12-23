@@ -15,11 +15,12 @@ Stand 21.12.2026, alle mit dem Cockpit gerechnet (ein Wert je Annahme): Zins 5 %
 | [Einfamilienhaus Diepholz](Diepholz_Einfamilienhaus_2026-11-25/Steckbrief.md) | 159.000 € | −40.922 € | −13,9 % | 86.802 € (−45 %) | ✘ |
 | [Doppelhaushälfte Stemwede](Stemwede_Doppelhaushaelfte_2026-11-25/Steckbrief.md) | 169.000 € | −46.808 € | −14,6 % | 88.984 € (−47 %) | ✘ |
 | [Doppelhaushälfte Damme](Damme_Doppelhaushaelfte_2026-11-18/Steckbrief.md) | 235.000 € | −47.222 € | −13,8 % | 150.949 € (−36 %) | ✘ |
-| [Reihenendhaus Quakenbrück](Quakenbrueck_Reihenendhaus_2026-11-25/Steckbrief.md) | 127.000 € | −55.881 € | −21,3 % | 49.008 € (−61 %) | ✘ |
 | [Einfamilienhaus Lemförde](Lemfoerde_Einfamilienhaus_2026-11-18/Steckbrief.md) | 236.000 € | −117.912 € | −25,6 % | 86.664 € (−63 %) | ✘ |
 
 **Ergebnis:** Zum Angebotspreis ist keiner der Deals ein Flip. Am nächsten dran ist das **EFH Lohne** (ca. 28.700 € Gewinn, aber nur 9,8 % Marge – Höchstgebot ca. 162.000 €). Bei allen anderen müsste der Preis um 24–63 % sinken, das EFH Stemwede (Bj. 1900) erreicht die Zielmarge selbst geschenkt nicht.
 **Damme DHH als Live-in** (`Damme_Doppelhaushaelfte_2026-11-18_Cockpit-Live-in.xlsx`): 215.000 €, 2 Jahre selbst wohnen, steuerfrei → ca. 4.800 € Gewinn inkl. gesparter Miete.
+
+**Online-Prüfung 23.12.2026:** Reihenendhaus Quakenbrück (Kleinanzeigen 3547348217) offline → gelöscht. ETW Bohmte: Kleinanzeigen-Anzeige 3563162731 offline, ImmoScout 172422160 nicht prüfbar (Bot-Schutz) → behalten, bei OLB nachfragen. ImmoScout- und Immowelt-Inserate konnten wegen Bot-Schutz nicht geprüft werden.
 
 **Verworfen:** Wohnung Damme-Ort (83 m², Baujahr 1993, 190.000 €) – gepflegt, kein Sanierungsfall.
 
